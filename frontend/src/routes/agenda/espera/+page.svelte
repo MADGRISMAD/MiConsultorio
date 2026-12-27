@@ -109,7 +109,6 @@
   <SectionTabs tabs={AGENDA_TABS} label="Agenda" />
   <PageHeader title="Lista de espera" subtitle="Quienes esperan un lugar. Cuando se libera uno que les acomoda, el primero de la fila recibe la oferta por correo.">
     {#snippet actions()}
-      <a href="/admin/navegar-citas" class="btn-secondary"><Icon name="calendar" size={18} />Agenda</a>
       {#if canWrite}
         <button type="button" class="btn-secondary" onclick={scan} disabled={act.phase === 'loading'}><Icon name="refresh" size={18} />Buscar lugares ahora</button>
         <button type="button" class="btn-primary" onclick={() => openForm(null)}><Icon name="plus" size={18} />Agregar</button>
@@ -128,16 +127,16 @@
       </EmptyState>
     </div>
   {:else}
-    <ul class="grid gap-3">
+    <ol class="border-t border-app-ink/14">
       {#each entries as e, i (e.id)}
-        <li class="card px-4 py-4 sm:px-5">
+        <li class="border-b border-app-ink/12 py-5">
           <div class="flex flex-wrap items-start justify-between gap-3">
-            <div class="min-w-0">
+            <div class="relative min-w-0 pl-10">
               <p class="flex flex-wrap items-center gap-2">
-                <span class="font-mono text-xs text-app-muted" title="Lugar en la fila">#{i + 1}</span>
-                <span class="font-semibold [overflow-wrap:anywhere]">{e.name}</span>
-                <span class="rounded-full px-2.5 py-0.5 text-xs font-medium {STATUS[e.status].cls}">{STATUS[e.status].label}</span>
-                {#if e.created_via === 'online'}<span class="rounded-full bg-app-ink/6 px-2.5 py-0.5 text-xs text-app-muted">Reserva en línea</span>{/if}
+                <span class="cifra absolute left-0 top-0 text-xl text-app-primary" title="Lugar en la fila">{i + 1}</span>
+                <span class="text-lg font-semibold leading-snug [overflow-wrap:anywhere]">{e.name}</span>
+                <span class="rounded-md px-2 py-0.5 text-xs font-medium {STATUS[e.status].cls}">{STATUS[e.status].label}</span>
+                {#if e.created_via === 'online'}<span class="pill">Reserva en línea</span>{/if}
               </p>
               <p class="mt-1 text-sm text-app-muted">
                 {e.professional_name || 'Cualquier profesional'}{e.service_name ? ` · ${e.service_name}` : ''} · {when(e)}
@@ -164,7 +163,7 @@
           </div>
         </li>
       {/each}
-    </ul>
+    </ol>
   {/if}
 
   <WaitlistForm open={formOpen} entry={editing} {pros} {services} onsaved={saved} onclose={() => (formOpen = false)} />
