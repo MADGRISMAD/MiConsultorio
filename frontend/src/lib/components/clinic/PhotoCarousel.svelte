@@ -35,7 +35,7 @@
 </script>
 
 <div class="relative" role="region" aria-roledescription="carrusel" aria-label={label}>
-  <div bind:this={track} class="flex snap-x snap-mandatory overflow-x-auto scroll-smooth rounded-[28px] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" onscroll={onScroll}>
+  <div bind:this={track} class="flex snap-x snap-mandatory overflow-x-auto scroll-smooth rounded-xl [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" onscroll={onScroll}>
     {#each photos as src, i (src)}
       <div class="aspect-[16/9] w-full flex-none snap-center sm:aspect-[2/1]" role="group" aria-roledescription="foto" aria-label="Foto {i + 1} de {photos.length}">
         <img {src} alt="{label}: foto {i + 1}" class="h-full w-full object-cover" loading={i === 0 ? 'eager' : 'lazy'} />
