@@ -70,7 +70,7 @@
   }
 </script>
 
-<section class="card p-6" aria-labelledby="tfa-title">
+<section class="border-t border-app-ink/14 pb-3 pt-6" aria-labelledby="tfa-title">
   <div class="flex flex-wrap items-center justify-between gap-2">
     <h2 id="tfa-title" class="display text-2xl">Verificación en dos pasos</h2>
     <span class="pill {enabled ? 'pill-ok' : 'pill-warn'}">{enabled ? 'Activada' : 'No activada'}</span>

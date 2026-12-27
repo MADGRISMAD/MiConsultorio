@@ -58,10 +58,10 @@
 {#if ld.error}
   <Alert>{ld.error} <button type="button" class="ml-2 underline" onclick={load}>Reintentar</button></Alert>
 {:else if !members || !policy}
-  <div class="card"><LoadingRows /></div>
+  <div><LoadingRows /></div>
 {:else}
   <div class="grid gap-4">
-    <section class="card p-6">
+    <section class="border-t border-app-ink/14 pb-3 pt-6">
       <h2 class="display text-2xl">Verificación en dos pasos</h2>
       <p class="mt-1 text-sm text-app-muted">
         Pide un código de una app de autenticación además de la contraseña. Quien deba usarla y aún no la tenga puede entrar, pero no verá expedientes, recetas ni archivos hasta activarla.
@@ -84,7 +84,7 @@
       {/if}
     </section>
 
-    <section class="card p-6">
+    <section class="border-t border-app-ink/14 pb-3 pt-6">
       <h2 class="display text-2xl">Equipo</h2>
       <p class="mt-1 text-sm text-app-muted">Si alguien pierde su teléfono y sus códigos de recuperación, restablece su verificación: se cierran sus sesiones y podrá configurarla de nuevo. Queda registrado en la actividad.</p>
       <ul class="mt-4 divide-y divide-app-ink/10">

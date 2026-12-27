@@ -39,10 +39,10 @@
 {#if ld.error}
   <Alert>{ld.error} <button type="button" class="ml-2 underline" onclick={load}>Reintentar</button></Alert>
 {:else if !items || !legal}
-  <div class="card"><LoadingRows /></div>
+  <div><LoadingRows /></div>
 {:else}
   <div class="grid gap-4">
-    <section class="card p-6">
+    <section class="border-t border-app-ink/14 pb-3 pt-6">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <h2 class="display text-2xl">Lista de verificación</h2>
         <span class="pill {pending ? 'pill-warn' : 'pill-ok'}">{pending ? `${pending} pendiente${pending === 1 ? '' : 's'}` : 'Todo en orden'}</span>
@@ -51,7 +51,7 @@
       <ul class="mt-4 divide-y divide-app-ink/10">
         {#each items as it (it.key)}
           <li class="flex items-start gap-3 py-3.5">
-            <span class="mt-0.5 grid h-7 w-7 flex-none place-items-center rounded-full {it.status === 'ok' ? 'bg-app-accent/15 text-app-accent' : it.status === 'todo' ? 'bg-app-warning/15 text-app-warning' : 'bg-app-ink/8 text-app-muted'}">
+            <span class="mt-0.5 grid h-7 w-7 flex-none place-items-center rounded-full {it.status === 'ok' ? 'text-app-success' : it.status === 'todo' ? 'text-app-warning' : 'bg-app-ink/8 text-app-muted'}">
               <Icon name={it.status === 'ok' ? 'check' : it.status === 'todo' ? 'alert' : 'info'} size={15} stroke={2.2} />
             </span>
             <div class="min-w-0 flex-1">
@@ -66,7 +66,7 @@
       </ul>
     </section>
 
-    <form class="card p-6" onsubmit={save}>
+    <form class="border-t border-app-ink/14 pb-3 pt-6" onsubmit={save}>
       <h2 class="display text-2xl">Datos legales del establecimiento</h2>
       <p class="mt-1 text-sm text-app-muted">Se imprimen en las recetas y en el aviso de privacidad.</p>
       <div class="mt-5 grid gap-4 sm:grid-cols-2">
