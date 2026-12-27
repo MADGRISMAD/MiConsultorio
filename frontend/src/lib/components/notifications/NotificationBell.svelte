@@ -116,7 +116,7 @@
     >
       <Icon name="bell" size={20} />
       {#if unread > 0}
-        <span class="absolute -right-0.5 -top-0.5 grid min-w-[1.1rem] place-items-center rounded-xl bg-app-danger px-1 text-xs font-semibold leading-[1.1rem] text-white" aria-hidden="true">{unread > 99 ? '99+' : unread}</span>
+        <span class="absolute -right-0.5 -top-0.5 grid min-w-[1.1rem] place-items-center rounded-xl bg-app-danger px-1 text-xs font-semibold leading-[1.1rem] text-app-panel" aria-hidden="true">{unread > 99 ? '99+' : unread}</span>
       {/if}
     </button>
 

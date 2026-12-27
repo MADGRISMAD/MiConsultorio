@@ -284,7 +284,7 @@
     <button type="button" class="icon-btn" aria-label="Anterior" onclick={() => step(-1)}><Icon name="arrow-left" size={19} /></button>
     <button type="button" class="icon-btn" aria-label="Siguiente" onclick={() => step(1)}><Icon name="arrow-right" size={19} /></button>
   </div>
-  <h2 class="min-w-0 flex-1 text-lg font-semibold leading-snug" aria-live="polite">{rangeTitle(view === 'list' ? 'month' : view, cursor)}</h2>
+  <h2 class="min-w-0 flex-1 md:whitespace-nowrap text-lg font-semibold leading-snug" aria-live="polite">{rangeTitle(view === 'list' ? 'month' : view, cursor)}</h2>
   <div class="flex flex-wrap items-center gap-2 max-md:w-full">
   <label class="flex items-center gap-2 text-sm">
     <span class="sr-only">Profesional</span>

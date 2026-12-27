@@ -235,7 +235,7 @@
             <td class="td">{label}</td>
             {#each CLINIC_ROLES as r}
               <td class="td text-center">
-                {#if ROLE_PERMISSIONS[r].includes(perm)}<Icon name="check" size={18} stroke={2.4} class="mx-auto text-app-success" /><span class="sr-only">Sí</span>{:else}<span class="text-app-muted/50" aria-label="No">—</span>{/if}
+                {#if ROLE_PERMISSIONS[r].includes(perm)}<Icon name="check" size={18} stroke={2.4} class="mx-auto text-app-success" /><span class="sr-only">Sí</span>{:else}<span class="text-app-muted" aria-label="No">—</span>{/if}
               </td>
             {/each}
           </tr>

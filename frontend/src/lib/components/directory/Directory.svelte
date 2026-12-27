@@ -167,7 +167,7 @@
             <div class="flex flex-col gap-2 sm:w-56 sm:items-stretch">
               {#if r.has_page}
                 {#if r.next_slot}
-                  <p class="rounded-lg bg-ink/[0.04] px-3 py-2 text-sm"><span class="block text-xs text-ink-faint">Próxima cita disponible</span><strong>{fmtDay(r.next_slot.date)} · {r.next_slot.start}</strong></p>
+                  <p class="rounded-lg bg-ink/[0.04] px-3 py-2 text-sm"><span class="block text-xs text-ink-soft">Próxima cita disponible</span><strong>{fmtDay(r.next_slot.date)} · {r.next_slot.start}</strong></p>
                 {/if}
                 {#if r.booking}<a href="/{r.slug}/reservar" class="{btn} bg-signal text-paper hover:bg-ink"><Icon name="calendar" size={16} />Agendar cita</a>{/if}
                 <a href="/{r.slug}" class="{btn} bg-panel text-ink ring-1 ring-ink/15 hover:bg-ink hover:text-paper">Ver perfil</a>

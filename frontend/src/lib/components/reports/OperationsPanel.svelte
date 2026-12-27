@@ -207,7 +207,7 @@
                   <th scope="row" class="pr-2 text-right font-medium text-app-muted">{h}:00</th>
                   {#each report.peak_hours.heatmap as row, d}
                     {@const n = row[h]}
-                    <td class="rounded-md py-1.5 {n ? 'text-app-ink' : 'text-app-muted/50'}" style="background: rgb(var(--app-primary) / {n ? 0.1 + (n / heatMax) * 0.6 : 0.04})" title="{n} citas">{n || '·'}</td>
+                    <td class="rounded-md py-1.5 {n ? 'text-app-ink' : 'text-app-muted'}" style="background: rgb(var(--app-primary) / {n ? 0.1 + (n / heatMax) * 0.35 : 0.04})" title="{n} citas">{n || '·'}</td>
                   {/each}
                 </tr>
               {/each}
