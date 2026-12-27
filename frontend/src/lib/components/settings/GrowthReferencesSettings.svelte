@@ -154,7 +154,7 @@
                 <tr class="cursor-pointer border-t border-app-ink/10 transition hover:bg-app-ink/4" onclick={() => (viewing = i)}>
                   <td class="td !px-2 !py-2 font-medium"><button type="button" class="text-left underline decoration-app-ink/25 underline-offset-4 hover:decoration-current" aria-label="Ver qué cubre la tabla {i.standard}, versión {i.version}" onclick={(e) => { e.stopPropagation(); viewing = i; }}>{i.standard}</button><span class="block text-xs font-normal text-app-muted">versión {i.version} · {i.row_count} filas</span></td>
                   <td class="td !px-2 !py-2 break-words">{clean(i.source_name)}{#if i.file_name}<span class="block text-xs text-app-muted">{i.file_name}</span>{/if}</td>
-                  <td class="td !px-2 !py-2">{#if i.platform}<span class="inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-app-primary/10 px-2.5 py-1 text-xs font-semibold text-app-primary"><Icon name="check" size={13} stroke={2.4} />De Caresia</span>{:else}{fmtDate(i.created_at)}<span class="block text-xs text-app-muted">{i.created_by_name}</span>{/if}</td>
+                  <td class="td !px-2 !py-2">{#if i.platform}<span class="inline-flex items-center gap-1 whitespace-nowrap rounded-xl bg-app-primary/10 px-2.5 py-1 text-xs font-semibold text-app-primary"><Icon name="check" size={13} stroke={2.4} />De Caresia</span>{:else}{fmtDate(i.created_at)}<span class="block text-xs text-app-muted">{i.created_by_name}</span>{/if}</td>
                 </tr>
               {/each}
             </tbody>

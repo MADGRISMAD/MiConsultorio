@@ -55,18 +55,18 @@
 </script>
 
 {#if !ready}
-  <div class="card"><LoadingRows /></div>
+  <div><LoadingRows /></div>
 {:else}
   <div class="grid gap-4">
-    <form class="card p-4 sm:p-6" onsubmit={(e) => { e.preventDefault(); void save(dataOp, { name, phone_number: phone, address, image_url: image }, 'Datos guardados'); }}>
-      <h2 class="display mb-5 text-3xl">Nombre y contacto</h2>
+    <form class="border-t border-app-ink/14 pb-3 pt-6" onsubmit={(e) => { e.preventDefault(); void save(dataOp, { name, phone_number: phone, address, image_url: image }, 'Datos guardados'); }}>
+      <h2 class="display mb-5 text-2xl">Nombre y contacto</h2>
       <ClinicFields bind:name bind:phone bind:address bind:image />
       <OpError op={dataOp} class="mt-4" />
       <div class="save-sticky"><button type="submit" class="btn-primary" disabled={dataOp.phase === 'loading'}>Guardar datos</button></div>
     </form>
 
-    <form class="card p-4 sm:p-6" onsubmit={(e) => { e.preventDefault(); if (giroChanged) { kindOp.reset(); confirmGiro = true; } else void save(kindOp, { kind, specialties }, 'Giro guardado'); }}>
-      <h2 class="display mb-5 text-3xl">Giro y especialidades</h2>
+    <form class="border-t border-app-ink/14 pb-3 pt-6" onsubmit={(e) => { e.preventDefault(); if (giroChanged) { kindOp.reset(); confirmGiro = true; } else void save(kindOp, { kind, specialties }, 'Giro guardado'); }}>
+      <h2 class="display mb-5 text-2xl">Giro y especialidades</h2>
       <SpecialtyPicker bind:kind bind:specialties />
       {#if session.user?.billing?.max_kinds != null}
         <p class="hint mt-2">Tu plan {session.user.billing.plan_name} permite hasta {session.user.billing.max_kinds} {session.user.billing.max_kinds === 1 ? 'giro' : 'giros'} ({newGiros.length} elegido{newGiros.length === 1 ? '' : 's'}).{#if newGiros.length > session.user.billing.max_kinds} <strong class="text-app-warning">Para guardar necesitas quitar giros o cambiar de plan.</strong>{/if}</p>
@@ -75,8 +75,8 @@
       <div class="save-sticky"><button type="submit" class="btn-primary" disabled={kindOp.phase === 'loading'}>Guardar giro</button></div>
     </form>
 
-    <form class="card p-4 sm:p-6" onsubmit={(e) => { e.preventDefault(); void save(hoursOp, { settings: $state.snapshot(settings) }, 'Horario guardado'); }}>
-      <h2 class="display mb-1 text-3xl">Horario y citas</h2>
+    <form class="border-t border-app-ink/14 pb-3 pt-6" onsubmit={(e) => { e.preventDefault(); void save(hoursOp, { settings: $state.snapshot(settings) }, 'Horario guardado'); }}>
+      <h2 class="display mb-1 text-2xl">Horario y citas</h2>
       <p class="mb-5 text-sm text-app-muted">Ahora: {summarizeHours(settings)} · citas de {settings.appointment_minutes} min</p>
       <HoursEditor bind:settings />
       <OpError op={hoursOp} class="mt-4" />

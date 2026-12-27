@@ -11,7 +11,7 @@
   }
 </script>
 
-<section class="card p-6">
+<section class="border-t border-app-ink/14 pb-3 pt-6">
   <h2 class="display text-2xl">Tema</h2>
   <p class="mt-1 text-sm text-app-muted">Se guarda en este dispositivo.</p>
   <div class="mt-4 grid gap-3 sm:grid-cols-2" role="radiogroup" aria-label="Tema de la app">

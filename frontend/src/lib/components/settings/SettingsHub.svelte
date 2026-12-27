@@ -223,57 +223,57 @@
   }
 </script>
 
-<div class="grid gap-6 md:grid-cols-[minmax(17rem,20rem)_minmax(0,1fr)] md:items-start {dirty ? 'pb-24' : ''}">
+<div class="grid gap-6 md:gap-10 md:grid-cols-[15rem_minmax(0,1fr)] md:items-start {dirty ? 'pb-24' : ''}">
   <!-- Categories: same language as the sidebar -->
   <nav class="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-5 {section && !wide ? 'hidden' : ''}" aria-label="Secciones de ajustes">
     <header>
-      <h1 class="display text-[2.25rem] leading-[1] sm:text-5xl">Ajustes</h1>
-      <p class="mt-2 text-[15px] text-app-muted">Tu consultorio, tus citas, tus cobros y tu cuenta.</p>
+      <h1 class="display text-[1.875rem] leading-[1.1] sm:text-4xl">Ajustes</h1>
+      <p class="mt-1.5 text-[15px] text-app-muted md:hidden">Tu consultorio, tus citas, tus cobros y tu cuenta.</p>
     </header>
 
-    <div class="card grid min-w-0 gap-5 p-3">
+    <div class="grid min-w-0 gap-6">
       {#each groups as g (g.title)}
         <div class="min-w-0">
-          <p class="section-title px-3 pb-2">{g.title}</p>
-          <ul class="min-w-0 space-y-0.5">
+          <p class="section-title pb-2 md:pl-3">{g.title}</p>
+          <ul class="min-w-0 max-md:divide-y max-md:divide-app-ink/12 max-md:border-y max-md:border-app-ink/14">
             {#each g.items as item (item.id)}
               {@const on = !item.to && section?.id === item.id}
               <li>
                 {#if item.to}
-                  <a href={item.to} class="flex w-full min-w-0 items-center gap-3 overflow-hidden rounded-xl px-3 py-2.5 text-app-muted transition hover:bg-app-ink/5 hover:text-app-ink">
-                    <Icon name={item.icon} size={20} class="flex-none" />
+                  <a href={item.to} class="flex w-full min-w-0 items-center gap-3 overflow-hidden rounded-xl py-3 text-app-muted transition-colors hover:text-app-ink md:min-h-10 md:px-3 md:py-1.5 md:hover:bg-app-ink/5">
+                    <Icon name={item.icon} size={19} class="flex-none" />
                     <span class="min-w-0 flex-1">
                       <span class="block text-[15px] font-medium">{item.label}</span>
-                      <small class="block text-xs font-normal">{item.desc}</small>
+                      <small class="block text-[13px] font-normal md:hidden">{item.desc}</small>
                     </span>
-                    <Icon name="chevron-down" size={16} class="-rotate-90 flex-none opacity-60" />
+                    <Icon name="chevron-down" size={16} class="-rotate-90 flex-none opacity-60 md:hidden" />
                   </a>
                 {:else}
                   <button
                     type="button"
-                    class="flex w-full min-w-0 items-center gap-3 overflow-hidden rounded-xl px-3 py-2.5 text-left transition {on ? 'bg-app-primary/10 text-app-primary' : 'text-app-muted hover:bg-app-ink/5 hover:text-app-ink'}"
+                    class="flex w-full min-w-0 items-center gap-3 overflow-hidden rounded-xl py-3 text-left transition-colors md:min-h-10 md:px-3 md:py-1.5 {on ? 'text-app-ink md:bg-app-surface md:ring-1 md:ring-inset md:ring-app-ink/14' : 'text-app-muted hover:text-app-ink md:hover:bg-app-ink/5'}"
                     aria-current={on ? 'page' : undefined}
                     onclick={() => open(item.id)}
                   >
-                    <Icon name={item.icon} size={20} class="flex-none" />
+                    <Icon name={item.icon} size={19} class="flex-none" />
                     <span class="min-w-0 flex-1">
                       <span class="flex min-w-0 items-center gap-1.5 text-[15px] font-medium">
                         <span class="truncate">{item.label}</span>{#if dirtyIn(item.id)}<i class="h-2 w-2 flex-none rounded-full bg-app-warning" aria-label="Con cambios sin guardar"></i>{/if}
                       </span>
-                      <small class="block text-xs font-normal {on ? 'text-app-primary/80' : ''}">{item.desc}</small>
+                      <small class="block text-[13px] font-normal md:hidden">{item.desc}</small>
                     </span>
-                    <Icon name="chevron-down" size={16} class="-rotate-90 flex-none opacity-60" />
+                    <Icon name="chevron-down" size={16} class="-rotate-90 flex-none opacity-60 md:hidden" />
                   </button>
                 {/if}
               </li>
             {/each}
             {#if g.title === LAST_GROUP}
               <li>
-                <button type="button" class="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-app-muted transition hover:bg-app-danger/10 hover:text-app-danger" onclick={logout}>
+                <button type="button" class="flex w-full items-center gap-3 rounded-xl py-3 text-left text-app-muted transition-colors hover:text-app-danger md:min-h-10 md:px-3 md:py-1.5" onclick={logout}>
                   <Icon name="logout" size={20} class="flex-none" />
                   <span class="min-w-0 flex-1">
                     <span class="block truncate text-[15px] font-medium">Cerrar sesión</span>
-                    <small class="block truncate text-xs font-normal">{session.user?.username ? `Sales como ${session.user.username}` : 'Salir de este dispositivo'}</small>
+                    <small class="block truncate text-[13px] font-normal md:hidden">{session.user?.username ? `Sales como ${session.user.username}` : 'Salir de este dispositivo'}</small>
                   </span>
                 </button>
               </li>
@@ -292,7 +292,7 @@
           <button type="button" class="icon-btn mt-1" aria-label="Volver a Ajustes" onclick={back}><Icon name="arrow-left" size={20} /></button>
         {/if}
         <div class="min-w-0">
-          <h2 class="display text-[2rem] leading-[1.05] sm:text-4xl">{section.label}</h2>
+          <h2 class="display text-[1.75rem] leading-[1.1] sm:text-[2rem]">{section.label}</h2>
           <p class="mt-1.5 text-[15px] text-app-muted">{section.desc}</p>
         </div>
       </header>
@@ -321,9 +321,9 @@
       {:else if loadError}
         <Alert>{loadError} <button type="button" class="ml-2 underline" onclick={loadPos}>Reintentar</button></Alert>
       {:else if !s || !providers}
-        <div class="card"><LoadingRows /></div>
+        <div><LoadingRows /></div>
       {:else}
-        <div class="grid gap-4">
+        <div class="grid gap-8">
           {#if section.id === 'ticket'}
             <BusinessSection bind:s />
             <TicketSection bind:s />
@@ -346,8 +346,8 @@
 </div>
 
 {#if dirty || saveOp.phase === 'error'}
-  <div class="page-in fixed inset-x-0 bottom-0 z-40 border-t border-app-ink/10 bg-app-panel/95 px-4 py-3 shadow-app backdrop-blur" role="region" aria-label="Cambios sin guardar">
-    <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 lg:pl-72">
+  <div class="fixed inset-x-0 bottom-0 z-40 border-t border-app-ink/14 bg-app-panel px-4 py-3 sm:px-6 lg:left-64 lg:px-10" role="region" aria-label="Cambios sin guardar">
+    <div class="flex max-w-[75rem] flex-wrap items-center justify-between gap-3">
       <p class="text-sm {saveOp.phase === 'error' ? 'font-medium text-app-danger' : 'text-app-muted'}" role={saveOp.phase === 'error' ? 'alert' : undefined}>
         {saveOp.phase === 'error' ? saveOp.message : 'Tienes cambios sin guardar.'}
       </p>

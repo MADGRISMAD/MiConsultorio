@@ -345,7 +345,7 @@ html.lenis body {
   }
   /* the save button of a settings block: follows the scroll while that block is on screen */
   .save-sticky {
-    @apply sticky bottom-0 z-30 -mx-4 mt-5 border-t border-app-ink/10 bg-app-panel px-4 py-3 sm:-mx-6 sm:px-6;
+    @apply sticky bottom-0 z-30 mt-5 bg-app-panel py-3;
   }
   /* checkbox that matches the fields: rounded, the primary color when checked, a clear focus ring */
   .check {

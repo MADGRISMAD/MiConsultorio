@@ -70,7 +70,7 @@
             </div>
           {/if}
         {/each}
-        <div class="grid grid-cols-[3.5rem_1fr] gap-2 text-[11px] text-app-muted" aria-hidden="true">
+        <div class="grid grid-cols-[3.5rem_1fr] gap-2 text-xs text-app-muted" aria-hidden="true">
           <span></span>
           <div class="relative h-4">
             {#each ticks as t}<span class="absolute whitespace-nowrap -translate-x-1/2 first:translate-x-0 last:-translate-x-full" style="left: {(t / axisMax) * 100}%">{t === 0 ? 'Nac.' : `${t / 12} años`}</span>{/each}
