@@ -56,7 +56,7 @@
   const pct = (n: number) => `${n.toLocaleString('es-MX', { maximumFractionDigits: 2 })} %`;
 </script>
 
-<section class="card p-5" aria-labelledby="{uid}-t">
+<section aria-labelledby="{uid}-t">
   <div class="flex flex-wrap items-center justify-between gap-3">
     <h2 id="{uid}-t" class="display text-2xl">Comisiones</h2>
     <div class="flex flex-wrap items-center gap-2">

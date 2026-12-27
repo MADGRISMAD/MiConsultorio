@@ -85,11 +85,11 @@
 {/if}
 
 {#if loading && !report}
-  <div class="card"><LoadingRows /></div>
+  <div><LoadingRows /></div>
 {:else if report}
-  <div class="grid gap-4 transition-opacity {loading ? 'opacity-60' : ''}" aria-busy={loading}>
+  <div class="grid gap-10 transition-opacity {loading ? 'opacity-60' : ''}" aria-busy={loading}>
     <!-- KPIs -->
-    <div class="grid grid-cols-2 gap-3 lg:grid-cols-4">
+    <div class="cifras">
       {#each [
         { label: 'Total vendido', value: moneyCents(report.total_cents), big: true },
         { label: 'Ventas', value: String(report.sales) },
@@ -100,17 +100,17 @@
         { label: 'Costo de lo vendido', value: moneyCents(report.cost_cents) },
         { label: 'Cancelaciones', value: String(report.void_sales), sub: report.void_sales ? 'No cuentan en los totales' : '' }
       ] as k}
-        <div class="card p-4 {k.big ? 'col-span-2 lg:col-span-1' : ''}">
+        <div>
           <p class="section-title">{k.label}</p>
-          <p class="display mt-1.5 text-[1.75rem] leading-tight {k.big ? 'text-app-primary' : ''}">{k.value}</p>
+          <p class="cifra mt-1 text-2xl {k.big ? 'text-app-primary' : ''}">{k.value}</p>
           {#if k.sub}<p class="mt-0.5 text-xs text-app-muted">{k.sub}</p>{/if}
         </div>
       {/each}
     </div>
 
     <!-- Daily chart -->
-    <section class="card p-5">
-      <h2 class="display text-2xl">Ventas por día</h2>
+    <section>
+      <h2 class="display border-b border-app-ink/14 pb-2.5 text-2xl">Ventas por día</h2>
       {#if !report.by_day.length}
         <p class="mt-3 text-sm text-app-muted">Sin ventas en este periodo.</p>
       {:else}
@@ -118,7 +118,7 @@
           <ul class="flex h-44 items-end gap-1.5 text-app-primary" style="min-width: {Math.min(report.by_day.length, 62) * 26}px" aria-label="Total vendido por día">
             {#each report.by_day as d (d.day)}
               <li class="group relative flex h-full min-w-[18px] max-w-[72px] flex-1 flex-col justify-end" title="{dayLabel(d.day)}: {moneyCents(d.total_cents)} · {d.sales} venta(s)">
-                <span class="rounded-t-md bg-current opacity-80 transition group-hover:opacity-100" style="height: {Math.max(3, (d.total_cents / maxDay) * 100)}%"></span>
+                <span class="rounded-t bg-current " style="height: {Math.max(3, (d.total_cents / maxDay) * 100)}%"></span>
                 <span class="sr-only">{dayLabel(d.day)}: {moneyCents(d.total_cents)}, {d.sales} ventas</span>
               </li>
             {/each}
@@ -128,10 +128,10 @@
       {/if}
     </section>
 
-    <div class="grid gap-4 lg:grid-cols-2">
+    <div class="grid gap-x-12 gap-y-10 lg:grid-cols-2">
       <!-- by method -->
-      <section class="card p-5">
-        <h2 class="display text-2xl">Por método de pago</h2>
+      <section>
+        <h2 class="display border-b border-app-ink/14 pb-2.5 text-2xl">Por método de pago</h2>
         {#if !report.by_method.length}
           <p class="mt-3 text-sm text-app-muted">Sin cobros en este periodo.</p>
         {:else}
@@ -139,7 +139,7 @@
             {#each report.by_method as m (m.method)}
               <li>
                 <div class="flex justify-between gap-3 text-sm"><span>{PAY_METHODS[m.method]?.label ?? m.method} <span class="text-app-muted">· {m.count}</span></span><span class="font-medium">{moneyCents(m.amount_cents)} <span class="text-app-muted">({pct(m.amount_cents, methodTotal)})</span></span></div>
-                <div class="mt-1.5 h-2 overflow-hidden rounded-full bg-app-ink/8"><div class="h-full rounded-full bg-app-accent" style="width: {methodTotal ? (m.amount_cents / methodTotal) * 100 : 0}%"></div></div>
+                <div class="mt-1.5 h-2 overflow-hidden rounded-full bg-app-ink/8"><div class="h-full rounded-full bg-app-primary" style="width: {methodTotal ? (m.amount_cents / methodTotal) * 100 : 0}%"></div></div>
               </li>
             {/each}
           </ul>
@@ -147,8 +147,8 @@
       </section>
 
       <!-- by cashier -->
-      <section class="card p-5">
-        <h2 class="display text-2xl">Por cajero</h2>
+      <section>
+        <h2 class="display border-b border-app-ink/14 pb-2.5 text-2xl">Por cajero</h2>
         {#if !report.by_user.length}
           <p class="mt-3 text-sm text-app-muted">Sin ventas en este periodo.</p>
         {:else}
@@ -165,8 +165,8 @@
     </div>
 
     <!-- top items -->
-    <section class="card p-5">
-      <h2 class="display text-2xl">Lo más vendido</h2>
+    <section>
+      <h2 class="display border-b border-app-ink/14 pb-2.5 text-2xl">Lo más vendido</h2>
       {#if !report.top_items.length}
         <p class="mt-3 text-sm text-app-muted">Sin ventas en este periodo.</p>
       {:else}
@@ -191,20 +191,20 @@
     <CommissionsReport {from} {to} />
 
     <!-- inventory -->
-    <section class="card p-5">
+    <section>
       <div class="flex flex-wrap items-center justify-between gap-2">
         <h2 class="display text-2xl">Inventario hoy</h2>
         <a href="/pos/inventario" class="btn-ghost">Ver inventario<Icon name="arrow-right" size={16} /></a>
       </div>
-      <dl class="mt-3 grid gap-4 sm:grid-cols-4">
-        <div><dt class="section-title">Con control de existencias</dt><dd class="display mt-1 text-2xl">{report.inventory.items}</dd></div>
+      <dl class="cifras mt-2.5">
+        <div><dt class="section-title">Con control de existencias</dt><dd class="cifra mt-1 text-2xl">{report.inventory.items}</dd></div>
         <div>
           <dt class="section-title">Bajo el mínimo</dt>
-          <dd class="display mt-1 text-2xl {report.inventory.low_stock ? 'text-app-warning' : ''}">{report.inventory.low_stock}</dd>
+          <dd class="cifra mt-1 text-2xl {report.inventory.low_stock ? 'text-app-warning' : ''}">{report.inventory.low_stock}</dd>
           {#if report.inventory.low_stock}<a href="/pos/inventario" class="text-xs font-medium text-app-primary hover:underline">Revisar</a>{/if}
         </div>
-        <div><dt class="section-title">Valor al costo</dt><dd class="display mt-1 text-2xl">{moneyCents(report.inventory.value_cents)}</dd></div>
-        <div><dt class="section-title">Valor a precio público</dt><dd class="display mt-1 text-2xl">{moneyCents(report.inventory.retail_cents)}</dd></div>
+        <div><dt class="section-title">Valor al costo</dt><dd class="cifra mt-1 text-2xl">{moneyCents(report.inventory.value_cents)}</dd></div>
+        <div><dt class="section-title">Valor a precio público</dt><dd class="cifra mt-1 text-2xl">{moneyCents(report.inventory.retail_cents)}</dd></div>
       </dl>
     </section>
   </div>
