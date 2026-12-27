@@ -43,7 +43,7 @@
 
 {#if sent}
   <section class="card px-6 py-9 sm:px-9" aria-live="polite">
-    <span class="grid h-12 w-12 place-items-center rounded-full bg-app-accent/15 text-app-accent"><Icon name="check" size={24} stroke={2.2} /></span>
+    <Icon name="check" size={34} class="text-app-success" />
     <h1 class="display mt-4 text-4xl leading-tight">{t('arco.form.sentTitle')}</h1>
     <p class="mt-3 text-app-muted">{t('arco.form.folioIntro')}</p>
     <p class="mt-1 font-mono text-2xl font-semibold tracking-wide" data-testid="arco-folio">{sent.folio}</p>
@@ -56,10 +56,10 @@
 {:else}
   <form class="card px-6 py-8 sm:px-9" onsubmit={submit} novalidate aria-labelledby="arco-title">
     <div class="flex items-center gap-3">
-      <span class="grid h-11 w-11 flex-none place-items-center rounded-2xl bg-app-primary/10 text-app-primary"><Icon name="shield" size={22} /></span>
+      <Icon name="shield" size={34} class="text-app-primary" />
       <p class="section-title">{info.clinic.name}</p>
     </div>
-    <h1 id="arco-title" class="display mt-4 text-4xl leading-tight sm:text-5xl">{t('arco.form.title')}</h1>
+    <h1 id="arco-title" class="display mt-4 text-3xl leading-tight sm:text-4xl">{t('arco.form.title')}</h1>
     <p class="mt-3 text-[15px] text-app-muted">
       {t('arco.form.introBefore')}<strong class="text-app-ink">{t('arco.form.introStrong')}</strong>{t('arco.form.introAfter')}
     </p>
