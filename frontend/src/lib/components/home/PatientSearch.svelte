@@ -65,12 +65,12 @@
     aria-activedescendant={expanded && selected >= 0 ? `${uid}-${selected}` : undefined}
     class="field min-h-11 pl-10" placeholder="Buscar paciente…" autocomplete="off" />
   {#if expanded && query.trim()}
-    <div class="absolute inset-x-0 top-full z-30 mt-2 max-h-80 overflow-y-auto rounded-xl border border-app-ink/15 bg-app-panel p-1 shadow-xl">
+    <div class="absolute inset-x-0 top-full z-30 mt-2 max-h-80 overflow-y-auto rounded-xl border border-app-ink/15 bg-app-panel p-1 pt-2 shadow-app">
       <p class="px-3 text-sm text-app-muted" role="status">{loading ? 'Buscando…' : failed ? 'No pudimos buscar. Intenta de nuevo.' : results.length === 0 ? 'Sin resultados. Prueba otro nombre, CURP o teléfono.' : `${results.length} resultados`}</p>
       <ul id="{uid}-results" role="listbox" aria-label="Pacientes">
         {#each results as p, i (p.id)}
           <li role="option" aria-selected={selected === i} id="{uid}-{i}">
-            <a href="/pacientes/{encodeURIComponent(p.id)}" class="block min-h-11 rounded-lg px-3 py-2 focus-visible:ring-2 focus-visible:ring-app-primary hover:bg-app-primary/10 {selected === i ? 'bg-app-primary/10' : ''}">
+            <a href="/pacientes/{encodeURIComponent(p.id)}" class="block min-h-11 rounded-md px-3 py-2 focus-visible:ring-2 focus-visible:ring-app-primary hover:bg-app-primary/10 {selected === i ? 'bg-app-primary/10' : ''}">
               <span class="block font-semibold">{p.names} {p.last_names}</span>
               <span class="text-xs text-app-muted">#{p.file_number}{p.phone ? ` · ${p.phone}` : ''}</span>
             </a>

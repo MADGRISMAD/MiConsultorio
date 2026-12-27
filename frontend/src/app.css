@@ -141,7 +141,8 @@
 }
 /* Láminas: tinta con transparencia, así que en fondo oscuro basta con pasarla a blanco */
 [data-theme='dark'] .lamina,
-.l-deep .lamina {
+.l-deep .lamina,
+.tinta .lamina {
   filter: brightness(0) invert(1);
 }
 /* Las láminas con personas no se pasan a negativo: van en papel blanco */
@@ -323,6 +324,24 @@ html.lenis body {
 }
 
 @layer components {
+  /* Bloque en tinta: azul marino en los dos temas. Reescribe los tokens, así que botones y textos de adentro se adaptan solos. */
+  .tinta {
+    --app-ink: 255 255 255;
+    --app-muted: 190 207 224;
+    --app-panel: 11 37 64;
+    --app-surface: 24 56 90;
+    --app-elevated: 34 68 104;
+    --app-primary: 150 200 245;
+    --app-on-primary: 8 20 33;
+    --app-success: 150 212 160;
+    --app-accent: 150 212 160;
+    --app-warning: 240 198 126;
+    background: rgb(var(--app-panel));
+    color: rgb(var(--app-ink));
+  }
+  [data-theme='dark'] .tinta {
+    --app-panel: 17 45 74;
+  }
   /* the save button of a settings block: follows the scroll while that block is on screen */
   .save-sticky {
     @apply sticky bottom-0 z-30 -mx-4 mt-5 border-t border-app-ink/10 bg-app-panel px-4 py-3 sm:-mx-6 sm:px-6;
@@ -451,7 +470,7 @@ html.lenis body {
     @apply card px-6 py-9 text-center text-sm text-app-muted;
   }
   .note {
-    @apply rounded-xl bg-app-warning/12 px-3.5 py-3 text-sm text-app-warning;
+    @apply rounded-xl border border-app-warning/40 px-3.5 py-3 text-sm text-app-warning;
   }
   .section-title {
     @apply text-[13px] font-semibold text-app-muted;

@@ -4,6 +4,7 @@
   import { session } from '$lib/session.svelte';
   import { PERMISSIONS } from '$lib/types';
   import type { Appt } from '$lib/types/agenda';
+  import Icon from '../ui/Icon.svelte';
   let { today = [], tomorrow = [], now = Date.now() }: { today?: Appt[]; tomorrow?: Appt[]; now?: number } = $props();
   let unread = $state(0);
   onMount(() => {
@@ -24,13 +25,13 @@
 </script>
 
 {#if items.length}
-  <section aria-label="Requiere atención" class="card flex flex-wrap items-center gap-x-5 gap-y-1 px-5 py-3 sm:px-6">
-    <p class="section-title flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-app-warning"></span>Requiere atención</p>
-    <ul class="flex flex-wrap gap-x-5" aria-live="polite">
+  <section aria-label="Requiere atención" class="flex flex-wrap items-center gap-x-6 gap-y-1 rounded-2xl bg-app-surface px-5 py-2.5 sm:px-6">
+    <p class="flex items-center gap-2 text-[15px] font-semibold text-app-warning"><Icon name="alert" size={18} />Requiere atención</p>
+    <ul class="flex flex-wrap gap-x-6" aria-live="polite">
       {#each items as item}
         <li>
-          <a href={item.href} class="flex min-h-11 items-center gap-2 text-sm font-medium text-app-ink hover:underline">
-            <span class="pill pill-warn tabular-nums">{item.count}</span>{item.label}
+          <a href={item.href} class="flex min-h-11 items-center gap-1.5 text-[15px] text-app-ink hover:underline">
+            <strong class="cifra">{item.count}</strong> {item.label}
           </a>
         </li>
       {/each}

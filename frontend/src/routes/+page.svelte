@@ -26,6 +26,7 @@
     const h = new Date().getHours();
     return h < 12 ? 'Buenos días' : h < 19 ? 'Buenas tardes' : 'Buenas noches';
   })();
+  const today = new Date().toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long' });
   // «Dra. Ana» / «Lic. Luis»: the first name with its honorific; never the username when there is a name
   const HONORIFIC = /^(dr|dra|lic|ing|mtro|mtra|c|q\.?f\.?b|nut|psic|fis|odont)\.?$/i;
   const displayName = $derived.by(() => {
@@ -47,16 +48,10 @@
 {:else if session.status === 'authenticated'}
   <Guard title="Inicio">
     <header>
-      <p class="section-title">{greeting}</p>
-      <h1 class="display mt-2 text-[2.25rem] leading-[1] sm:text-5xl">Tu consultorio, <em class="italic text-app-primary">{displayName}.</em></h1>
-      {#if session.clinic}
-        <p class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[15px] text-app-muted">
-          <strong class="font-medium text-app-ink">{session.clinic.name}</strong>
-          <span class="badge">{CLINIC_KINDS[session.clinic.kind]?.label}</span>
-        </p>
-      {/if}
+      <h1 class="display text-[1.875rem] leading-[1.1] sm:text-[2.25rem]">{greeting}, {displayName}</h1>
+      <p class="mt-1.5 text-[15px] text-app-muted first-letter:uppercase">{today}{#if session.clinic}. {session.clinic.name}, {CLINIC_KINDS[session.clinic.kind]?.label.toLocaleLowerCase('es-MX')}{/if}</p>
     </header>
-    <div class="mb-4 mt-6 flex flex-wrap items-center gap-2">
+    <div class="mb-5 mt-6 flex flex-wrap items-center gap-2">
       {#if canPatients}<div class="w-full min-w-0 sm:w-auto sm:flex-1"><PatientSearch /></div>{/if}
       {#if session.has(PERMISSIONS.adminAppointments)}<a href="/admin/admin-citas" class="btn-secondary min-h-11"><Icon name="plus" size={18} />Nueva cita</a>{/if}
       {#if session.has(PERMISSIONS.adminHistorials)}<a href="/pacientes" class="btn-secondary min-h-11"><Icon name="stethoscope" size={18} />Consulta sin cita</a>{/if}
