@@ -81,42 +81,42 @@
 </PageHeader>
 
 {#if ld.loading}
-  <div class="card overflow-hidden"><LoadingRows /></div>
+  <div><LoadingRows /></div>
 {:else if ld.error}
   <Alert>{ld.error}</Alert>
 {:else if data}
   {#if !data.customers.length}
-    <div class="card">
+    <div>
       <EmptyState icon="wallet" title="Nada por cobrar" text="Cuando cobres una cuenta “a abonos”, el saldo pendiente aparecerá aquí para registrar los siguientes pagos.">
         <a class="btn-primary" href="/pos/cobros">Ir al punto de venta</a>
       </EmptyState>
     </div>
   {:else}
-    <div class="mb-5 grid grid-cols-2 gap-3 lg:grid-cols-5">
-      <div class="card col-span-2 p-4 lg:col-span-1">
+    <div class="cifras mb-8">
+      <div>
         <p class="section-title">Total por cobrar</p>
-        <p class="display mt-1 text-[1.75rem] leading-tight tabular-nums" data-testid="receivables-total">{moneyCents(data.total_cents)}</p>
+        <p class="display mt-1 text-2xl tabular-nums" data-testid="receivables-total">{moneyCents(data.total_cents)}</p>
       </div>
       {#each AGING as [k, label]}
-        <div class="card p-4">
+        <div>
           <p class="section-title">{label}</p>
-          <p class="display mt-1 text-[1.5rem] leading-tight tabular-nums {k === 'over_90' && data.aging[k] ? 'text-app-danger' : ''}">{moneyCents(data.aging[k])}</p>
+          <p class="display mt-1 text-2xl tabular-nums {k === 'over_90' && data.aging[k] ? 'text-app-danger' : ''}">{moneyCents(data.aging[k])}</p>
         </div>
       {/each}
     </div>
 
-    <ul class="space-y-3">
+    <ul class="border-t border-app-ink/14">
       {#each data.customers as c (c.key)}
-        <li class="card overflow-hidden">
+        <li class="border-b border-app-ink/14">
           <button
             type="button"
-            class="flex min-h-14 w-full items-center justify-between gap-3 px-4 py-3 text-left"
+            class="flex min-h-14 w-full items-center justify-between gap-3 py-4 text-left"
             aria-expanded={!!open[c.key]}
             onclick={() => (open[c.key] = !open[c.key])}
           >
             <span class="min-w-0">
-              <span class="block truncate font-medium">{c.name}</span>
-              <span class="text-xs text-app-muted">{c.sales.length} {c.sales.length === 1 ? 'venta' : 'ventas'} · la más antigua, {ageText(c.oldest_days)}</span>
+              <span class="block truncate text-lg font-semibold leading-snug">{c.name}</span>
+              <span class="text-sm text-app-muted">{c.sales.length} {c.sales.length === 1 ? 'venta' : 'ventas'} · la más antigua, {ageText(c.oldest_days)}</span>
             </span>
             <span class="flex items-center gap-3">
               <span class="display text-2xl tabular-nums">{moneyCents(c.balance_cents)}</span>
@@ -124,9 +124,9 @@
             </span>
           </button>
           {#if open[c.key]}
-            <ul class="divide-y divide-app-ink/10 border-t border-app-ink/10">
+            <ul class="divide-y divide-app-ink/12 border-t border-app-ink/12 sm:pl-6">
               {#each c.sales as s (s.id)}
-                <li class="flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3 text-sm">
+                <li class="flex flex-wrap items-center gap-x-4 gap-y-2 py-3 text-[15px]">
                   <span class="font-medium">Venta #{s.folio}</span>
                   <span class="pill {ageTone(s.age_days)}">{ageText(s.age_days)}</span>
                   <span class="text-xs text-app-muted">Total {moneyCents(s.total_cents)} · abonado {moneyCents(s.total_cents - s.balance_cents)}</span>
