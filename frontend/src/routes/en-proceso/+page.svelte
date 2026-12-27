@@ -86,26 +86,26 @@
   {#if ld.loading}
     <div class="card"><LoadingRows /></div>
   {:else}
-    <div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
+    <div class="grid grid-cols-1 gap-x-10 gap-y-9 lg:grid-cols-2">
       {#each [{ title: 'En espera', icon: 'clock', items: waiting, to: 'in_progress' as ApptStatus, action: 'Pasar a consulta', time: 'arrived_at', empty: 'Nadie esperando.' }, { title: 'En consulta', icon: 'stethoscope', items: inRoom, to: 'completed' as ApptStatus, action: 'Terminar consulta', time: 'started_at', empty: 'Nadie en consulta.' }] as col}
-        <section class="card p-4 sm:p-5" aria-label={col.title}>
-          <h2 class="display flex items-baseline justify-between text-2xl">{col.title}<span class="rounded-full bg-app-ink/8 px-2.5 py-0.5 text-sm font-medium" data-testid="count-{col.to}">{col.items.length}</span></h2>
+        <section aria-label={col.title}>
+          <h2 class="display flex items-baseline justify-between border-b border-app-ink pb-2.5 text-2xl">{col.title}<span class="cifra font-body text-xl" data-testid="count-{col.to}">{col.items.length}</span></h2>
           {#if col.items.length === 0}
-            <p class="mt-3 text-sm text-app-muted">{col.empty}</p>
+            <p class="py-5 text-[15px] text-app-muted">{col.empty}</p>
           {:else}
-            <ul class="mt-3 grid gap-2.5">
+            <ul class="divide-y divide-app-ink/12">
               {#each col.items as a (a.id)}
-                <li class="rounded-xl border border-app-ink/10 p-3">
+                <li class="py-4">
                   <div class="flex flex-wrap items-start justify-between gap-2">
                     <div class="min-w-0">
-                      <p class="truncate font-medium">{name(a)}</p>
-                      <p class="text-xs text-app-muted">{a.startHour} · {a.service_name || a.details || 'Cita'}{a.professional_name ? ` · ${a.professional_name}` : ''}{a.room ? ` · ${a.room}` : ''}</p>
+                      <p class="truncate text-lg font-semibold leading-snug">{name(a)}</p>
+                      <p class="mt-0.5 text-sm text-app-muted">{a.startHour} · {a.service_name || a.details || 'Cita'}{a.professional_name ? ` · ${a.professional_name}` : ''}{a.room ? ` · ${a.room}` : ''}</p>
                     </div>
-                    <span class="whitespace-nowrap rounded-full bg-app-warning/14 px-2.5 py-0.5 text-xs font-medium">{since(a[col.time as 'arrived_at' | 'started_at'])}</span>
+                    <span class="cifra whitespace-nowrap text-[15px] {col.to === 'in_progress' ? 'text-app-warning' : 'text-app-primary'}">{since(a[col.time as 'arrived_at' | 'started_at'])}</span>
                   </div>
-                  <div class="mt-2.5 flex flex-wrap gap-2">
-                    {#if a.patient_id && canExpedient}<a class="btn-secondary !min-h-9" href="/pacientes/{a.patient_id}">Expediente</a>{/if}
-                    {#if canChangeStatus(a)}<button type="button" class="btn-primary !min-h-9" disabled={busy === a.id} onclick={() => move(a, col.to)}>{col.action}</button>{/if}
+                  <div class="mt-3 flex flex-wrap gap-2">
+                    {#if a.patient_id && canExpedient}<a class="btn-secondary" href="/pacientes/{a.patient_id}">Expediente</a>{/if}
+                    {#if canChangeStatus(a)}<button type="button" class="btn-primary" disabled={busy === a.id} onclick={() => move(a, col.to)}>{col.action}</button>{/if}
                   </div>
                 </li>
               {/each}
@@ -115,22 +115,22 @@
       {/each}
     </div>
 
-    <section class="card mt-4 p-4 sm:p-5" aria-label="Próximas citas de hoy">
-      <h2 class="display text-2xl">Por llegar hoy</h2>
+    <section class="mt-10" aria-label="Próximas citas de hoy">
+      <h2 class="display border-b border-app-ink/14 pb-2.5 text-2xl">Por llegar hoy</h2>
       {#if next.length === 0}
-        <p class="mt-3 text-sm text-app-muted">No hay más citas pendientes hoy.</p>
+        <p class="py-5 text-[15px] text-app-muted">No hay más citas pendientes hoy.</p>
       {:else}
-        <ul class="mt-3 divide-y divide-app-ink/8">
+        <ul class="divide-y divide-app-ink/12">
           {#each next as a (a.id)}
-            <li class="flex items-center justify-between gap-3 py-2 text-sm"><span class="min-w-0 truncate"><strong class="font-mono">{a.startHour}</strong> · {name(a)}</span>
-              {#if canChangeStatus(a)}<button type="button" class="btn-ghost !min-h-8 whitespace-nowrap" disabled={busy === a.id} onclick={() => move(a, 'arrived')}>Ya llegó</button>{/if}</li>
+            <li class="flex items-center justify-between gap-3 py-2 text-[15px]"><span class="flex min-w-0 items-baseline gap-4"><strong class="cifra w-14 flex-none text-lg">{a.startHour}</strong><span class="truncate font-semibold">{name(a)}</span></span>
+              {#if canChangeStatus(a)}<button type="button" class="btn-secondary whitespace-nowrap" disabled={busy === a.id} onclick={() => move(a, 'arrived')}>Ya llegó</button>{/if}</li>
           {/each}
         </ul>
       {/if}
     </section>
 
     {#if waiting.length === 0 && inRoom.length === 0 && next.length === 0}
-      <div class="card mt-4"><EmptyState icon="check" title="Consultorio tranquilo" text="Cuando alguien llegue a su cita aparecerá aquí." /></div>
+      <div class="mt-6"><EmptyState icon="check" title="Consultorio tranquilo" text="Cuando alguien llegue a su cita aparecerá aquí." /></div>
     {/if}
   {/if}
 </Guard>
