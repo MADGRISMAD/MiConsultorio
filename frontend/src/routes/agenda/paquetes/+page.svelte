@@ -99,16 +99,16 @@
   {:else if list.length === 0}
     <div class="card"><EmptyState icon="plus" title="Aún no hay paquetes" text="Crea, por ejemplo, «5 sesiones de terapia» con un precio menor al de las sesiones sueltas." /></div>
   {:else}
-    <ul class="grid gap-3 sm:grid-cols-2">
+    <ul class="border-t border-app-ink/14">
       {#each list as p (p.id)}
-        <li class="card flex flex-col gap-2 px-5 py-4 {p.active ? '' : 'opacity-60'}">
-          <div class="flex items-start justify-between gap-3">
-            <p class="min-w-0 font-semibold [overflow-wrap:anywhere]">{p.name}</p>
-            <p class="whitespace-nowrap font-mono text-lg font-semibold">{moneyCents(p.price_cents)}</p>
+        <li class="grid items-center gap-x-8 gap-y-3 border-b border-app-ink/12 py-5 sm:grid-cols-[minmax(0,1fr)_auto_auto]">
+          <div class="min-w-0">
+          <p class="text-lg font-semibold leading-snug [overflow-wrap:anywhere]">{p.name}{#if !p.active}<span class="pill ml-2 align-middle">Inactivo</span>{/if}</p>
+          <p class="mt-1 text-[15px] text-app-muted">{p.sessions} sesiones · {per(p)} cada una{p.service_name ? ` · ${p.service_name}` : ' · cualquier servicio'}</p>
+          <p class="mt-0.5 text-sm text-app-muted">{p.valid_days ? `Vigencia de ${p.valid_days} días desde la compra` : 'No vence'}{p.public ? ' · se muestra en tu página pública' : ''}</p>
           </div>
-          <p class="text-sm text-app-muted">{p.sessions} sesiones · {per(p)} cada una{p.service_name ? ` · ${p.service_name}` : ' · cualquier servicio'}</p>
-          <p class="text-xs text-app-muted">{p.valid_days ? `Vigencia de ${p.valid_days} días desde la compra` : 'No vence'}{p.public ? ' · se muestra en tu página pública' : ''}{p.active ? '' : ' · inactivo'}</p>
-          {#if canWrite}<button type="button" class="btn-secondary mt-1 self-start" onclick={() => openForm(p)}>Editar</button>{/if}
+          <p class="cifra whitespace-nowrap text-2xl">{moneyCents(p.price_cents)}</p>
+          {#if canWrite}<button type="button" class="btn-secondary justify-self-start" onclick={() => openForm(p)}>Editar</button>{/if}
         </li>
       {/each}
     </ul>
