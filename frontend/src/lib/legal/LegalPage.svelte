@@ -26,11 +26,11 @@
   <Nav home="/" />
 
   <main class="mx-auto max-w-6xl px-5 pb-28 pt-32 sm:px-8 sm:pt-40">
-    <p class="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-ink-soft">
+    <p class="flex items-center gap-2 text-sm font-medium text-ink-soft">
       <span class="h-1.5 w-1.5 rounded-full bg-signal"></span>Legal
     </p>
     <h1 class="mt-6 font-display text-[clamp(3rem,10vw,6.5rem)] font-normal leading-[0.92] tracking-[-0.035em]">{title}</h1>
-    <p class="mt-6 font-mono text-[11px] uppercase tracking-[0.14em] text-ink-soft">Última actualización: <Fill v={OPERATOR.actualizado} /></p>
+    <p class="mt-6 text-sm font-medium text-ink-soft">Última actualización: <Fill v={OPERATOR.actualizado} /></p>
     <p class="mt-6 max-w-2xl text-lg leading-relaxed text-ink-soft [text-wrap:pretty]">{intro}</p>
 
     {#if pendiente}
@@ -41,7 +41,7 @@
 
     <div class="mt-14 grid gap-12 border-t border-ink/10 pt-12 lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-20">
       <nav aria-label="Contenido" class="lg:sticky lg:top-28 lg:self-start">
-        <p class="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-soft">Contenido</p>
+        <p class="text-sm font-medium text-ink-soft">Contenido</p>
         <ol class="mt-4 space-y-2.5 text-[15px] leading-snug">
           {#each toc as t, i (t.id)}
             <li>
