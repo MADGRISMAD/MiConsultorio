@@ -40,7 +40,7 @@
     {#key slug}<BookingWizard {slug} {info} presetService={page.url.searchParams.get('servicio') ?? ''} />{/key}
   {:else if view === 'missing'}
     <section class="card px-6 py-9">
-      <div class="grid h-12 w-12 place-items-center rounded-full bg-app-ink/8 text-app-muted"><Icon name="calendar" size={24} /></div>
+      <Icon name="calendar" size={34} class="text-app-muted" />
       <h1 class="display mt-4 text-3xl leading-tight">{t('booking.missingTitle')}</h1>
       <p class="mt-3 text-app-muted">{t('booking.missingText')}</p>
     </section>
