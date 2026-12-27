@@ -54,7 +54,7 @@
             <tr>
               <td class="td whitespace-nowrap text-app-muted">{when(m.created_at)}</td>
               <td class="td">{REASON_LABELS[m.reason] ?? m.reason}</td>
-              <td class="td text-right font-medium tabular-nums {m.delta > 0 ? 'text-app-accent' : m.delta < 0 ? 'text-app-danger' : 'text-app-muted'}">{m.delta > 0 ? '+' : ''}{qty(m.delta)}</td>
+              <td class="td text-right font-medium tabular-nums {m.delta > 0 ? 'text-app-success' : m.delta < 0 ? 'text-app-danger' : 'text-app-muted'}">{m.delta > 0 ? '+' : ''}{qty(m.delta)}</td>
               <td class="td text-right tabular-nums">{qty(m.balance)}</td>
               <td class="td text-app-muted">{m.by || '—'}</td>
               <td class="td text-app-muted">{m.note || '—'}</td>

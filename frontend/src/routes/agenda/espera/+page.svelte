@@ -23,7 +23,7 @@
   const STATUS: Record<WaitlistStatus, { label: string; cls: string }> = {
     waiting: { label: 'En espera', cls: 'bg-app-ink/8 text-app-ink' },
     offered: { label: 'Lugar ofrecido', cls: 'bg-app-primary/12 text-app-primary' },
-    booked: { label: 'Agendó', cls: 'bg-app-accent/14 text-app-accent' },
+    booked: { label: 'Agendó', cls: 'bg-app-success/12 text-app-success' },
     expired: { label: 'Venció', cls: 'bg-app-ink/8 text-app-muted' },
     cancelled: { label: 'Quitado', cls: 'bg-app-ink/8 text-app-muted' }
   };

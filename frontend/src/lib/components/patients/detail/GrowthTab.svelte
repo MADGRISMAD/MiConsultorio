@@ -71,11 +71,11 @@
     <div><EmptyState icon="activity" title="Sin mediciones todavía" text="Las gráficas se arman con el peso, la talla y el perímetro cefálico que captures en las consultas de la bitácora." /></div>
   {:else}
     {#if data.reference_status === 'no_references'}
-      <p class="mb-4 flex items-start gap-2 rounded-xl bg-app-warning/10 px-3.5 py-3 text-sm"><Icon name="info" size={18} />Aún no hay tablas de referencia para este paciente. Un administrador puede cargarlas en Ajustes. Mientras tanto se muestran solo las mediciones del paciente.</p>
+      <p class="mb-4 flex items-start gap-2 rounded-xl border border-app-warning/50 px-3.5 py-3 text-sm"><Icon name="info" size={18} />Aún no hay tablas de referencia para este paciente. Un administrador puede cargarlas en Ajustes. Mientras tanto se muestran solo las mediciones del paciente.</p>
     {:else if data.reference_status === 'no_birth_date'}
-      <p class="mb-4 flex items-start gap-2 rounded-xl bg-app-warning/10 px-3.5 py-3 text-sm"><Icon name="info" size={18} />Falta la fecha de nacimiento: sin ella no se puede calcular la edad ni ubicar las mediciones en las curvas.</p>
+      <p class="mb-4 flex items-start gap-2 rounded-xl border border-app-warning/50 px-3.5 py-3 text-sm"><Icon name="info" size={18} />Falta la fecha de nacimiento: sin ella no se puede calcular la edad ni ubicar las mediciones en las curvas.</p>
     {:else if data.reference_status === 'no_sex'}
-      <p class="mb-4 flex items-start gap-2 rounded-xl bg-app-warning/10 px-3.5 py-3 text-sm"><Icon name="info" size={18} />Las curvas de referencia dependen del sexo (Mujer u Hombre) del paciente: complétalo en sus datos para verlas.</p>
+      <p class="mb-4 flex items-start gap-2 rounded-xl border border-app-warning/50 px-3.5 py-3 text-sm"><Icon name="info" size={18} />Las curvas de referencia dependen del sexo (Mujer u Hombre) del paciente: complétalo en sus datos para verlas.</p>
     {:else if data.reference_status === 'animal'}
       <p class="mb-4 flex items-start gap-2 rounded-xl bg-app-ink/5 px-3.5 py-3 text-sm text-app-muted"><Icon name="info" size={18} />Las tablas OMS/CDC son para personas; para animales se muestra la evolución del peso sin curvas de referencia.</p>
     {:else if data.standards.length > 0}

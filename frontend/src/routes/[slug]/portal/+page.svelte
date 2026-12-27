@@ -44,7 +44,7 @@
   {#if view === 'loading'}
     <div class="card-empty" role="status">{t('common.loading')}</div>
   {:else if view === 'login' && info}
-    {#if expired}<p class="mb-4 rounded-xl bg-app-warning/14 px-3.5 py-3 text-sm font-medium text-app-warning" role="status">{t('portal.sessionEnded')}</p>{/if}
+    {#if expired}<p class="mb-4 rounded-xl border border-app-warning/50 px-3.5 py-3 text-sm font-medium text-app-warning" role="status">{t('portal.sessionEnded')}</p>{/if}
     <PortalLogin {slug} {info} onsignedin={() => { expired = false; view = 'app'; }} />
   {:else if view === 'app'}
     {#key slug}

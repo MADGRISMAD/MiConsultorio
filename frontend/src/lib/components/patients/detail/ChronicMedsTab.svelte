@@ -121,7 +121,7 @@
   </div>
 
   {#if alerts}
-    <div class="mb-4 rounded-2xl bg-app-warning/12 p-4" role="status">
+    <div class="mb-4 rounded-2xl border border-app-warning/50 p-4" role="status">
       <p class="flex items-center gap-2 text-sm font-semibold"><Icon name="alert" size={18} />Revisa antes de continuar</p>
       <ul class="mt-1 space-y-0.5 text-sm">
         {#each alerts.allergies as a}<li>{a.message}</li>{/each}

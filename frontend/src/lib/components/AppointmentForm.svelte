@@ -203,7 +203,7 @@
     <p class="flex items-start gap-2 rounded-xl bg-app-danger/10 px-3.5 py-2.5 text-sm font-medium text-app-danger sm:col-span-2" role="alert"><Icon name="alert" size={17} class="mt-0.5 flex-none" />{pending.message}</p>
   {/if}
   {#if warning}
-    <p class="flex items-start gap-2 rounded-xl bg-app-warning/12 px-3.5 py-2.5 text-sm font-medium text-app-warning sm:col-span-2" role="status"><Icon name="clock" size={17} class="mt-0.5 flex-none" />{warning} Puedes agendarla de todos modos.</p>
+    <p class="flex items-start gap-2 rounded-xl border border-app-warning/50 px-3.5 py-2.5 text-sm font-medium text-app-warning sm:col-span-2" role="status"><Icon name="clock" size={17} class="mt-0.5 flex-none" />{warning} Puedes agendarla de todos modos.</p>
   {/if}
 
   <label class="block">
@@ -224,7 +224,7 @@
   </label>
 
   {#if conflict}
-    <div class="rounded-xl bg-app-warning/12 px-3.5 py-3 text-sm sm:col-span-2" role="alert">
+    <div class="rounded-xl border border-app-warning/50 px-3.5 py-3 text-sm sm:col-span-2" role="alert">
       <p class="flex items-start gap-2 font-medium text-app-warning"><Icon name="alert" size={17} class="mt-0.5 flex-none" />{conflict.message}</p>
       {#if conflict.code === 'SLOT_TAKEN'}
         <label class="mt-2 flex cursor-pointer items-center gap-2 text-app-ink">

@@ -208,7 +208,7 @@
         <label class="label" for="{uid}-cost">Costo (opcional)</label>
         <input id="{uid}-cost" class="field" bind:value={costStr} inputmode="decimal" autocomplete="off" placeholder="0.00" aria-invalid={!!errors.cost} aria-describedby="{uid}-cost-h" />
         <p id="{uid}-cost-h" class="hint" class:text-app-danger={!!errors.cost} aria-live="polite">
-          {#if errors.cost}{errors.cost}{:else if margin !== null}Margen: <strong class={margin < 0 ? 'text-app-danger' : 'text-app-accent'}>{pct(margin)}</strong> sobre el precio{:else}Con el costo calculamos tu margen.{/if}
+          {#if errors.cost}{errors.cost}{:else if margin !== null}Margen: <strong class={margin < 0 ? 'text-app-danger' : 'text-app-success'}>{pct(margin)}</strong> sobre el precio{:else}Con el costo calculamos tu margen.{/if}
         </p>
       </div>
     </div>

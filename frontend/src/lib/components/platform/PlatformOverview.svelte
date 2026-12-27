@@ -25,7 +25,7 @@
   const today = new Date().toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long' });
   const hour = new Date().getHours();
   const greeting = hour < 12 ? 'Buenos días' : hour < 19 ? 'Buenas tardes' : 'Buenas noches';
-  const tone = { past_due: 'bg-app-warning/14 text-app-warning', trial_expired: 'bg-app-warning/14 text-app-warning', trial_ending: 'bg-app-primary/12 text-app-primary' };
+  const tone = { past_due: 'text-app-warning', trial_expired: 'text-app-warning', trial_ending: 'bg-app-primary/12 text-app-primary' };
 </script>
 
 <PageHeader title="Resumen" subtitle="{greeting}, {session.user?.name?.split(' ')[0]}. {today}." />

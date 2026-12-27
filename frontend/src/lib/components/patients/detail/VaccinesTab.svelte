@@ -150,7 +150,7 @@
   </div>
 
   {#if upcoming.length}
-    <div class="mb-4 rounded-2xl bg-app-warning/12 p-4" role="status">
+    <div class="mb-4 rounded-2xl border border-app-warning/50 p-4" role="status">
       <p class="flex items-center gap-2 text-sm font-semibold"><Icon name="alert" size={18} />Refuerzos pendientes</p>
       <ul class="mt-1 space-y-0.5 text-sm">
         {#each upcoming as v (v.id)}<li>{v.name}: <strong>{d(v.next_due)}</strong> {status(v) === 'late' ? '(vencida)' : '(por vencer)'}</li>{/each}

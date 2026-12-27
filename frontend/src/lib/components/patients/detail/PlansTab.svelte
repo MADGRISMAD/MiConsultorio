@@ -190,7 +190,7 @@
             {#if p.notes}<p class="whitespace-pre-line text-sm text-app-muted">{p.notes}</p>{/if}
             {#if p.status === 'cancelled'}<p class="text-sm text-app-danger">Cancelado: {p.cancel_reason}</p>{/if}
             {#if p.accepted_at}<p class="text-xs text-app-muted">Aceptado por {p.accepted_by_name} el {d(p.accepted_at)} (versión {p.accepted_version}).</p>{/if}
-            {#if needsSignature(p) && p.accepted_version > 0}<p class="rounded-xl bg-app-warning/12 p-3 text-sm" role="status">Hay conceptos nuevos (versión {p.version}) que aún no tienen firma.</p>{/if}
+            {#if needsSignature(p) && p.accepted_version > 0}<p class="rounded-xl border border-app-warning/50 p-3 text-sm" role="status">Hay conceptos nuevos (versión {p.version}) que aún no tienen firma.</p>{/if}
 
             {#each phases(p) as ph}
               {@const list = p.items.filter((i) => i.phase === ph)}

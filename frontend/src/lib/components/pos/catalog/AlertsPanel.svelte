@@ -52,7 +52,7 @@
 <section class="mb-7" aria-labelledby="{uid}-t">
   <div class="flex flex-wrap items-center justify-between gap-3 py-2">
     <h2 id="{uid}-t" class="flex items-center gap-2 text-base font-semibold">
-      <Icon name="alert" size={18} class={total ? 'text-app-warning' : 'text-app-accent'} />Alertas de inventario
+      <Icon name="alert" size={18} class={total ? 'text-app-warning' : 'text-app-success'} />Alertas de inventario
       {#if alerts}<span class="pill {total ? 'pill-warn' : 'pill-ok'}">{total || 'Todo en orden'}</span>{/if}
     </h2>
     <div class="flex items-center gap-2 text-sm">

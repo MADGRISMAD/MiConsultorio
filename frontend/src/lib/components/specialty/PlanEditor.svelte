@@ -113,7 +113,7 @@
 <Modal {open} title={mode === 'create' ? 'Nuevo plan de tratamiento' : mode === 'edit' ? 'Editar plan' : 'Agregar conceptos al plan'} {onclose} wide>
   <div class="space-y-4">
     {#if mode === 'add'}
-      <p class="rounded-xl bg-app-warning/12 p-3 text-sm">El plan ya fue aceptado. Los conceptos nuevos crean la versión {(plan?.version ?? 1) + 1} y piden una nueva firma; lo ya aceptado se conserva.</p>
+      <p class="rounded-xl border border-app-warning/50 p-3 text-sm">El plan ya fue aceptado. Los conceptos nuevos crean la versión {(plan?.version ?? 1) + 1} y piden una nueva firma; lo ya aceptado se conserva.</p>
       <div>
         <label class="label" for="{uid}-reason">Motivo</label>
         <input id="{uid}-reason" class="field" maxlength="300" bind:value={reason} placeholder="Ej. Hallazgo en la revisión del 12 de marzo" />

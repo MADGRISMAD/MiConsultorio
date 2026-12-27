@@ -247,13 +247,13 @@
     <UpdateBanner />
 
     {#if session.user?.mustSetup2fa}
-      <div class="border-b border-app-warning/30 bg-app-warning/10 px-4 py-2.5 text-center text-sm" role="alert">
+      <div class="border-b border-app-warning/50 bg-app-panel px-4 py-2.5 text-center text-sm" role="alert">
         Tu consultorio exige verificación en dos pasos para ver datos clínicos. <a href="/cuenta" class="font-semibold underline">Actívala en Mi cuenta</a>.
       </div>
     {/if}
 
     {#if session.user?.role === 'doctor' && !session.user.professional?.cedula?.trim()}
-      <div class="border-b border-app-warning/30 bg-app-warning/10 px-4 py-2.5 text-center text-sm" role="alert">
+      <div class="border-b border-app-warning/50 bg-app-panel px-4 py-2.5 text-center text-sm" role="alert">
         No has registrado tu cédula profesional, así que tendrás una experiencia limitada en la plataforma hasta que la registres. <a href="/cuenta" class="font-semibold underline">Registrarla en Mi cuenta</a>.
       </div>
     {/if}

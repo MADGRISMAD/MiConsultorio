@@ -138,7 +138,7 @@
         </ul>
       </div>
       {#if done.credit_note_pending}
-        <p class="rounded-xl bg-app-warning/10 px-3.5 py-3 text-sm"><Icon name="alert" size={16} class="mr-1 inline" />Esta venta tiene factura emitida: falta emitir la <strong>nota de crédito (CFDI de egreso)</strong> con tu proveedor o contador. Caresia todavía no la genera.</p>
+        <p class="rounded-xl border border-app-warning/50 px-3.5 py-3 text-sm"><Icon name="alert" size={16} class="mr-1 inline" />Esta venta tiene factura emitida: falta emitir la <strong>nota de crédito (CFDI de egreso)</strong> con tu proveedor o contador. Caresia todavía no la genera.</p>
       {/if}
       <OpError op={printOp} />
     </div>

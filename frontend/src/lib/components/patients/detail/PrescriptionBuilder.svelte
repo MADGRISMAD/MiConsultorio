@@ -292,7 +292,7 @@
         <datalist id="rx-freq">{#each FREQ as f}<option value={f}></option>{/each}</datalist>
         <datalist id="rx-dur">{#each DUR as f}<option value={f}></option>{/each}</datalist>
         {#if allergies.length}
-          <div class="flex items-start gap-2.5 rounded-xl bg-app-warning/15 px-3.5 py-3 text-sm" role="status">
+          <div class="flex items-start gap-2.5 rounded-xl border border-app-warning/50 px-3.5 py-3 text-sm" role="status">
             <Icon name="alert" size={18} />
             <span><strong>Alergias registradas:</strong> {allergies.join(', ')}.</span>
           </div>

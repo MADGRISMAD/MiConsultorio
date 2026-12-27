@@ -137,7 +137,7 @@
   <OpError op={op} class="mt-3" />
 
   {#if affected}
-    <div class="mt-4 rounded-xl bg-app-warning/12 px-3.5 py-3 text-sm" role="status">
+    <div class="mt-4 rounded-xl border border-app-warning/50 px-3.5 py-3 text-sm" role="status">
       {#if affected.length === 0}
         <p class="font-medium text-app-ink">No hay citas dentro de ese bloqueo.</p>
       {:else}
