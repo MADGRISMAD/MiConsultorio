@@ -62,7 +62,7 @@
 </script>
 
 {#if !ld.loading || charges.length}
-  <section class="card mb-5 {charges.length ? 'p-4 sm:p-5' : 'px-4 py-2.5'}" aria-labelledby="precuentas-title" data-testid="consult-charges-panel">
+  <section class="mb-5" aria-labelledby="precuentas-title" data-testid="consult-charges-panel">
     <div class="flex flex-wrap items-center justify-between gap-2">
       <h2 id="precuentas-title" class="section-title flex items-center gap-2">
         <Icon name="receipt" size={14} />{charges.length ? 'Por cobrar de consulta' : 'Sin pre-cuentas pendientes'}
@@ -78,16 +78,16 @@
     {/if}
     <div aria-live="polite">
       {#if charges.length}
-        <ul class="mt-3 grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
+        <ul class="mt-2 grid gap-x-8 border-t border-app-ink/14 sm:grid-cols-2">
           {#each charges.slice(0, showAll ? charges.length : 3) as c (c.id)}
-            <li class="flex items-center justify-between gap-3 rounded-xl border border-app-ink/10 px-3 py-2.5 {activeId === c.id ? 'bg-app-primary/10' : ''}">
+            <li class="flex items-center justify-between gap-3 border-b border-app-ink/12 py-3 {activeId === c.id ? 'bg-app-primary/10' : ''}">
               <div class="min-w-0">
-                <p class="truncate text-sm font-medium">{c.patient_name}</p>
-                <p class="truncate text-xs text-app-muted">{c.professional_name || c.created_by} · {c.item_count} {c.item_count === 1 ? 'concepto' : 'conceptos'} · {ago(c.sent_at)}</p>
+                <p class="truncate text-[15px] font-semibold">{c.patient_name}</p>
+                <p class="truncate text-sm text-app-muted">{c.professional_name || c.created_by} · {c.item_count} {c.item_count === 1 ? 'concepto' : 'conceptos'} · {ago(c.sent_at)}</p>
               </div>
               <div class="flex shrink-0 items-center gap-3">
-                <span class="text-sm font-semibold tabular-nums">{moneyCents(c.total_cents)}</span>
-                <button type="button" class="btn-primary min-h-9 px-3.5 text-[13px]" disabled={activeId === c.id} onclick={() => onopen(c)} aria-label="Cobrar la pre-cuenta de {c.patient_name}">Cobrar</button>
+                <span class="cifra text-[15px]">{moneyCents(c.total_cents)}</span>
+                <button type="button" class="btn-primary !px-4" disabled={activeId === c.id} onclick={() => onopen(c)} aria-label="Cobrar la pre-cuenta de {c.patient_name}">Cobrar</button>
               </div>
             </li>
           {/each}

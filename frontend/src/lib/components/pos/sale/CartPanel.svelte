@@ -84,7 +84,7 @@
   <div class="min-h-0 flex-1 overflow-y-auto px-4">
     {#if cart.empty}
       <div class="grid place-items-center px-4 py-10 text-center text-sm text-app-muted">
-        <span class="mb-3 grid h-12 w-12 place-items-center rounded-2xl bg-app-primary/10 text-app-primary"><Icon name="receipt" size={22} /></span>
+        <Icon name="receipt" size={30} class="mb-3 text-app-primary" />
         La cuenta está vacía.<br />Toca un concepto del catálogo o escanea un código.
       </div>
     {:else}
@@ -94,8 +94,8 @@
           <li class="py-3">
             <div class="flex items-start justify-between gap-3">
               <div class="min-w-0">
-                <p class="text-[15px] font-medium leading-snug">{l.name}</p>
-                <p class="text-xs text-app-muted tabular-nums">
+                <p class="text-[15px] font-semibold leading-snug">{l.name}</p>
+                <p class="text-sm text-app-muted tabular-nums">
                   {moneyCents(l.price_cents)}{isPiece(l) ? '' : ` / ${l.unit}`}
                   {#if l.price_cents !== l.base_price_cents}<span class="pill pill-warn ml-1">Precio editado</span>{/if}
                 </p>
@@ -103,12 +103,12 @@
               <div class="text-right">
                 <p class="font-medium tabular-nums">{moneyCents(gross - (cart.allowDiscounts ? l.discount_cents : 0))}</p>
                 {#if cart.allowDiscounts && l.discount_cents > 0}
-                  <p class="text-xs text-app-accent tabular-nums">−{moneyCents(l.discount_cents)}</p>
+                  <p class="text-xs text-app-success tabular-nums">−{moneyCents(l.discount_cents)}</p>
                 {/if}
               </div>
             </div>
             <div class="mt-2 flex items-center gap-2">
-              <div class="inline-flex items-center rounded-full ring-1 ring-inset ring-app-ink/15">
+              <div class="inline-flex items-center rounded-xl ring-1 ring-inset ring-app-ink/15">
                 <button type="button" class="icon-btn h-11 w-11" aria-label={l.qty <= 1 ? `Quitar ${l.name}` : `Quitar una unidad de ${l.name}`} onclick={() => step(l, -1)}>
                   {#if l.qty <= 1}<Icon name="trash" size={16} />{:else}<span aria-hidden="true" class="text-lg leading-none">−</span>{/if}
                 </button>
@@ -140,7 +140,7 @@
               <button type="button" class="icon-btn danger ml-auto h-11 w-11" aria-label="Eliminar {l.name}" onclick={() => cart.remove(l.key)}><Icon name="x" size={16} /></button>
             </div>
             {#if editing === l.key}
-              <div id="{uid}-{l.key}" class="mt-2 grid gap-3 rounded-xl bg-app-elevated p-3 sm:grid-cols-2">
+              <div id="{uid}-{l.key}" class="mt-2 grid gap-3 border-t border-app-ink/12 pt-3 sm:grid-cols-2">
                 {#if canEditPrice}
                   <MoneyInput
                     id="{uid}-p-{l.key}"
@@ -201,7 +201,7 @@
         {/if}
       </div>
       {#if cart.origin}
-        <p class="flex items-center gap-2 rounded-xl bg-app-primary/10 px-3 py-2 text-xs text-app-primary" data-testid="cart-origin">
+        <p class="flex items-center gap-2 text-sm text-app-muted" data-testid="cart-origin">
           <Icon name="info" size={14} />{cart.origin}
         </p>
       {/if}
@@ -226,7 +226,7 @@
     {/if}
   </div>
 
-  <div class="border-t border-app-ink/10 bg-app-elevated/50 px-4 py-4">
+  <div class="tinta px-4 py-4">
     {#if cart.allowDiscounts && !cart.empty && !discOpen && !discHas}
       <button type="button" class="btn-ghost -ml-3 mb-1 min-h-11 px-3" onclick={() => (discOpen = true)}><Icon name="tag" size={16} />Agregar descuento</button>
     {:else if cart.allowDiscounts && !cart.empty}
@@ -256,17 +256,17 @@
       </div>
     {/if}
 
-    <dl class="space-y-1 text-sm" aria-live="polite">
+    <dl class="space-y-1 text-[15px]" aria-live="polite">
       <div class="flex justify-between"><dt class="text-app-muted">Subtotal</dt><dd class="tabular-nums">{moneyCents(cart.gross)}</dd></div>
       {#if cart.discountTotal > 0}
-        <div class="flex justify-between"><dt class="text-app-muted">Descuento</dt><dd class="tabular-nums text-app-accent">−{moneyCents(cart.discountTotal)}</dd></div>
+        <div class="flex justify-between"><dt class="text-app-muted">Descuento</dt><dd class="tabular-nums text-app-success">−{moneyCents(cart.discountTotal)}</dd></div>
       {/if}
       {#if showTax && cart.tax > 0}
         <div class="flex justify-between"><dt class="text-app-muted">IVA incluido</dt><dd class="tabular-nums">{moneyCents(cart.tax)}</dd></div>
       {/if}
       <div class="flex items-baseline justify-between pt-1">
         <dt class="font-medium">Total</dt>
-        <dd class="display text-4xl tabular-nums" data-testid="cart-total">{moneyCents(cart.total)}</dd>
+        <dd class="cifra text-4xl" data-testid="cart-total">{moneyCents(cart.total)}</dd>
       </div>
     </dl>
     {#if cart.problem && !cart.empty}

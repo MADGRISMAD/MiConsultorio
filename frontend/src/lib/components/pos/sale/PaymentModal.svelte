@@ -270,10 +270,10 @@
   <div class="grid gap-6 md:grid-cols-[1fr_1.1fr]">
     <!-- left: total + payments so far -->
     <div class="space-y-4">
-      <div class="rounded-2xl bg-app-elevated p-4" aria-live="polite">
+      <div class="tinta rounded-xl p-5" aria-live="polite">
         <p class="section-title">{totalLabel}</p>
-        <p class="display text-5xl tabular-nums">{moneyCents(total)}</p>
-        <p class="mt-1 text-sm {remaining === 0 ? 'font-medium text-app-accent' : remaining < 0 ? 'font-medium text-app-danger' : 'text-app-muted'}">
+        <p class="cifra mt-1 text-5xl">{moneyCents(total)}</p>
+        <p class="mt-1 text-sm {remaining === 0 ? 'font-medium text-app-success' : remaining < 0 ? 'font-medium text-app-danger' : 'text-app-muted'}">
           {#if remaining > 0 && flexible}{partial ? 'Quedará un saldo de' : 'Quedará a abonos'} <strong class="tabular-nums">{moneyCents(remaining)}</strong>
           {:else if remaining > 0}Falta <strong class="tabular-nums">{moneyCents(remaining)}</strong>
           {:else if remaining === 0}Pagos completos
@@ -293,9 +293,9 @@
       {/if}
 
       {#if deposit && depositFits}
-        <button type="button" class="flex w-full items-center justify-between gap-3 rounded-2xl bg-app-accent/10 px-3.5 py-3 text-left text-sm ring-1 ring-inset ring-app-accent/30" onclick={applyDeposit}>
+        <button type="button" class="flex w-full items-center justify-between gap-3 rounded-2xl px-3.5 py-3 text-left text-sm ring-1 ring-inset ring-app-success/50 hover:bg-app-surface" onclick={applyDeposit}>
           <span><span class="block font-medium">El paciente ya pagó un anticipo en línea</span><span class="block text-xs text-app-muted">Aplícalo para que solo cobres el resto.</span></span>
-          <span class="font-semibold text-app-accent">Aplicar {moneyCents(deposit.cents)}</span>
+          <span class="font-semibold text-app-success">Aplicar {moneyCents(deposit.cents)}</span>
         </button>
       {/if}
 
@@ -316,7 +316,7 @@
                 {#if !p.intent_id}
                   <button type="button" class="icon-btn danger h-11 w-11" aria-label="Quitar pago de {label(p.method)}" onclick={() => (payments = payments.filter((x) => x.id !== p.id))}><Icon name="x" size={16} /></button>
                 {:else}
-                  <span class="grid h-11 w-11 place-items-center text-app-accent" title="Cobro ya realizado"><Icon name="check" size={16} /></span>
+                  <span class="grid h-11 w-11 place-items-center text-app-success" title="Cobro ya realizado"><Icon name="check" size={16} /></span>
                 {/if}
               </div>
             </li>
@@ -375,7 +375,7 @@
               {#if charge.status === 'open'}
                 <span class="spin mx-auto mb-3 block h-6 w-6"></span>
                 <p class="font-medium">{charge.kind === 'point' ? 'Pídele al paciente que pase su tarjeta en la terminal' : 'Esperando el pago del paciente'}</p>
-                <p class="display mt-1 text-3xl tabular-nums">{moneyCents(charge.amount)}</p>
+                <p class="cifra mt-1 text-3xl">{moneyCents(charge.amount)}</p>
                 {#if charge.kind === 'link' && charge.url}
                   <div class="mt-4 flex flex-col items-center gap-3">
                     <QrCode value={charge.url} />
@@ -398,7 +398,7 @@
             <MoneyInput id="{uid}-amt" label="Monto" bind:cents={amount} onenter={startCharge} />
             {#if method === 'mp_point'}
               {#if pointState?.ok}
-                <p class="flex items-center gap-2 text-sm text-app-muted"><Icon name="check" size={16} class="text-app-accent" />Terminal lista{pointState.terminal_label ? `: ${pointState.terminal_label}` : ''}</p>
+                <p class="flex items-center gap-2 text-sm text-app-muted"><Icon name="check" size={16} class="text-app-success" />Terminal lista{pointState.terminal_label ? `: ${pointState.terminal_label}` : ''}</p>
               {:else if pointState}
                 <Alert>{pointState.message} <a class="underline" href="/ajustes?s=terminal">Ir a Ajustes</a></Alert>
               {/if}
@@ -423,7 +423,7 @@
             </div>
             <div class="flex items-baseline justify-between rounded-xl bg-app-elevated px-4 py-3" aria-live="polite">
               <span class="text-sm text-app-muted">Resto en efectivo</span>
-              <span class="display text-3xl tabular-nums">{cashPart != null ? moneyCents(cashPart) : '—'}</span>
+              <span class="cifra text-3xl">{cashPart != null ? moneyCents(cashPart) : '—'}</span>
             </div>
             {#if cashPart != null}
               <div>
@@ -437,7 +437,7 @@
               </div>
               <div class="flex items-baseline justify-between rounded-xl bg-app-elevated px-4 py-3" aria-live="polite">
                 <span class="text-sm text-app-muted">Cambio</span>
-                <span class="display text-3xl tabular-nums {received != null && received < cashPart ? 'text-app-danger' : ''}">
+                <span class="cifra text-3xl {received != null && received < cashPart ? 'text-app-danger' : ''}">
                   {received != null && received < cashPart ? 'Falta ' + moneyCents(cashPart - received) : moneyCents(mixedChange)}
                 </span>
               </div>
@@ -466,7 +466,7 @@
               </div>
               <div class="flex items-baseline justify-between rounded-xl bg-app-elevated px-4 py-3" aria-live="polite">
                 <span class="text-sm text-app-muted">Cambio</span>
-                <span class="display text-3xl tabular-nums {received != null && amount != null && received < amount ? 'text-app-danger' : ''}">
+                <span class="cifra text-3xl {received != null && amount != null && received < amount ? 'text-app-danger' : ''}">
                   {received != null && amount != null && received < amount ? 'Falta ' + moneyCents(amount - received) : moneyCents(change)}
                 </span>
               </div>
@@ -481,7 +481,7 @@
         {/if}
         {#if formError}<Alert>{formError}</Alert>{/if}
       {:else if remaining === 0}
-        <div class="grid place-items-center rounded-2xl bg-app-accent/10 px-4 py-10 text-center text-app-accent">
+        <div class="grid place-items-center rounded-xl px-4 py-10 text-center ring-1 ring-inset ring-app-success/50 text-app-success">
           <Icon name="check" size={28} />
           <p class="mt-2 font-medium">La cuenta está cubierta.</p>
           <p class="text-sm">Confirma el cobro para registrar la venta.</p>

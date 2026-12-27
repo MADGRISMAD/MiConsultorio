@@ -341,13 +341,13 @@
 
 <PageHeader title="Punto de venta" subtitle="Cobra servicios y productos, divide el pago y entrega el ticket.">
   {#snippet actions()}
-    <a href="/pos/ventas" class="btn-secondary min-h-9 px-3.5 text-[13px]"><Icon name="receipt" size={15} />Ventas anteriores</a>
+    <a href="/pos/ventas" class="btn-secondary"><Icon name="receipt" size={15} />Ventas anteriores</a>
     {#if cash}
-      <a href="/pos/caja" class="pill pill-ok min-h-9 px-3.5 text-[13px]" title="Ver caja">
+      <a href="/pos/caja" class="btn-ghost !text-app-success" title="Ver caja">
         <Icon name="cash" size={15} />Caja abierta · desde {sinceText(cash.opened_at)} · {cash.sales} {cash.sales === 1 ? 'venta' : 'ventas'}
       </a>
     {:else if settings && !ld.loading}
-      <a href="/pos/caja" class="pill pill-warn min-h-9 px-3.5 text-[13px]"><Icon name="lock" size={15} />Caja cerrada</a>
+      <a href="/pos/caja" class="btn-ghost !text-app-warning"><Icon name="lock" size={15} />Caja cerrada</a>
     {/if}
   {/snippet}
 </PageHeader>
@@ -364,13 +364,13 @@
   {#if !ld.loading && settings}<ConsultChargesPanel activeId={cart.consultChargeId} refreshKey={chargesKey} onopen={openCharge} />{/if}
   {#if !ld.loading && settings}<TodayAppointments activeId={cart.appointmentId} refreshKey={chargesKey} onopen={openAppointment} />{/if}
   {#if needsCash && !ld.loading}
-    <div class="card mb-5 flex flex-wrap items-center justify-between gap-3 border-app-warning/40 bg-app-warning/10 px-4 py-3" role="status">
-      <p class="flex items-center gap-2 text-sm font-medium text-app-warning"><Icon name="lock" size={18} />Caja cerrada. Puedes preparar la cuenta; se abre al cobrar.</p>
+    <div class="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-app-warning/50 px-4 py-3" role="status">
+      <p class="flex items-center gap-2 text-[15px] font-medium"><Icon name="lock" size={18} class="flex-none text-app-warning" />Caja cerrada. Puedes preparar la cuenta; se abre al cobrar.</p>
       <button type="button" class="btn-primary min-h-11" onclick={() => ((afterCash = null), (cashOpen = true))}>Abrir caja</button>
     </div>
   {/if}
 
-  <div class="grid gap-5 lg:grid-cols-[minmax(0,1fr)_24rem] xl:grid-cols-[minmax(0,1fr)_27rem]">
+  <div class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_24rem] xl:grid-cols-[minmax(0,1fr)_27rem]">
     <CatalogBrowser {items} loading={ld.loading} allowNegative={settings?.allow_negative_stock ?? false} {inCart} onadd={add} />
 
     <aside class="min-w-0 {cart.empty ? 'hidden lg:flex' : ''} lg:sticky lg:top-4 lg:flex lg:max-h-[calc(100dvh-2rem)] lg:flex-col">
@@ -380,10 +380,10 @@
 
   <!-- phones and tablets in portrait: the total and Cobrar stay within reach -->
   {#if !cart.empty}
-    <div class="sticky bottom-0 z-10 -mx-4 mt-4 flex items-center gap-3 border-t border-app-ink/10 bg-app-panel/95 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6 lg:hidden">
+    <div class="sticky bottom-0 z-10 -mx-4 mt-4 flex items-center gap-3 border-t border-app-ink/14 bg-app-panel px-4 py-3 sm:-mx-6 sm:px-6 lg:hidden">
       <a href="#cuenta" class="min-w-0 flex-1" aria-label="Ver la cuenta">
         <span class="block text-xs text-app-muted">{cart.count} {cart.count === 1 ? 'concepto' : 'conceptos'} · ver cuenta</span>
-        <span class="display block text-2xl tabular-nums" aria-live="polite">{moneyCents(cart.total)}</span>
+        <span class="cifra block text-2xl" aria-live="polite">{moneyCents(cart.total)}</span>
       </a>
       <button type="button" class="btn-primary min-h-12 px-8 text-base" disabled={!!cart.problem || ld.loading} onclick={checkoutClicked}>Cobrar</button>
     </div>

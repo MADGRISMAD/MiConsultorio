@@ -121,7 +121,7 @@
       {#each Array(8) as _, n (n)}<div class="h-28 animate-pulse rounded-2xl bg-app-ink/5"></div>{/each}
     </div>
   {:else if filtered.length === 0}
-    <div class="card mt-4">
+    <div class="mt-4">
       <EmptyState
         icon="search"
         title={items.length ? 'Sin resultados' : 'Aún no hay conceptos'}
@@ -138,24 +138,22 @@
             type="button"
             disabled={out}
             onclick={() => pick(i)}
-            class="card relative flex min-h-28 w-full flex-col items-start justify-between gap-2 p-3.5 text-left transition hover:border-app-primary/40 hover:bg-app-elevated active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-55"
+            class="card relative flex h-full min-h-28 w-full flex-col items-start justify-between gap-2 p-3.5 text-left transition-[border-color,transform] duration-150 hover:border-app-primary active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-55"
             aria-label="{i.name}, {moneyCents(i.price_cents)}{out ? ', agotado' : ''}{n ? `, ${qtyText(n)} en la cuenta` : ''}"
           >
-            <span class="line-clamp-2 text-[15px] font-medium leading-snug">{i.name}</span>
+            <span class="line-clamp-2 text-[15px] font-semibold leading-snug">{i.name}</span>
             <span class="flex w-full flex-wrap items-end justify-between gap-1.5">
-              <span class="display text-xl tabular-nums">{moneyCents(i.price_cents)}</span>
+              <span class="cifra text-lg">{moneyCents(i.price_cents)}</span>
               {#if out}
                 <span class="pill pill-bad">Agotado</span>
               {:else if low(i)}
                 <span class="pill pill-warn">Quedan {qtyText(i.stock)}</span>
               {:else if i.track_stock}
                 <span class="pill">{qtyText(i.stock)} {i.unit || 'pza'}</span>
-              {:else if i.kind === 'service'}
-                <span class="pill pill-info">Servicio</span>
               {/if}
             </span>
             {#if n}
-              <span class="absolute -right-1.5 -top-1.5 grid h-6 min-w-6 place-items-center rounded-full bg-app-primary px-1.5 text-xs font-semibold text-app-on-primary tabular-nums">{qtyText(n)}</span>
+              <span class="absolute -right-1.5 -top-1.5 grid h-6 min-w-6 place-items-center rounded-md bg-app-primary px-1.5 text-xs font-semibold text-app-on-primary tabular-nums">{qtyText(n)}</span>
             {/if}
           </button>
         </li>
@@ -170,7 +168,7 @@
     min-height: 2.5rem;
     flex: none;
     align-items: center;
-    border-radius: 9999px;
+    border-radius: 0.5rem;
     padding: 0 0.95rem;
     font-size: 0.85rem;
     font-weight: 500;

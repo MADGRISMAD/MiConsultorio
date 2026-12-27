@@ -52,21 +52,21 @@
 </script>
 
 {#if list.length}
-  <section class="card mb-5 p-4 sm:p-5" aria-labelledby="citas-cobrar-title" data-testid="today-appointments-panel">
+  <section class="mb-6" aria-labelledby="citas-cobrar-title" data-testid="today-appointments-panel">
     <h2 id="citas-cobrar-title" class="section-title flex items-center gap-2">
       <Icon name="calendar" size={14} />Citas de hoy por cobrar <span class="pill pill-info">{list.length}</span>
     </h2>
-    <ul class="mt-3 grid gap-2 sm:grid-cols-2 xl:grid-cols-3" aria-live="polite">
+    <ul class="mt-2 grid gap-x-8 border-t border-app-ink/14 sm:grid-cols-2" aria-live="polite">
       {#each shown as a (a.id)}
-        <li class="flex items-center justify-between gap-3 rounded-xl border border-app-ink/10 px-3 py-2.5 {activeId === a.id ? 'bg-app-primary/10' : ''}">
+        <li class="flex items-center justify-between gap-3 border-b border-app-ink/12 py-3 {activeId === a.id ? 'bg-app-primary/10' : ''}">
           <div class="min-w-0">
-            <p class="truncate text-sm font-medium">{a.names} {a.last_names}</p>
-            <p class="flex items-center gap-2 truncate text-xs text-app-muted">
+            <p class="truncate text-[15px] font-semibold">{a.names} {a.last_names}</p>
+            <p class="flex items-center gap-2 truncate text-sm text-app-muted">
               <span class="tabular-nums">{a.startHour}</span>·<span class="truncate">{a.service_name || a.details || 'Consulta'}</span>
               <Pill tone={STATUS_META[a.status].tone}>{STATUS_META[a.status].label}</Pill>
             </p>
           </div>
-          <button type="button" class="btn-primary min-h-9 shrink-0 px-3.5 text-[13px]" disabled={activeId === a.id} onclick={() => onopen(a)} aria-label="Cobrar la cita de {a.names} {a.last_names}">Cobrar</button>
+          <button type="button" class="btn-secondary shrink-0 !px-4" disabled={activeId === a.id} onclick={() => onopen(a)} aria-label="Cobrar la cita de {a.names} {a.last_names}">Cobrar</button>
         </li>
       {/each}
     </ul>

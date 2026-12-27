@@ -23,7 +23,7 @@
 {#if alerts && expired + soon + low > 0}
   <a
     href="/pos/inventario"
-    class="card mb-5 flex flex-wrap items-center gap-x-5 gap-y-2 px-4 py-3 text-sm transition hover:bg-app-elevated/60 {expired ? 'border-app-danger/40' : 'border-app-warning/40'}"
+    class="mb-5 flex flex-wrap items-center gap-x-5 gap-y-2 rounded-xl border px-4 py-3 text-sm transition-colors hover:border-app-ink {expired ? 'border-app-danger/50' : 'border-app-warning/50'}"
     aria-label="Ver alertas de inventario"
     data-testid="stock-alerts"
   >
