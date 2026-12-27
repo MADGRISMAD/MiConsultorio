@@ -57,7 +57,7 @@
 {#if !embedded}<PageHeader title="Mi cuenta" subtitle="Tus datos y tu contraseña." />{/if}
 
 <div class="grid gap-4 lg:grid-cols-2">
-  <section class="card p-6">
+  <section class="border-t border-app-ink/14 pb-3 pt-6">
     <div class="flex items-center gap-4">
       <Avatar name={u?.name || u?.username || '?'} size={56} />
       <div class="min-w-0">
@@ -86,7 +86,7 @@
   </section>
 
   {#if canPrescribe}
-    <section class="card p-6 lg:col-span-2">
+    <section class="border-t border-app-ink/14 pb-3 pt-6 lg:col-span-2">
       <h2 class="display text-2xl">Datos profesionales</h2>
       <p class="mt-1 text-sm text-app-muted">Aparecen en tus recetas y en las notas que firmas. Sin cédula profesional e institución no se pueden emitir recetas.</p>
       <form class="mt-5 grid gap-3.5 sm:grid-cols-2" onsubmit={savePro}>
@@ -112,7 +112,7 @@
     </section>
   {/if}
 
-  <section class="card p-6">
+  <section class="border-t border-app-ink/14 pb-3 pt-6">
     <h2 class="display text-2xl">Cambiar contraseña</h2>
     <p class="mt-1 text-sm text-app-muted">Al cambiarla, tus sesiones en otros dispositivos se cierran.</p>
     <form class="mt-5 grid gap-3.5" onsubmit={savePassword}>
