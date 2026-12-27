@@ -394,6 +394,14 @@ html.lenis body {
   .check-row.invalid {
     border-color: rgb(var(--app-danger));
   }
+  /* franja de cifras: números entre dos líneas, sin mosaicos */
+  .cifras {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+    gap: 1.25rem 2rem;
+    border-block: 1px solid rgb(var(--app-ink) / 0.14);
+    padding-block: 1.25rem;
+  }
   .card {
     @apply rounded-2xl border border-app-ink/14 bg-app-panel;
   }
@@ -459,7 +467,8 @@ html.lenis body {
     @apply bg-app-success/12 text-app-success;
   }
   .pill-warn {
-    @apply bg-app-warning/14 text-app-warning;
+    /* contorno, no relleno: el ocre rebajado se ve beige */
+    @apply bg-transparent text-app-warning ring-1 ring-inset ring-app-warning/50;
   }
   .pill-bad {
     @apply bg-app-danger/12 text-app-danger;

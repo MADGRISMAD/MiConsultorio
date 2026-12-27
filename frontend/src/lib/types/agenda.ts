@@ -166,7 +166,7 @@ export const STATUS_META: Record<ApptStatus, { label: string; tone: 'info' | 'ok
   pending_payment: { label: 'Pendiente de pago', tone: 'warn', card: 'bg-app-panel text-app-ink border-app-warning border-dashed' },
   scheduled: { label: 'Por confirmar', tone: 'info', card: 'bg-app-panel text-app-ink border-app-primary/60' },
   confirmed: { label: 'Confirmada', tone: 'ok', card: 'bg-[color-mix(in_srgb,rgb(var(--app-success))_13%,rgb(var(--app-panel)))] text-app-ink border-app-success/50' },
-  arrived: { label: 'Llegó', tone: 'warn', card: 'bg-[color-mix(in_srgb,rgb(var(--app-warning))_18%,rgb(var(--app-panel)))] text-app-ink border-app-warning' },
+  arrived: { label: 'Llegó', tone: 'warn', card: 'bg-app-panel text-app-ink border-app-warning ring-1 ring-inset ring-app-warning' },
   in_progress: { label: 'En consulta', tone: 'info', card: 'tinta bg-app-panel border-app-primary/60' },
   completed: { label: 'Completada', tone: 'muted', card: 'bg-[color-mix(in_srgb,rgb(var(--app-ink))_7%,rgb(var(--app-panel)))] text-app-muted border-app-ink/14' },
   no_show: { label: 'No asistió', tone: 'bad', card: 'bg-[color-mix(in_srgb,rgb(var(--app-danger))_8%,rgb(var(--app-panel)))] text-app-muted border-app-danger/50' },
