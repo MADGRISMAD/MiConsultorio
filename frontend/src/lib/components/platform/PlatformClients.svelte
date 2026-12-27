@@ -71,8 +71,8 @@
       </div>
       <div class="flex flex-wrap gap-1.5" role="group" aria-label="Filtrar por estado">
         {#each FILTERS as [key, label]}
-          <button type="button" class="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-sm font-medium transition {filter === key ? 'bg-app-ink text-app-surface' : 'bg-app-ink/6 text-app-muted hover:bg-app-ink/10'}" aria-pressed={filter === key} onclick={() => (filter = key)}>
-            {label}<em class="font-mono text-[11px] not-italic opacity-70">{counts[key] ?? 0}</em>
+          <button type="button" class="inline-flex items-center gap-1.5 rounded-xl px-3 py-1 text-sm font-medium transition {filter === key ? 'bg-app-primary/10 text-app-primary ring-2 ring-inset ring-app-primary' : 'bg-app-ink/6 text-app-muted hover:bg-app-ink/10'}" aria-pressed={filter === key} onclick={() => (filter = key)}>
+            {label}<em class="font-mono text-xs not-italic opacity-70">{counts[key] ?? 0}</em>
           </button>
         {/each}
       </div>
@@ -85,10 +85,10 @@
     {:else if clinics.length === 0}
       <EmptyState icon="building" title={counts.all ? 'Ningún negocio coincide' : 'Aún no hay negocios'} text={counts.all ? 'Cambia el filtro o la búsqueda.' : 'Cuando alguien cree su consultorio aparecerá aquí.'} />
     {:else}
-      <ul class="max-h-[70vh] divide-y divide-app-ink/8 overflow-y-auto">
+      <ul class="max-h-[70vh] divide-y divide-app-ink/12 overflow-y-auto">
         {#each clinics as c (c.id)}
           <li>
-            <button type="button" class="flex w-full items-center gap-3 px-4 py-3.5 text-left transition hover:bg-app-ink/[0.03] {id === c.id ? 'bg-app-primary/8' : ''}" aria-current={id === c.id ? 'true' : undefined} onclick={() => open(c.id)}>
+            <button type="button" class="flex w-full items-center gap-3 px-4 py-3.5 text-left transition-colors hover:bg-app-ink/[0.03] {id === c.id ? 'bg-app-primary/8' : ''}" aria-current={id === c.id ? 'true' : undefined} onclick={() => open(c.id)}>
               <Avatar name={c.name} size={42} />
               <span class="min-w-0 flex-1">
                 <span class="block truncate font-semibold">{c.name}</span>
@@ -110,7 +110,7 @@
       <a href="/plataforma/negocios{filter !== 'all' ? `?state=${filter}` : ''}" class="mb-3 inline-flex items-center gap-1.5 text-sm font-medium text-app-primary hover:underline lg:hidden"><Icon name="arrow-left" size={16} />Volver a negocios</a>
       <ClinicDetail {id} canEdit={session.isPlatformAdmin} {plans} onchanged={() => load()} />
     {:else}
-      <div class="card"><EmptyState icon="building" title="Elige un negocio" text="Verás su plan, su suscripción, quién entra y la historia de lo que se ha hecho con su cuenta." /></div>
+      <div><EmptyState icon="building" title="Elige un negocio" text="Verás su plan, su suscripción, quién entra y la historia de lo que se ha hecho con su cuenta." /></div>
     {/if}
   </div>
 </div>

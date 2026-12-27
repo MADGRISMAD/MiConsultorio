@@ -147,13 +147,13 @@
 {#if ld.error}
   <Alert>{ld.error}</Alert>
 {:else if !clinic || loadedId !== id}
-  <div class="card"><LoadingRows /></div>
+  <div><LoadingRows /></div>
 {:else}
   <section class="card overflow-hidden">
     <header class="flex flex-wrap items-center gap-4 border-b border-app-ink/10 p-5 sm:p-6">
       <Avatar name={clinic.name} size={52} />
       <div class="min-w-0 flex-1 basis-56">
-        <h2 class="display truncate text-3xl leading-tight">{clinic.name}</h2>
+        <h2 class="display truncate text-2xl leading-tight">{clinic.name}</h2>
         <p class="mt-1 flex flex-wrap items-center gap-2 text-sm text-app-muted">
           <StatePill state={clinic.state} /><Pill tone="info">{clinic.plan_name}</Pill>{#if clinic.requested_plan}<Pill tone="warn">Solicitó: {PLAN_NAMES[clinic.requested_plan] ?? clinic.requested_plan}</Pill>{/if}<Pill tone={plans.find((x) => x.id === clinic?.plan)?.cobros ? 'ok' : 'muted'}>{plans.find((x) => x.id === clinic?.plan)?.cobros ? 'Con cobros' : 'Sin cobros'}</Pill><span>{kindLabel}</span>
         </p>
@@ -169,7 +169,7 @@
 
     <div class="flex gap-1 overflow-x-auto border-b border-app-ink/10 px-3 py-2" role="tablist" aria-label="Secciones del negocio">
       {#each tabs as [key, label]}
-        <button type="button" role="tab" aria-selected={tab === key} class="whitespace-nowrap rounded-full px-3.5 py-1.5 text-sm font-medium transition {tab === key ? 'bg-app-ink text-app-surface' : 'text-app-muted hover:bg-app-ink/5 hover:text-app-ink'}" onclick={() => (tab = key)}>{label}</button>
+        <button type="button" role="tab" aria-selected={tab === key} class="whitespace-nowrap rounded-xl px-3.5 py-1.5 text-sm font-medium transition {tab === key ? 'bg-app-primary/10 text-app-primary ring-2 ring-inset ring-app-primary' : 'text-app-muted hover:bg-app-ink/5 hover:text-app-ink'}" onclick={() => (tab = key)}>{label}</button>
       {/each}
     </div>
 
@@ -211,12 +211,12 @@
         </dl>
       {:else if tab === 'sucursales'}
         {#if branches.length === 0}
-          <p class="rounded-xl bg-app-ink/5 px-4 py-6 text-center text-sm text-app-muted">Esta matriz aún no tiene sucursales.</p>
+          <p class="py-5 text-[15px] text-app-muted">Esta matriz aún no tiene sucursales.</p>
         {:else}
-          <ul class="divide-y divide-app-ink/8" aria-label="Sucursales de {clinic.name}">
+          <ul class="divide-y divide-app-ink/12" aria-label="Sucursales de {clinic.name}">
             {#each branches as b (b.id)}
               <li>
-                <a href="/plataforma/negocios/{b.id}" class="flex items-center gap-3 rounded-lg py-3 transition hover:bg-app-ink/[0.03]">
+                <a href="/plataforma/negocios/{b.id}" class="flex items-center gap-3 py-3 transition-colors hover:text-app-primary">
                   <Avatar name={b.name} size={38} />
                   <span class="min-w-0 flex-1">
                     <span class="block truncate font-semibold">{b.name}</span>
@@ -257,10 +257,10 @@
               <p class="label">Plan</p>
               <div class="grid gap-2 sm:grid-cols-3" role="radiogroup" aria-label="Plan del negocio">
                 {#each plans as p}
-                  <button type="button" role="radio" aria-checked={draft.plan === p.id} class="rounded-xl border-2 p-3 text-left transition {draft.plan === p.id ? 'border-app-primary bg-app-primary/8' : 'border-app-ink/10 hover:border-app-ink/25'}" onclick={() => (draft.plan = p.id)}>
+                  <button type="button" role="radio" aria-checked={draft.plan === p.id} class="rounded-xl border p-3 text-left transition {draft.plan === p.id ? 'border-app-primary bg-app-primary/8' : 'border-app-ink/10 hover:border-app-ink/25'}" onclick={() => (draft.plan = p.id)}>
                     <strong class="block text-sm {draft.plan === p.id ? 'text-app-primary' : ''}">{p.name}</strong>
                     <small class="block text-xs text-app-muted">{p.price_month ? `$${p.price_month.toLocaleString('es-MX')} / mes` : 'A medida'} · {p.description}</small>
-                    <span class="mt-2 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold {p.cobros ? 'bg-app-primary/12 text-app-primary' : 'bg-app-ink/8 text-app-muted'}"><Icon name={p.cobros ? 'check' : 'lock'} size={12} />{p.cobros ? 'Incluye cobros' : 'Sin cobros'}</span>
+                    <span class="mt-2 inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-xs font-semibold {p.cobros ? 'bg-app-primary/12 text-app-primary' : 'bg-app-ink/8 text-app-muted'}"><Icon name={p.cobros ? 'check' : 'lock'} size={12} />{p.cobros ? 'Incluye cobros' : 'Sin cobros'}</span>
                   </button>
                 {/each}
               </div>
@@ -312,7 +312,7 @@
         {#if people.length === 0}
           <p class="text-sm text-app-muted">Este negocio no tiene cuentas.</p>
         {:else}
-          <ul class="divide-y divide-app-ink/8">
+          <ul class="divide-y divide-app-ink/12">
             {#each people as p (p.id)}
               <li class="flex flex-wrap items-center gap-3 py-3 {p.disabled ? 'opacity-70' : ''}">
                 <Avatar name={p.name} size={40} />
@@ -332,10 +332,10 @@
         {#if payments.length === 0}
           <p class="text-sm text-app-muted">Aún no hay pagos registrados.</p>
         {:else}
-          <ul class="divide-y divide-app-ink/8">
+          <ul class="divide-y divide-app-ink/12">
             {#each payments as p (p.id)}
               <li class="flex flex-wrap items-center gap-x-4 gap-y-1 py-3">
-                <strong class="display text-2xl tabular-nums">{moneyCents(p.amount_cents)}</strong>
+                <strong class="cifra text-2xl">{moneyCents(p.amount_cents)}</strong>
                 <span class="min-w-0 flex-1 basis-40 text-sm text-app-muted">{p.months} mes(es) · hasta {dateShort(p.period_end)}{p.note ? ` · ${p.note}` : ''}</span>
                 <span class="text-sm text-app-muted">{p.created_by ? `${p.created_by} · ` : ''}{ago(p.created_at)}</span>
               </li>
