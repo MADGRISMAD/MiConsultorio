@@ -71,13 +71,13 @@
     <CashBreakdown session={closed} />
   {:else}
     <form id="cash-close" onsubmit={submit} class="space-y-4">
-      <div class="rounded-2xl bg-app-primary/10 p-4">
-        <p class="section-title text-app-primary">Efectivo esperado en caja</p>
+      <div class="tinta rounded-xl p-5">
+        <p class="section-title">Efectivo esperado en caja</p>
         <p class="display text-4xl tabular-nums">{moneyCents(session.expected_cents)}</p>
       </div>
       <MoneyInput id="close-counted" label="Efectivo contado" bind:cents={counted} autofocus />
       <div
-        class="flex items-baseline justify-between rounded-xl px-4 py-3 {diff == null ? 'bg-app-elevated text-app-muted' : diff === 0 ? 'bg-app-accent/12 text-app-accent' : diff > 0 ? 'bg-app-warning/12 text-app-warning' : 'bg-app-danger/10 text-app-danger'}"
+        class="flex items-baseline justify-between border-y border-app-ink/14 py-3 {diff == null ? 'text-app-muted' : diff === 0 ? 'text-app-success' : diff > 0 ? 'text-app-warning' : 'text-app-danger'}"
         aria-live="polite"
       >
         <span class="text-sm font-medium">{diff == null ? 'Diferencia' : diff === 0 ? 'La caja cuadra' : diff > 0 ? 'Sobrante' : 'Faltante'}</span>

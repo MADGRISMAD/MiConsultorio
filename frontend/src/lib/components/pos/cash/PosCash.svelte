@@ -101,17 +101,17 @@
 </PageHeader>
 
 {#if ld.error}
-  <div class="card p-6">
+  <div>
     <Alert>{ld.error}</Alert>
     <button type="button" class="btn-primary mt-4" onclick={load}><Icon name="refresh" size={16} />Reintentar</button>
   </div>
 {:else if ld.loading}
   <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4" aria-busy="true">
-    {#each Array(4) as _, n (n)}<div class="h-28 animate-pulse rounded-2xl bg-app-ink/5"></div>{/each}
+    {#each Array(4) as _, n (n)}<div class="h-20 animate-pulse rounded-xl bg-app-ink/5"></div>{/each}
   </div>
 {:else}
   {#if current}
-    <section class="card p-5 sm:p-6" aria-label="Turno actual">
+    <section aria-label="Turno actual">
       <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
         <div>
           <span class="pill pill-ok">Caja abierta</span>
@@ -126,9 +126,8 @@
       <CashBreakdown session={current} />
     </section>
   {:else}
-    <section class="card mx-auto max-w-lg p-6 sm:p-8" aria-label="Abrir caja">
-      <span class="grid h-12 w-12 place-items-center rounded-2xl bg-app-primary/10 text-app-primary"><Icon name="cash" size={24} /></span>
-      <h2 class="display mt-4 text-3xl">Abrir caja</h2>
+    <section class="card max-w-lg p-6 sm:p-8" aria-label="Abrir caja">
+      <h2 class="display text-2xl">Abrir caja</h2>
       <p class="mt-1 text-sm text-app-muted">Cuenta el efectivo con el que empieza el turno (fondo para dar cambio). Si no hay fondo, déjalo vacío.</p>
       <form onsubmit={open} class="mt-5 space-y-4">
         <MoneyInput id="opening" label="Fondo inicial" bind:cents={opening} autofocus />
@@ -141,9 +140,9 @@
   {/if}
 
   {#if canHistory}
-    <section class="mt-8" aria-label="Historial de cortes">
-      <h2 class="display mb-3 text-3xl">Cortes anteriores</h2>
-      <div class="card overflow-hidden">
+    <section class="mt-12" aria-label="Historial de cortes">
+      <h2 class="display mb-3 text-2xl">Cortes anteriores</h2>
+      <div class="border-t border-app-ink/14">
         {#if history.length === 0}
           <EmptyState icon="receipt" title="Aún no hay cortes" text="Cuando cierres una caja, el corte aparecerá aquí." />
         {:else}
