@@ -157,7 +157,7 @@
           type="button"
           role="tab"
           aria-selected={tab === key}
-          class="whitespace-nowrap rounded-full px-4 py-1.5 text-sm font-medium transition {tab === key ? 'bg-app-panel text-app-ink shadow-sm' : 'text-app-muted hover:text-app-ink'}"
+          class="whitespace-nowrap rounded-xl px-4 py-1.5 text-sm font-medium transition {tab === key ? 'bg-app-panel text-app-ink' : 'text-app-muted hover:text-app-ink'}"
           onclick={() => (key === 'responder' ? openRespond() : key === 'paquete' ? loadPackage() : (tab = key))}>{label}</button>
       {/each}
     </div>
@@ -304,7 +304,7 @@
           <ul class="mt-2 space-y-2">
             {#each pkg.steps as s}
               <li class="flex items-start gap-2.5 text-sm">
-                <span class="mt-0.5 grid h-5 w-5 flex-none place-items-center rounded-full {s.done ? 'bg-app-accent/15 text-app-accent' : 'bg-app-ink/8 text-app-muted'}"><Icon name={s.done ? 'check' : 'clock'} size={12} stroke={2.4} /></span>
+                <span class="mt-0.5 grid h-5 w-5 flex-none place-items-center rounded-full {s.done ? 'text-app-success' : 'bg-app-ink/8 text-app-muted'}"><Icon name={s.done ? 'check' : 'clock'} size={12} stroke={2.4} /></span>
                 <span>{s.text}</span>
               </li>
             {/each}

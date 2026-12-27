@@ -67,22 +67,22 @@
   ]);
 </script>
 
-<div class="grid gap-4">
-  <section class="grid gap-3 sm:grid-cols-3" aria-label="Resumen de solicitudes">
+<div class="grid gap-9">
+  <section class="cifras" aria-label="Resumen de solicitudes">
     {#each chips as c (c.label)}
-      <button type="button" class="card flex items-center justify-between gap-3 px-5 py-4 text-left transition hover:border-app-ink/25" onclick={() => (status = c.filter)}>
-        <span class="text-sm font-medium text-app-muted">{c.label}</span>
-        <span class="pill {c.n ? c.tone : ''} text-base">{c.n}</span>
+      <button type="button" class="flex flex-col text-left transition-colors hover:text-app-primary" onclick={() => (status = c.filter)}>
+        <span class="section-title">{c.label}</span>
+        <span class="cifra mt-1 text-2xl {c.n && c.tone === 'pill-bad' ? 'text-app-danger' : ''}">{c.n}</span>
       </button>
     {/each}
   </section>
 
-  <section class="card p-5" aria-labelledby="arco-link-title">
+  <section aria-labelledby="arco-link-title">
     <h2 id="arco-link-title" class="section-title">Formulario público del consultorio</h2>
     <p class="mt-2 text-sm text-app-muted">Cualquier persona puede enviar su solicitud desde esta página. Compártela en tu aviso de privacidad, sitio web o recepción.</p>
     {#if settings}
       <div class="mt-3 flex flex-col gap-2 sm:flex-row sm:items-center">
-        <a href={settings.path} target="_blank" rel="noopener" class="min-w-0 flex-1 break-all rounded-xl bg-app-ink/5 px-3.5 py-2.5 font-mono text-sm underline">{settings.url}</a>
+        <a href={settings.path} target="_blank" rel="noopener" class="min-w-0 flex-1 break-all rounded-xl px-3.5 py-2.5 text-sm ring-1 ring-inset ring-app-ink/20 underline">{settings.url}</a>
         <button type="button" class="btn-secondary shrink-0" onclick={copyLink}>Copiar enlace</button>
       </div>
       {#if !settings.privacy_contact_set}
@@ -95,8 +95,8 @@
     <p class="mt-3 note">{LEGAL_REMINDER}</p>
   </section>
 
-  <section class="card" aria-label="Solicitudes">
-    <div class="flex flex-col gap-3 border-b border-app-ink/10 p-4 sm:flex-row">
+  <section aria-label="Solicitudes">
+    <div class="flex flex-col gap-3 border-b border-app-ink/14 pb-4 sm:flex-row">
       <div class="relative flex-1">
         <label class="sr-only" for="arco-q">Buscar</label>
         <Icon name="search" size={16} class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-app-muted" />
@@ -134,7 +134,7 @@
       <ul class="divide-y divide-app-ink/10">
         {#each rows as r (r.id)}
           <li>
-            <button type="button" class="flex w-full flex-col gap-2 px-4 py-4 text-left transition hover:bg-app-ink/5 sm:flex-row sm:items-center sm:justify-between sm:gap-4" onclick={() => (selected = r.id)} data-testid="arco-row">
+            <button type="button" class="flex w-full flex-col gap-2 py-4 text-left transition-colors hover:bg-app-ink/[0.03] sm:flex-row sm:items-center sm:justify-between sm:gap-4" onclick={() => (selected = r.id)} data-testid="arco-row">
               <span class="min-w-0">
                 <span class="flex flex-wrap items-center gap-2">
                   <span class="font-mono text-sm font-semibold">{r.folio}</span>
