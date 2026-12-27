@@ -184,7 +184,7 @@
             <div><label class="label" for="{uid}-pay-date">Primer pago</label><DateField id="{uid}-pay-date" bind:value={pay.start_date} /></div>
           </div>
           {#if total > 0 && pay.start_date && pay.installments >= 1}
-            <ul class="mt-3 divide-y divide-app-ink/8 text-sm">
+            <ul class="mt-3 divide-y divide-app-ink/12 text-sm">
               {#each paySchedule(total, pay) as row}
                 <li class="flex justify-between gap-3 py-1.5"><span>{row.label}<span class="text-app-muted">{row.date ? ` · ${row.date}` : ' · al aceptar el plan'}</span></span><strong>{moneyCents(row.cents)}</strong></li>
               {/each}

@@ -21,7 +21,7 @@
         <p class="text-xs text-app-muted">1 equivalente: {group.kcal} kcal · proteína {group.protein} g · hidratos {group.carb} g · grasa {group.fat} g</p>
         <ul class="mt-1.5 flex flex-wrap gap-1.5">
           {#each foods as food (food.name)}
-            <li><button type="button" class="rounded-full border border-app-ink/15 px-3 py-1.5 text-xs hover:border-app-primary hover:bg-app-primary/8" onclick={() => pick(food, group)}>{food.name} · {food.portion}</button></li>
+            <li><button type="button" class="rounded-xl border border-app-ink/15 px-3 py-1.5 text-xs hover:border-app-primary hover:bg-app-primary/8" onclick={() => pick(food, group)}>{food.name} · {food.portion}</button></li>
           {/each}
         </ul>
       </section>

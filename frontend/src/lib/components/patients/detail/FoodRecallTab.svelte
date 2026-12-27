@@ -74,7 +74,7 @@
   <Alert>{ld.error}</Alert>
 {:else}
   {#if canWrite}
-    <div class="card px-4 py-4 sm:px-5">
+    <div>
       <h3 class="display text-xl">Nuevo recordatorio</h3>
       <p class="mt-1 text-sm text-app-muted">Lo que el paciente recuerda haber comido: pídele hora, lugar, cantidades y cómo se preparó. Sirve para ver sus hábitos reales antes de armar el plan.</p>
       <div class="mt-4 grid gap-3 sm:grid-cols-2">
@@ -85,7 +85,7 @@
 
       <div class="mt-4 grid gap-3">
         {#each work.meals as m, i (i)}
-          <div class="rounded-xl border border-app-ink/12 p-3">
+          <div class="border-t border-app-ink/14 pt-4">
             <div class="grid gap-2 sm:grid-cols-[1fr_7rem_auto]">
               <label class="block"><span class="label">Comida</span><input class="field" maxlength="40" bind:value={m.name} /></label>
               <label class="block"><span class="label">Hora</span><input class="field" type="time" bind:value={m.time} /></label>
@@ -108,12 +108,12 @@
 
   <h3 class="display mb-2 mt-6 text-xl">Recordatorios guardados</h3>
   {#if history.length === 0}
-    <div class="card"><EmptyState icon="info" title="Sin recordatorios" text="Aquí quedan los recordatorios de alimentación para compararlos con el plan." /></div>
+    <div><EmptyState icon="info" title="Sin recordatorios" text="Aquí quedan los recordatorios de alimentación para compararlos con el plan." /></div>
   {:else}
-    <ul class="grid gap-3">
+    <ul class="border-t border-app-ink/14">
       {#each history as h (h.id)}
         {@const d = asData(h)}
-        <li class="card px-4 py-3 text-sm">
+        <li class="border-b border-app-ink/14 py-5">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <span class="font-medium">{d.kind === 'dia_tipico' ? 'Día típico' : `Día ${dateShort(d.date)}`}<span class="ml-2 text-xs font-normal text-app-muted">registrado {dateTime(h.created_at)} · {h.created_by_name}</span></span>
             <button type="button" class="btn-secondary" onclick={() => (viewing = viewing === h.id ? null : h.id)} aria-expanded={viewing === h.id}>{viewing === h.id ? 'Ocultar' : 'Ver'}</button>

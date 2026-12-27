@@ -1,7 +1,6 @@
 <script lang="ts">
   import { patientAge } from '$lib/format';
   import { isRehab, type Encounter, type Patient, type PatientSchema } from '$lib/types';
-  import Icon from '../../ui/Icon.svelte';
   import ConsultSummaryCard from './ConsultSummaryCard.svelte';
   import Evolution from './Evolution.svelte';
   import AiAssistCard from './AiAssistCard.svelte';
@@ -61,35 +60,30 @@
 
 {#snippet list(rows: string[][])}
   <dl class="grid gap-x-6 gap-y-3 sm:grid-cols-2">
-    {#each rows as [k, v]}<div class="min-w-0"><dt class="text-xs text-app-muted">{k}</dt><dd class="break-words text-[15px]">{v}</dd></div>{/each}
+    {#each rows as [k, v]}<div class="min-w-0"><dt class="text-[13px] text-app-muted">{k}</dt><dd class="mt-0.5 break-words text-[15px] font-medium">{v}</dd></div>{/each}
   </dl>
 {/snippet}
 
-<div class="space-y-4">
+<div class="space-y-6">
   {#if animal}<OwnerCard patientId={p.id} />{/if}
-  <ConsultSummaryCard patientId={p.id} hasNotes={encounters.some((e) => !e.hidden && !e.private)} />
-  <AiAssistCard patient={p} oncreated={onchanged} />
-  {#if !animal && isRehab(schema.kinds)}
-    <RehabAdviceCard patientId={p.id} sessions={encounters.filter((e) => !e.hidden && !e.private).length} />
-  {/if}
   {#if signs.length}
-    <section class="card p-5" aria-label="Últimos signos">
-      <p class="section-title flex items-center gap-2"><Icon name="activity" size={14} />Últimos signos · {new Date(last!.occurred_at).toLocaleDateString('es-MX', { day: 'numeric', month: 'short', year: 'numeric' })}</p>
-      <dl class="mt-3 flex flex-wrap gap-2">
-        {#each signs as r}<div class="rounded-xl bg-app-primary/8 px-3 py-2 text-sm"><dt class="text-xs text-app-muted">{r.label}</dt><dd class="font-medium">{r.value}</dd></div>{/each}
+    <section aria-label="Últimos signos">
+      <p class="section-title">Últimos signos · {new Date(last!.occurred_at).toLocaleDateString('es-MX', { day: 'numeric', month: 'short', year: 'numeric' })}</p>
+      <dl class="mt-3 flex flex-wrap gap-x-10 gap-y-4 border-y border-app-ink/14 py-4">
+        {#each signs as r}<div><dt class="text-[13px] text-app-muted">{r.label}</dt><dd class="cifra mt-0.5 text-xl">{r.value}</dd></div>{/each}
       </dl>
     </section>
   {/if}
 
   <Evolution patient={p} {encounters} />
 
-  <div class="grid gap-4 lg:grid-cols-2">
-    <section class="card p-5 sm:p-6">
-      <h2 class="display mb-4 text-2xl">Datos generales</h2>
+  <div class="grid gap-x-12 gap-y-8 pt-2 lg:grid-cols-2">
+    <section>
+      <h2 class="display mb-4 border-b border-app-ink/14 pb-2.5 text-2xl">Datos generales</h2>
       {#if general.length}{@render list(general)}{:else}<p class="text-sm text-app-muted">Sin datos capturados.</p>{/if}
     </section>
-    <section class="card p-5 sm:p-6">
-      <h2 class="display mb-4 text-2xl">Contacto{guardian.length ? ' y responsable' : ''}</h2>
+    <section>
+      <h2 class="display mb-4 border-b border-app-ink/14 pb-2.5 text-2xl">Contacto{guardian.length ? ' y responsable' : ''}</h2>
       {#if contact.length}{@render list(contact)}{:else}<p class="text-sm text-app-muted">Sin contacto registrado.</p>{/if}
       {#if guardian.length}
         <p class="section-title mb-3 mt-5">{animal ? 'Propietario' : 'Responsable'}</p>
@@ -99,14 +93,14 @@
   </div>
 
   {#each groups as g (g.name)}
-    <section class="card p-5 sm:p-6">
-      <h2 class="display mb-4 text-2xl">{g.name}</h2>
+    <section>
+      <h2 class="display mb-4 border-b border-app-ink/14 pb-2.5 text-2xl">{g.name}</h2>
       <dl class="grid gap-x-6 gap-y-4 sm:grid-cols-2">
         {#each g.rows as r}
           {@const raw = (r as { raw?: string[] }).raw}
           <div class="min-w-0 {r.multi ? 'sm:col-span-2' : ''}">
-            <dt class="text-xs text-app-muted">{r.label}</dt>
-            <dd class="mt-0.5 break-words text-[15px] whitespace-pre-line">
+            <dt class="text-[13px] text-app-muted">{r.label}</dt>
+            <dd class="mt-0.5 break-words text-[15px] font-medium whitespace-pre-line">
               {#if raw}<span class="flex flex-wrap gap-1.5">{#each raw as o}<span class="badge">{o}</span>{/each}</span>{:else}{r.value}{/if}
             </dd>
           </div>
@@ -114,4 +108,11 @@
       </dl>
     </section>
   {/each}
+  <div class="divide-y divide-app-ink/12 border-y border-app-ink/14 empty:hidden">
+    <ConsultSummaryCard patientId={p.id} hasNotes={encounters.some((e) => !e.hidden && !e.private)} />
+    <AiAssistCard patient={p} oncreated={onchanged} />
+    {#if !animal && isRehab(schema.kinds)}
+      <RehabAdviceCard patientId={p.id} sessions={encounters.filter((e) => !e.hidden && !e.private).length} />
+    {/if}
+  </div>
 </div>

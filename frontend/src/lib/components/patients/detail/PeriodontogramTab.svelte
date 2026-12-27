@@ -216,9 +216,9 @@
 
   <h3 class="display mb-2 mt-6 text-xl">Mediciones guardadas</h3>
   {#if history.length === 0}
-    <div class="card"><EmptyState icon="info" title="Sin mediciones" text="Aquí quedan las mediciones por fecha para comparar cómo evolucionan las encías." /></div>
+    <div><EmptyState icon="info" title="Sin mediciones" text="Aquí quedan las mediciones por fecha para comparar cómo evolucionan las encías." /></div>
   {:else}
-    <ul class="card divide-y divide-app-ink/8">
+    <ul class="divide-y divide-app-ink/12 border-y border-app-ink/14">
       {#each history as h (h.id)}
         {@const s = perioStats(asData(h))}
         <li class="flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-sm">

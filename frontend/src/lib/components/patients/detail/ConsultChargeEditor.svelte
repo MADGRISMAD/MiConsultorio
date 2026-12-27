@@ -116,7 +116,7 @@
 
     <p class="flex items-center justify-between rounded-xl bg-app-ink/5 px-4 py-3 text-sm">
       <span class="text-app-muted">Total a cobrar (IVA incluido)</span>
-      <span class="display text-xl tabular-nums" aria-live="polite">{moneyCents(total)}</span>
+      <span class="cifra text-xl" aria-live="polite">{moneyCents(total)}</span>
     </p>
   </div>
 {:else}

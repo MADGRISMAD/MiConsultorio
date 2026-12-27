@@ -203,12 +203,12 @@
             type="button"
             aria-pressed={tool === s.id}
             title="Atajo: {s.key}"
-            class="inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 text-sm ring-1 ring-inset transition {tool === s.id ? 'bg-app-ink text-app-surface ring-app-ink' : 'bg-app-panel ring-app-ink/15 hover:bg-app-elevated'}"
+            class="inline-flex min-h-9 items-center gap-1.5 rounded-xl px-3 text-sm ring-1 ring-inset transition {tool === s.id ? 'bg-app-ink text-app-surface ring-app-ink' : 'bg-app-panel ring-app-ink/15 hover:bg-app-elevated'}"
             onclick={() => (tool = s.id)}
           >
-            <span class="grid h-5 w-5 place-items-center rounded text-[11px] font-bold text-white" style="background:{s.color}" aria-hidden="true">{s.letter}</span>
+            <span class="grid h-5 w-5 place-items-center rounded text-xs font-bold text-white" style="background:{s.color}" aria-hidden="true">{s.letter}</span>
             {s.label}
-            <kbd class="hidden font-mono text-[10px] opacity-60 sm:inline">{s.key}</kbd>
+            <kbd class="hidden font-mono text-xs opacity-60 sm:inline">{s.key}</kbd>
           </button>
         {/each}
       </div>
@@ -236,7 +236,7 @@
                 disabled={stateDef(tool)?.whole}
                 onclick={() => toggleSurface(selected!, sh.surface, tool)}
               >
-                {SURFACE_NAMES[sh.surface]}{#if st}<span class="rounded px-1 text-[11px] font-bold text-white" style="background:{stateDef(st)?.color}">{stateDef(st)?.letter}</span>{/if}
+                {SURFACE_NAMES[sh.surface]}{#if st}<span class="rounded px-1 text-xs font-bold text-white" style="background:{stateDef(st)?.color}">{stateDef(st)?.letter}</span>{/if}
               </button>
             {/each}
           </div>

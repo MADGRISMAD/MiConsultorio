@@ -16,7 +16,7 @@
 </script>
 
 <div class="space-y-4" aria-live="polite">
-  <p class="rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900" role="note"><strong>{result.draft ? 'Borrador.' : 'Solo es una sugerencia.'}</strong> {result.disclaimer}</p>
+  <p class="text-sm text-app-muted" role="note"><strong class="text-app-ink">{result.draft ? 'Borrador.' : 'Solo es una sugerencia.'}</strong> {result.disclaimer}</p>
   {#if r.title}<h3 class="display text-xl">{r.title}</h3>{/if}
   {#if r.summary}<p class="text-[15px] leading-relaxed">{r.summary}</p>{/if}
   {#each r.sections as s, i (i)}
@@ -32,12 +32,12 @@
     </div>
   {/if}
   {#if r.lines.length}
-    <ul class="divide-y divide-app-ink/8 rounded-xl border border-app-ink/12 text-sm">
+    <ul class="divide-y divide-app-ink/12 rounded-xl border border-app-ink/12 text-sm">
       {#each r.lines as l, i (i)}
         <li class="px-3 py-2">
           <p class="font-medium">{l.name}{#if l.qty > 1} <span class="text-app-muted">× {l.qty}</span>{/if}{#if l.unit_price_cents} <span class="float-right">{moneyCents(l.unit_price_cents * l.qty)}</span>{/if}</p>
           {#if l.detail}<p class="whitespace-pre-wrap text-app-muted">{l.detail}</p>{/if}
-          {#each l.alerts ?? [] as a}<p class="mt-1 rounded bg-red-50 px-2 py-1 text-red-800" role="alert">{a}</p>{/each}
+          {#each l.alerts ?? [] as a}<p class="mt-1 font-medium text-app-danger" role="alert">{a}</p>{/each}
         </li>
       {/each}
     </ul>

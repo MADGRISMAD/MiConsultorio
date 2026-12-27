@@ -132,7 +132,7 @@
       </div>
       <div class="mt-3 flex items-center gap-2 text-xs text-app-muted" aria-hidden="true">
         <span>Intensidad</span>
-        {#each [0, 2, 4, 6, 8, 10] as n}<span class="grid h-5 w-7 place-items-center rounded text-[10px] font-bold text-black" style="background:{intensityColor(n)}">{n}</span>{/each}
+        {#each [0, 2, 4, 6, 8, 10] as n}<span class="grid h-5 w-7 place-items-center rounded text-xs font-bold text-black" style="background:{intensityColor(n)}">{n}</span>{/each}
       </div>
     </section>
 

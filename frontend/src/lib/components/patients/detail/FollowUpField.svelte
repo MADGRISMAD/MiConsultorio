@@ -116,7 +116,7 @@
   {#if mode === 'days'}
     <div class="flex flex-wrap items-end gap-2">
       {#each [7, 15, 30, 60, 90] as n}
-        <button type="button" class="rounded-full px-3 py-1.5 text-sm ring-1 ring-inset ring-app-ink/15 hover:bg-app-elevated {days === n ? 'bg-app-primary/10 ring-app-primary' : ''}" onclick={() => pickDays(days === n ? null : n)}>{n} días</button>
+        <button type="button" class="rounded-xl px-3 py-1.5 text-sm ring-1 ring-inset ring-app-ink/15 hover:bg-app-elevated {days === n ? 'bg-app-primary/10 ring-app-primary' : ''}" onclick={() => pickDays(days === n ? null : n)}>{n} días</button>
       {/each}
       <div>
         <label class="label" for="{id}-days">Otro número</label>
@@ -141,7 +141,7 @@
         {:else}
           <div class="flex max-h-28 flex-wrap gap-1.5 overflow-y-auto" role="group" aria-label="Horarios libres">
             {#each slots as s (s.start)}
-              <button type="button" aria-pressed={time === s.start} class="rounded-full px-3 py-1 text-sm ring-1 ring-inset ring-app-ink/15 hover:bg-app-elevated {time === s.start ? 'bg-app-primary/10 ring-app-primary' : ''}" onclick={() => (time = time === s.start ? '' : s.start)}>{s.start}</button>
+              <button type="button" aria-pressed={time === s.start} class="rounded-xl px-3 py-1 text-sm ring-1 ring-inset ring-app-ink/15 hover:bg-app-elevated {time === s.start ? 'bg-app-primary/10 ring-app-primary' : ''}" onclick={() => (time = time === s.start ? '' : s.start)}>{s.start}</button>
             {/each}
           </div>
         {/if}

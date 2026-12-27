@@ -116,7 +116,7 @@
 
 <!-- svelte-ignore a11y_no_static_element_interactions -->
 <div
-  class="rounded-[22px] border-2 border-dashed p-1 transition {dragging ? 'border-app-primary bg-app-primary/5' : 'border-transparent'}"
+  class="rounded-2xl border-2 border-dashed p-1 transition {dragging ? 'border-app-primary bg-app-primary/5' : 'border-transparent'}"
   ondragover={(e) => {
     if (canWrite && !showArchived) {
       e.preventDefault();
@@ -140,11 +140,11 @@
   {:else if ld.error}
     <Alert>{ld.error}</Alert>
   {:else if visible.length === 0}
-    <div class="card"><EmptyState icon="folder" title={showArchived ? 'Sin archivos archivados' : 'Sin archivos'} text={showArchived ? '' : canWrite ? 'Arrastra aquí un archivo o usa «Subir archivo».' : 'Aún no hay archivos en este expediente.'} /></div>
+    <div><EmptyState icon="folder" title={showArchived ? 'Sin archivos archivados' : 'Sin archivos'} text={showArchived ? '' : canWrite ? 'Arrastra aquí un archivo o usa «Subir archivo».' : 'Aún no hay archivos en este expediente.'} /></div>
   {:else}
     <ul class="grid gap-3 sm:grid-cols-2">
       {#each visible as f (f.id)}
-        <li class="card flex gap-3 p-3 sm:p-4 {f.archived_at ? 'opacity-85' : ''}">
+        <li class="flex gap-3 border-b border-app-ink/14 py-3.5 {f.archived_at ? 'opacity-85' : ''}">
           <button type="button" class="grid h-20 w-20 shrink-0 place-items-center overflow-hidden rounded-xl bg-app-ink/5 text-app-muted" aria-label="Abrir {f.title || f.original_name}" onclick={() => (preview = f)}>
             {#if isImage(f.mime)}
               <img src={filesApi.url(f.id)} alt="" loading="lazy" class="h-full w-full object-cover" />

@@ -113,7 +113,7 @@
 {:else}
   {#if viewed}<ViewedVersionBanner {viewed} back={() => (viewing = null)} backLabel="Volver a la hoja actual" />{/if}
 
-  <div class="card px-4 py-4 sm:px-5">
+  <div>
     <p class="text-sm text-app-muted">Los ejercicios que el paciente hace en casa. Se imprimen en una hoja con casillas para marcar lo que cumplió.</p>
 
     {#if shown.items.length === 0}
@@ -121,7 +121,7 @@
     {:else}
       <ol class="mt-4 grid gap-3">
         {#each shown.items as it, i (i)}
-          <li class="rounded-xl border border-app-ink/12 p-3">
+          <li class="border-t border-app-ink/14 pt-4">
             {#if readonly}
               <p class="font-medium">{i + 1}. {it.name}</p>
               <p class="text-sm text-app-muted">{it.sets} series · {it.reps}{it.notes ? ` · ${it.notes}` : ''}</p>
@@ -195,9 +195,9 @@
 
   <h3 class="display mb-2 mt-6 text-xl">Versiones anteriores</h3>
   {#if history.length === 0}
-    <div class="card"><EmptyState icon="info" title="Sin versiones" text="Cada vez que cambies la hoja y la guardes, queda la versión anterior aquí." /></div>
+    <div><EmptyState icon="info" title="Sin versiones" text="Cada vez que cambies la hoja y la guardes, queda la versión anterior aquí." /></div>
   {:else}
-    <ul class="card divide-y divide-app-ink/8">
+    <ul class="divide-y divide-app-ink/12 border-y border-app-ink/14">
       {#each history as h (h.id)}
         <li class="flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-sm">
           <span class="min-w-0"><span class="font-medium">{dateTime(h.created_at)}</span><span class="block text-xs text-app-muted">{h.created_by_name} · {asData(h).items.length} ejercicios{h.note ? ` · ${h.note}` : ''}</span></span>

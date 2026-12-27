@@ -23,10 +23,10 @@
 </script>
 
 {#if sessions >= 2 && session.magic}
-  <section class="card p-5 sm:p-6" aria-labelledby="rehab-adv-h">
+  <section class="py-5" aria-labelledby="rehab-adv-h">
     <div class="flex flex-wrap items-center justify-between gap-3">
       <div>
-        <h2 id="rehab-adv-h" class="display text-2xl">Sugerencia de avance</h2>
+        <h3 id="rehab-adv-h" class="text-base font-semibold">Sugerencia de avance</h3>
         <p class="mt-1 max-w-xl text-sm text-app-muted">
           La IA revisa la evolución del dolor y la movilidad (calculada por el sistema) y ofrece una sugerencia sobre continuar, ajustar o valorar el alta. Usa 1 uso de magia.
         </p>
@@ -35,7 +35,7 @@
         {#if op.phase === 'loading'}<span class="spin"></span>Revisando la evolución…{:else}<Icon name="sparkles" size={18} />{result ? 'Actualizar' : 'Sugerir avance'}{/if}
       </button>
     </div>
-    <p class="mt-3 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900" role="note"><strong>Solo es una sugerencia.</strong> La valoración clínica y la decisión son del especialista.</p>
+    <p class="mt-3 text-sm text-app-muted" role="note"><strong class="text-app-ink">Solo es una sugerencia.</strong> La valoración clínica y la decisión son del especialista.</p>
     <OpError {op} class="mt-3" />
     {#if result}
       <div class="mt-4 space-y-4">

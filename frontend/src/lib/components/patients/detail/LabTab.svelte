@@ -223,7 +223,7 @@
 
   {#if view === 'ordenes'}
     {#if orders.length === 0}
-      <div class="card"><EmptyState icon="droplet" title="Sin estudios de laboratorio" text="Solicita los estudios y entrega la orden impresa al paciente. Cuando traiga sus resultados, captúralos o escanéalos: el sistema marca los valores fuera de rango y arma las tendencias.">
+      <div><EmptyState icon="droplet" title="Sin estudios de laboratorio" text="Solicita los estudios y entrega la orden impresa al paciente. Cuando traiga sus resultados, captúralos o escanéalos: el sistema marca los valores fuera de rango y arma las tendencias.">
         {#if canWrite && !patient.archived_at}<button type="button" class="btn-primary" onclick={() => (requesting = true)}><Icon name="plus" size={18} />Nueva orden</button>{/if}
       </EmptyState></div>
     {:else}
@@ -243,7 +243,7 @@
         {#each orders as o, i (o.id)}
           {@const open = isOpen(o, i)}
           {@const att = fileOf(o.attachment_id)}
-          <li class="card p-4 sm:p-5 {o.status === 'cancelado' ? 'opacity-80' : ''}">
+          <li class="border-b border-app-ink/14 py-5 {o.status === 'cancelado' ? 'opacity-80' : ''}">
             <div class="flex flex-wrap items-start justify-between gap-3">
               <button type="button" class="flex min-w-0 flex-1 items-start gap-2 rounded-lg text-left" aria-expanded={open} aria-controls="lab-o-{o.id}" onclick={() => toggle(o, i)}>
                 <Icon name="chevron-down" size={18} class="mt-1.5 shrink-0 text-app-muted transition {open ? '' : '-rotate-90'}" />

@@ -1,7 +1,6 @@
 <script lang="ts">
   import type { Encounter, Patient } from '$lib/types';
   import MetricChart, { type Series } from '../../specialty/MetricChart.svelte';
-  import Icon from '../../ui/Icon.svelte';
 
   let { patient, encounters, only }: { patient: Patient; encounters: Encounter[]; only?: string[] } = $props();
 
@@ -69,9 +68,9 @@
 </script>
 
 {#if charts.length}
-  <section class="card p-5 sm:p-6" aria-label="Evolución">
-    <h2 class="display mb-4 flex items-center gap-2 text-2xl"><Icon name="activity" size={20} />Evolución</h2>
-    <div class="grid gap-6 lg:grid-cols-2">
+  <section aria-label="Evolución">
+    <h2 class="display mb-5 border-b border-app-ink/14 pb-2.5 text-2xl">Evolución</h2>
+    <div class="grid gap-x-12 gap-y-8 lg:grid-cols-2">
       {#each charts as c (c.mt.key)}
         <MetricChart title={c.mt.title} unit={c.mt.unit} decimals={c.mt.decimals ?? 1} series={c.series} />
       {/each}

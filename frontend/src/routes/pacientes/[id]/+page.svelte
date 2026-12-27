@@ -255,13 +255,13 @@
   {:else if ld.error || !patient || !schema}
     <Alert>{ld.error || 'No se pudo abrir el expediente.'}</Alert>
   {:else}
-    <header class="card mb-5 p-5 sm:p-7">
+    <header class="mb-7">
       <div class="flex flex-wrap items-start justify-between gap-4">
         <div class="min-w-0 flex-1 basis-72">
-          <p class="section-title">Expediente No. {patient.file_number}</p>
-          <h1 class="display mt-1 break-words text-[2.25rem] leading-[1.05] sm:text-5xl">{fullName}</h1>
+          <h1 class="display break-words text-[2rem] leading-[1.1] sm:text-[2.5rem]">{fullName}</h1>
+          <p class="mt-1.5 text-[15px] font-medium">Expediente No. {patient.file_number}</p>
           {#if animal && species}<span class="pill pill-info mt-2 inline-flex text-sm" aria-label="Especie: {species}"><Icon name="paw" size={14} />{species}</span>{/if}
-          <p class="mt-2 text-[15px] text-app-muted">
+          <p class="mt-1 text-[15px] text-app-muted">
             {ageText}{#if animal && patient.guardian_name}{ageText ? ' · ' : ''}Propietario: {patient.guardian_name}{/if}
           </p>
           {#if patient.phone || (animal && patient.guardian_phone) || patient.email}
@@ -287,7 +287,7 @@
           <div class="relative">
             <button type="button" class="btn-secondary" aria-haspopup="menu" aria-expanded={docsOpen} onclick={(ev) => { ev.stopPropagation(); docsOpen = !docsOpen; }}>Documentos<Icon name="chevron-down" size={16} /></button>
             {#if docsOpen}
-              <div role="menu" tabindex="-1" class="absolute right-0 z-20 mt-2 w-72 max-w-[calc(100vw-2rem)] rounded-2xl border border-app-ink/10 bg-app-panel p-2 shadow-app" onclick={(ev) => ev.stopPropagation()} onkeydown={(ev) => ev.key === 'Escape' && (docsOpen = false)}>
+              <div role="menu" tabindex="-1" class="absolute right-0 z-20 mt-2 w-72 max-w-[calc(100vw-2rem)] rounded-xl border border-app-ink/14 bg-app-panel p-2 shadow-app" onclick={(ev) => ev.stopPropagation()} onkeydown={(ev) => ev.key === 'Escape' && (docsOpen = false)}>
                 <button type="button" role="menuitem" class="btn-ghost w-full justify-start" onclick={() => run('priv', () => printPrivacyNotice(patient))}>Aviso de privacidad</button>
                 <button type="button" role="menuitem" class="btn-ghost w-full justify-start" onclick={() => run('cons', () => printConsent(patient, undefined, professional))}>Consentimiento informado</button>
                 <p class="px-3 pb-2 pt-1 text-xs text-app-muted">Son formatos base: revísalos con tu asesor legal.</p>
@@ -305,24 +305,24 @@
       </div>
 
       {#if !patient.privacy_notice_at && canWrite}
-        <div class="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-app-warning/10 px-4 py-3 text-sm">
+        <div class="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-app-warning/50 px-4 py-3 text-[15px]">
           <span class="text-app-ink">Falta registrar que el paciente conoce el aviso de privacidad. Imprímelo desde Documentos y regístralo cuando lo firme.</span>
           <button type="button" class="btn-secondary" disabled={privacyOp.phase === 'loading'} onclick={recordPrivacy}><Icon name="shield" size={16} />Registrar aviso de privacidad</button>
         </div>
       {:else if patient.privacy_notice_at}
-        <p class="mt-4 flex items-center gap-2 text-xs text-app-muted"><Icon name="shield" size={14} />Aviso de privacidad registrado el {new Date(patient.privacy_notice_at).toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric' })}{patient.privacy_notice_by ? ` por ${patient.privacy_notice_by}` : ''}.</p>
+        <p class="mt-4 flex items-center gap-2 text-[13px] text-app-muted"><Icon name="shield" size={14} />Aviso de privacidad registrado el {new Date(patient.privacy_notice_at).toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric' })}{patient.privacy_notice_by ? ` por ${patient.privacy_notice_by}` : ''}.</p>
       {/if}
       {#if patient.archived_at}
         <p class="mt-3 text-sm text-app-muted">Archivado el {new Date(patient.archived_at).toLocaleDateString('es-MX')}{patient.archive_reason ? `: ${patient.archive_reason}` : ''}. El expediente se conserva y no se borra.</p>
       {/if}
     </header>
 
-    <div role="tablist" aria-label="Secciones del expediente" tabindex="-1" class="mb-5 flex gap-1 overflow-x-auto border-b border-app-ink/10" onkeydown={tabKey}>
+    <div role="tablist" aria-label="Secciones del expediente" tabindex="-1" class="mb-7 flex gap-6 overflow-x-auto border-b border-app-ink/14" onkeydown={tabKey}>
       {#each tabs as t (t.key)}
         <button type="button" role="tab" id="tab-{t.key}" aria-selected={tab === t.key} aria-controls="panel-{t.key}" tabindex={tab === t.key ? 0 : -1}
-          class="-mb-px min-h-11 shrink-0 whitespace-nowrap border-b-2 px-4 text-sm font-medium transition {tab === t.key ? 'border-app-primary text-app-primary' : 'border-transparent text-app-muted hover:text-app-ink'}"
+          class="-mb-px min-h-11 shrink-0 whitespace-nowrap border-b-2 text-[15px] font-medium transition-colors {tab === t.key ? 'border-app-primary text-app-ink' : 'border-transparent text-app-muted hover:text-app-ink'}"
           onclick={() => (tab = t.key)}>
-          {t.label}{#if t.count}<span class="ml-1.5 rounded-full bg-app-ink/8 px-1.5 py-0.5 font-mono text-[11px]">{t.count}</span>{/if}
+          {t.label}{#if t.count}<span class="ml-1.5 text-[13px] tabular-nums text-app-muted">{t.count}</span>{/if}
         </button>
       {/each}
     </div>

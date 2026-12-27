@@ -97,10 +97,10 @@
 </script>
 
 {#if session.magic && tasks.length}
-  <section class="card p-5 sm:p-6" aria-labelledby="ai-assist-h">
+  <section class="py-5" aria-labelledby="ai-assist-h">
     <div class="flex flex-wrap items-center justify-between gap-3">
       <div>
-        <h2 id="ai-assist-h" class="display text-2xl">Ayudas con IA</h2>
+        <h3 id="ai-assist-h" class="text-base font-semibold">Ayudas con IA</h3>
         <p class="mt-1 max-w-xl text-sm text-app-muted">Borradores y sugerencias para ahorrarte tiempo. Tú los revisas y decides: la IA no ve el nombre del paciente y nada se guarda solo. Cada una usa 1 uso de magia.</p>
       </div>
       <button type="button" class="btn-secondary" aria-expanded={open} onclick={() => (open = !open)}><Icon name="sparkles" size={18} />{open ? 'Cerrar' : 'Ver ayudas'}</button>

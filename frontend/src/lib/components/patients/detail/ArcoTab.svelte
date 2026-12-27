@@ -50,7 +50,7 @@
   </div>
 
   {#if rows.length === 0}
-    <div class="card"><EmptyState icon="shield" title="Sin solicitudes ARCO" text="Este paciente no ha hecho ninguna solicitud sobre sus datos." /></div>
+    <div><EmptyState icon="shield" title="Sin solicitudes ARCO" text="Este paciente no ha hecho ninguna solicitud sobre sus datos." /></div>
   {:else}
     <ul class="space-y-3">
       {#each rows as r (r.id)}

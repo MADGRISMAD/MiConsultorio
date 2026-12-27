@@ -128,7 +128,7 @@
       <p class="mt-4 text-sm font-medium">{scale.intro}</p>
       <ol class="mt-3 grid gap-3">
         {#each scale.items as item, i}
-          <li class="rounded-xl border border-app-ink/10 p-3">
+          <li class="border-t border-app-ink/14 pt-4">
             <p class="text-sm"><span class="mr-1 font-mono text-xs text-app-muted">{i + 1}.</span>{item}</p>
             <div class="mt-2 flex flex-wrap gap-2" role="radiogroup" aria-label="Pregunta {i + 1}">
               {#each scale.options as o, v}

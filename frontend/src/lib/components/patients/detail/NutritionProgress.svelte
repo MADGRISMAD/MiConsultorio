@@ -101,7 +101,7 @@
       <table class="w-full min-w-[46rem] border-collapse text-sm">
         <caption class="sr-only">Mediciones del paciente por fecha</caption>
         <thead>
-          <tr class="bg-app-elevated text-xs uppercase tracking-wide">
+          <tr class="bg-app-elevated text-xs">
             <th scope="col" class="px-2 py-2 text-left">Fecha</th>
             {#each BODY_MEASURES as m}
               <th scope="col" class="px-2 py-2 text-right">{m.short}{m.unit ? ` (${m.unit})` : ''}{#if m.key === 'height_cm'}<span class="sr-only"> y</span>{/if}</th>
@@ -118,7 +118,7 @@
                 {@const d = delta(i, m.key)}
                 <td class="px-2 py-2 text-right tabular-nums">
                   {fmt(r.measures?.[m.key])}
-                  {#if d}<span class="block text-[11px] {(m.lowerIsBetter ? d < 0 : d > 0) ? 'text-app-success' : 'text-app-muted'}">{d > 0 ? '+' : ''}{d}</span>{/if}
+                  {#if d}<span class="block text-xs {(m.lowerIsBetter ? d < 0 : d > 0) ? 'text-app-success' : 'text-app-muted'}">{d > 0 ? '+' : ''}{d}</span>{/if}
                 </td>
                 {#if m.key === 'height_cm'}<td class="px-2 py-2 text-right tabular-nums" title={b ? bmiLabel(b) : ''}>{b ?? '—'}</td>{/if}
               {/each}

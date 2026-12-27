@@ -68,25 +68,25 @@
 </div>
 
 {#if sorted.length === 0}
-  <div class="card"><EmptyState icon="receipt" title="Sin {instr ? 'hojas de indicaciones' : 'recetas'}" text="Aquí aparecerán las que emitas para {patient.names}.">
+  <div><EmptyState icon="receipt" title="Sin {instr ? 'hojas de indicaciones' : 'recetas'}" text="Aquí aparecerán las que emitas para {patient.names}.">
     {#if canWrite}<button type="button" class="btn-primary" onclick={onnew}><Icon name="plus" size={18} />{instr ? 'Nueva hoja' : 'Nueva receta'}</button>{/if}
   </EmptyState></div>
 {:else}
-  <ul class="space-y-3">
+  <ul class="border-t border-app-ink/14">
     {#each sorted as r (r.id)}
-      <li class="card p-4 sm:p-5 {r.voided_at ? 'opacity-80' : ''}">
+      <li class="border-b border-app-ink/14 py-5 {r.voided_at ? 'opacity-80' : ''}">
         <div class="flex flex-wrap items-center gap-2">
-          <span class="font-mono text-sm font-semibold">Folio {String(r.folio).padStart(6, '0')}</span>
+          <span class="text-lg font-semibold tabular-nums leading-snug">Folio {String(r.folio).padStart(6, '0')}</span>
           {#if r.voided_at}<Pill tone="bad">Cancelada</Pill>{:else if r.superseded_at || expired(r)}<Pill tone="warn">Vencida</Pill>{:else}<Pill tone="ok">Vigente</Pill>{/if}
           <span class="text-sm text-app-muted">{d(r.issued_at)}{r.valid_until ? ` · vigente hasta ${d(r.valid_until)}` : ''}</span>
         </div>
-        <p class="mt-2 break-words text-sm {r.voided_at ? 'line-through' : ''}">
+        <p class="mt-1.5 break-words text-[15px] {r.voided_at ? 'line-through' : ''}">
           {r.diagnosis || 'Sin diagnóstico'}
           <span class="text-app-muted">· {r.mode === 'instructions' ? 'Indicaciones' : `${r.items.length} ${r.items.length === 1 ? 'medicamento' : 'medicamentos'}`}</span>
         </p>
-        {#if r.superseded_at && !r.voided_at}<p class="mt-1 text-xs text-app-muted">Vencida el {d(r.superseded_at)}: la reemplazó la receta {r.superseded_by_folio ? `folio ${String(r.superseded_by_folio).padStart(6, '0')}` : 'más reciente'}.</p>{/if}
-        {#if r.voided_at}<p class="mt-1 text-xs text-app-danger">Cancelada el {d(r.voided_at)}{r.voided_by ? ` por ${r.voided_by}` : ''}{r.void_reason ? `: ${r.void_reason}` : ''}</p>{/if}
-        <div class="mt-3 flex flex-wrap gap-1 border-t border-app-ink/8 pt-3">
+        {#if r.superseded_at && !r.voided_at}<p class="mt-1 text-sm text-app-muted">Vencida el {d(r.superseded_at)}: la reemplazó la receta {r.superseded_by_folio ? `folio ${String(r.superseded_by_folio).padStart(6, '0')}` : 'más reciente'}.</p>{/if}
+        {#if r.voided_at}<p class="mt-1 text-sm text-app-danger">Cancelada el {d(r.voided_at)}{r.voided_by ? ` por ${r.voided_by}` : ''}{r.void_reason ? `: ${r.void_reason}` : ''}</p>{/if}
+        <div class="-ml-3 mt-2 flex flex-wrap gap-1">
           <button type="button" class="btn-ghost" onclick={() => (viewing = r)}><Icon name="eye" size={16} />Ver</button>
           <button type="button" class="btn-ghost" disabled={busy === r.id} onclick={() => print(r)}><Icon name="receipt" size={16} />Imprimir receta</button>
           {#if canVoid(r)}<button type="button" class="btn-ghost text-app-danger" onclick={() => startVoid(r)}><Icon name="ban" size={16} />Cancelar</button>{/if}
@@ -103,7 +103,7 @@
       <p class="text-app-muted">{d(r.issued_at)} · {r.author_name}{r.author_title ? `, ${r.author_title}` : ''} · Cédula {r.author_license}</p>
       {#if r.diagnosis}<p><span class="section-title block">Diagnóstico</span>{r.diagnosis}</p>{/if}
       {#each r.items as it}
-        <div class="rounded-xl bg-app-ink/5 p-3">
+        <div class="border-t border-app-ink/14 pt-3">
           <p class="font-medium">{it.medicine}{it.brand ? ` (${it.brand})` : ''}</p>
           <p class="text-app-muted">{[it.presentation, it.dose, it.route, it.frequency, it.duration, it.quantity && `Cantidad: ${it.quantity}`].filter(Boolean).join(' · ')}</p>
           {#if it.notes}<p>{it.notes}</p>{/if}

@@ -280,7 +280,7 @@
           {#if micAvailable()}
             <div class="mt-3 border-t border-app-ink/10 pt-3">
               {#if recording}
-                <p class="text-sm" role="status"><span class="inline-block size-2 animate-pulse rounded-full bg-red-600"></span> Grabando tu dictado… {recSeconds} s (máximo {MAX_DICTATION_SECONDS / 60} min)</p>
+                <p class="text-sm" role="status"><span class="inline-block size-2 animate-pulse rounded-full bg-app-danger"></span> Grabando tu dictado… {recSeconds} s (máximo {MAX_DICTATION_SECONDS / 60} min)</p>
                 <div class="mt-2 flex gap-2">
                   <button type="button" class="btn-primary" onclick={stopDictation}>Terminar y ordenar</button>
                   <button type="button" class="btn-ghost" onclick={cancelDictation}>Descartar</button>

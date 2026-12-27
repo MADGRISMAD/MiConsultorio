@@ -60,8 +60,8 @@
       {#if rows.length}
         <div>
           <p class="section-title">Signos vitales y mediciones</p>
-          <dl class="mt-1.5 flex flex-wrap gap-2">
-            {#each rows as r}<div class="rounded-xl bg-app-ink/5 px-3 py-1.5 text-sm"><dt class="inline text-app-muted">{r.label}: </dt><dd class="inline font-medium">{r.value}</dd></div>{/each}
+          <dl class="mt-1.5 flex flex-wrap gap-x-6 gap-y-1">
+            {#each rows as r}<div class="text-[15px]"><dt class="mr-1.5 inline text-app-muted">{r.label}:</dt><dd class="inline font-semibold tabular-nums">{r.value}</dd></div>{/each}
           </dl>
         </div>
       {/if}
@@ -70,7 +70,7 @@
         <div>
           <p class="section-title">Diagnóstico</p>
           {#if e.assessment}<p class="mt-1 whitespace-pre-line break-words">{e.assessment}</p>{/if}
-          {#if e.diagnosis_codes?.length}<p class="mt-1.5 flex flex-wrap gap-1.5">{#each e.diagnosis_codes as c}<span class="badge font-mono">{c}</span>{/each}</p>{/if}
+          {#if e.diagnosis_codes?.length}<p class="mt-1.5 flex flex-wrap gap-1.5">{#each e.diagnosis_codes as c}<span class="badge">{c}</span>{/each}</p>{/if}
         </div>
       {/if}
       {#if e.plan}<div><p class="section-title">Plan e indicaciones</p><p class="mt-1 whitespace-pre-line break-words">{e.plan}</p></div>{/if}
@@ -97,19 +97,20 @@
 </div>
 
 {#if roots.length === 0}
-  <div class="card">
+  <div>
     <EmptyState icon="folder" title="Aún no hay notas" text="Registra la primera consulta para empezar la bitácora de {patient.names}.">
       {#if canWrite}<button type="button" class="btn-primary" onclick={onnew}><Icon name="plus" size={18} />Nueva nota</button>{/if}
     </EmptyState>
   </div>
 {:else}
-  <ol class="space-y-4">
+  <ol class="border-t border-app-ink/14">
     {#each roots as e (e.id)}
-      <li class="card p-5 sm:p-6">
-        {@render head(e)}
-        <div class="mt-4">{@render body(e)}</div>
+      <li class="grid gap-x-10 gap-y-4 border-b border-app-ink/14 py-7 lg:grid-cols-[16rem_minmax(0,1fr)]">
+        <div>{@render head(e)}</div>
+        <div class="min-w-0 max-w-[46rem]">
+        {@render body(e)}
         {#each addendaOf(e.id) as a (a.id)}
-          <div class="mt-5 border-l-4 border-app-warning/60 pl-4">
+          <div class="mt-6 rounded-xl border border-app-warning/50 p-4 sm:p-5">
             {@render head(a)}
             {#if a.reason && !a.hidden}<p class="mt-2 text-sm font-medium">Adenda: {a.reason}</p>{/if}
             <div class="mt-2">{@render body({ ...a, reason: '' })}</div>
@@ -117,7 +118,7 @@
         {/each}
         {#if canWrite && !e.hidden}
           {@const ch = chargeOf(e.id)}
-          <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-app-ink/8 pt-3">
+          <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-app-ink/12 pt-3">
             <button type="button" class="btn-ghost -ml-3" onclick={() => onaddendum(e)}><Icon name="edit" size={16} />Agregar adenda</button>
             <button type="button" class="btn-ghost" onclick={() => (chargeFor = e)}>
               <Icon name="receipt" size={16} />{ch ? 'Pre-cuenta' : 'Agregar pre-cuenta'}
@@ -127,6 +128,7 @@
             {/if}
           </div>
         {/if}
+        </div>
       </li>
     {/each}
   </ol>

@@ -27,11 +27,11 @@
 
 <h3 {id} class="display mb-2 text-xl">{title}</h3>
 {#if history.length === 0}
-  <div class="card"><EmptyState {icon} title="Sin versiones" text={emptyText} /></div>
+  <div><EmptyState {icon} title="Sin versiones" text={emptyText} /></div>
 {:else}
-  <ul class="space-y-2">
+  <ul class="border-t border-app-ink/14">
     {#each history as h, i (h.id)}
-      <li class="card flex flex-wrap items-center justify-between gap-2 p-3 sm:px-5 {viewing === h.id ? 'ring-2 ring-app-primary' : ''}">
+      <li class="flex flex-wrap items-center justify-between gap-2 border-b border-app-ink/14 py-3.5 {viewing === h.id ? 'ring-2 ring-app-primary' : ''}">
         <div class="min-w-0">
           <p class="text-sm font-medium">{dateTime(h.created_at)}{#if i === 0}<span class="badge ml-2">Vigente</span>{:else if olderLabel}<span class="badge ml-2 !bg-app-warning/15 !text-app-warning">{olderLabel}</span>{/if}</p>
           <p class="truncate text-xs text-app-muted">{h.created_by_name}{summary(h) ? ` · ${summary(h)}` : ''}{h.note ? ` · ${h.note}` : ''}</p>

@@ -138,13 +138,13 @@
   </div>
 
   {#if list.length === 0}
-    <div class="card"><EmptyState icon="file" title="Sin certificados" text="Aquí quedan los certificados que emitas a {patient.names}, con su folio.">
+    <div><EmptyState icon="file" title="Sin certificados" text="Aquí quedan los certificados que emitas a {patient.names}, con su folio.">
       {#if canWrite}<button type="button" class="btn-primary" onclick={openAdd}><Icon name="plus" size={18} />Nuevo certificado</button>{/if}
     </EmptyState></div>
   {:else}
-    <ul class="space-y-3">
+    <ul class="border-t border-app-ink/14">
       {#each list as c (c.id)}
-        <li class="card p-4 {c.voided_at ? 'opacity-70' : ''}">
+        <li class="border-b border-app-ink/14 py-5 {c.voided_at ? 'opacity-70' : ''}">
           <div class="flex flex-wrap items-center gap-2">
             <span class="font-medium">Folio {String(c.folio).padStart(6, '0')} · {c.purpose}</span>
             {#if c.voided_at}<Pill tone="bad">Cancelado</Pill>{:else if expired(c)}<Pill tone="warn">Vencido</Pill>{:else}<Pill tone="ok">Vigente</Pill>{/if}

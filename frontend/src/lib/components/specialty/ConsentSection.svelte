@@ -86,11 +86,11 @@
   {:else if ld.error}
     <Alert>{ld.error}</Alert>
   {:else if consents.length === 0}
-    <div class="card"><EmptyState icon="shield" title="Sin consentimientos" text="Los consentimientos firmados en pantalla se conservan con el texto exacto y la firma." /></div>
+    <div><EmptyState icon="shield" title="Sin consentimientos" text="Los consentimientos firmados en pantalla se conservan con el texto exacto y la firma." /></div>
   {:else}
-    <ul class="space-y-2">
+    <ul class="border-t border-app-ink/14">
       {#each consents as c (c.id)}
-        <li class="card flex flex-wrap items-center justify-between gap-2 p-3 sm:px-5">
+        <li class="flex flex-wrap items-center justify-between gap-2 border-b border-app-ink/14 py-3.5">
           <div class="min-w-0">
             <p class="text-sm font-medium">{CONSENT_LABEL[c.kind] ?? c.kind}</p>
             <p class="truncate text-xs text-app-muted">{dt(c.signed_at)} · firmó {c.signer_name} ({c.signer_role}) · registró {c.registered_by_name}</p>

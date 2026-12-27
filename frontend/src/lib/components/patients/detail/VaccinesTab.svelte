@@ -159,7 +159,7 @@
   {/if}
 
   {#if list.length === 0}
-    <div class="card"><EmptyState icon="shield" title="Carnet vacío" text="Registra la primera vacuna{animal ? ' o desparasitación' : ''} de {patient.names}.">
+    <div><EmptyState icon="shield" title="Carnet vacío" text="Registra la primera vacuna{animal ? ' o desparasitación' : ''} de {patient.names}.">
       {#if canWrite}<button type="button" class="btn-primary" onclick={openAdd}><Icon name="plus" size={18} />Registrar aplicación</button>{/if}
     </EmptyState></div>
   {:else}
@@ -187,7 +187,7 @@
     <ul class="space-y-3 md:hidden">
       {#each rows as v (v.id)}
         {@const s = status(v)}
-        <li class="card p-4 {v.voided_at ? 'opacity-60' : ''}">
+        <li class="border-b border-app-ink/14 py-5 {v.voided_at ? 'opacity-60' : ''}">
           <div class="flex flex-wrap items-center gap-2">
             <span class="font-medium {v.voided_at ? 'line-through' : ''}">{v.name}</span>
             {#if s === 'late'}<Pill tone="bad">Vencida</Pill>{:else if s === 'soon'}<Pill tone="warn">Por vencer</Pill>{:else if s === 'ok'}<Pill tone="ok">Al día</Pill>{/if}
@@ -222,7 +222,7 @@
         <p class="section-title mb-1.5">Sugerencias{animal && patient.profile?.species ? ` para ${patient.profile.species}` : ''}</p>
         <div class="flex flex-wrap gap-1.5">
           {#each shownSuggestions as s (s.name)}
-            <button type="button" class="rounded-full px-3 py-1.5 text-sm ring-1 ring-inset ring-app-ink/15 hover:bg-app-elevated {form.name === s.name ? 'bg-app-primary/10 ring-app-primary' : ''}" title={s.note} onclick={() => suggest(s)}>{s.name}</button>
+            <button type="button" class="rounded-xl px-3 py-1.5 text-sm ring-1 ring-inset ring-app-ink/15 hover:bg-app-elevated {form.name === s.name ? 'bg-app-primary/10 ring-app-primary' : ''}" title={s.note} onclick={() => suggest(s)}>{s.name}</button>
           {/each}
         </div>
         <p class="hint">Son sugerencias editables; el criterio clínico es tuyo.</p>

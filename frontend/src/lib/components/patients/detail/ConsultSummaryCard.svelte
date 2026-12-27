@@ -28,10 +28,10 @@
 </script>
 
 {#if hasNotes && session.magic}
-  <section class="card p-5 sm:p-6" aria-labelledby="ai-sum-h">
+  <section class="py-5" aria-labelledby="ai-sum-h">
     <div class="flex flex-wrap items-center justify-between gap-3">
       <div>
-        <h2 id="ai-sum-h" class="display text-2xl">Resumen para la consulta</h2>
+        <h3 id="ai-sum-h" class="text-base font-semibold">Resumen para la consulta</h3>
         <p class="mt-1 max-w-xl text-sm text-app-muted">
           La IA lee las últimas consultas, las alergias y la medicación, y te prepara un resumen. No ve el nombre del paciente ni tus notas privadas. Cada resumen usa 1 uso de magia.
         </p>

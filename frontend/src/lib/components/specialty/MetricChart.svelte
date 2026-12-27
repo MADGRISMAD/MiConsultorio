@@ -18,8 +18,7 @@
   const pad = { l: 44, r: 14, t: 16, b: 28 };
   const t = (d: string) => new Date(`${d}T12:00:00`).getTime();
   const fmt = (d: string) => new Date(`${d}T12:00:00`).toLocaleDateString('es-MX', { day: 'numeric', month: 'short', year: '2-digit' });
-  const STROKES = ['stroke-app-primary', 'stroke-app-accent'];
-  const FILLS = ['fill-app-primary', 'fill-app-accent'];
+  const STROKES = ['stroke-app-primary', 'stroke-app-ink'];
 
   const all = $derived(series.flatMap((s) => s.points));
   const geo = $derived.by(() => {
@@ -56,7 +55,7 @@
     <figcaption class="mb-1 flex flex-wrap items-baseline justify-between gap-2 text-sm">
       <strong>{title}</strong>
       {#if series.length > 1}
-        <span class="flex gap-3 text-xs text-app-muted">{#each series as s, i}<span class="flex items-center gap-1"><i class="inline-block h-2 w-3 rounded-sm {i ? 'bg-app-accent' : 'bg-app-primary'}"></i>{s.label}</span>{/each}</span>
+        <span class="flex gap-3 text-xs text-app-muted">{#each series as s, i}<span class="flex items-center gap-1"><i class="inline-block h-2 w-3 rounded-sm {i ? 'bg-app-ink' : 'bg-app-primary'}"></i>{s.label}</span>{/each}</span>
       {/if}
     </figcaption>
     <svg viewBox="0 0 {W} {H}" class="h-auto w-full" role="img" aria-label="{title}: {series.map((s) => `${s.label} de ${s.points[0].value} a ${s.points[s.points.length - 1].value}`).join('; ')} {unit}">

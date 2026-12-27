@@ -49,7 +49,7 @@
       {#each list as sec, si (sec.name)}
         <section class="mb-4">
           <h4 class="text-sm font-semibold">{sec.name}</h4>
-          <ul class="mt-1 divide-y divide-app-ink/8">
+          <ul class="mt-1 divide-y divide-app-ink/12">
             {#each sec.items as it, ii (it.name)}
               <li><label class="flex cursor-pointer items-center gap-3 py-2 text-sm"><input type="checkbox" class="h-4 w-4" bind:checked={bought[`${si}-${ii}`]} /><span class="min-w-0 flex-1 {bought[`${si}-${ii}`] ? 'text-app-muted line-through' : ''}">{it.name}</span><span class="text-app-muted">{it.quantity}</span></label></li>
             {/each}

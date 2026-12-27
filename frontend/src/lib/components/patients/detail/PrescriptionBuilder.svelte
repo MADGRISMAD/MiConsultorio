@@ -268,7 +268,7 @@
 <Modal {open} {title} {onclose} wide>
   {#if created}
     <div class="flex flex-col items-center py-6 text-center">
-      <span class="grid h-14 w-14 place-items-center rounded-2xl bg-app-accent/14 text-app-accent"><Icon name="check" size={26} /></span>
+      <span class="text-app-success"><Icon name="check" size={36} /></span>
       <p class="display mt-4 text-2xl">Folio {String(created.folio).padStart(6, '0')}</p>
       <p class="mt-1 max-w-sm text-sm text-app-muted">Imprímela y fírmala de forma autógrafa: Caresia no firma por ti.</p>
     </div>

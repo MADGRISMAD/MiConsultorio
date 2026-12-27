@@ -443,7 +443,7 @@
   {/if}
 
   {#if !history.length && !editing}
-    <div class="card"><EmptyState icon="leaf" title="Sin plan nutricional" text={canWrite ? 'Genera el primer plan: calcula las calorías con el peso y la talla del paciente y arma el menú de los 7 días.' : 'Todavía no hay un plan nutricional para este paciente.'}>
+    <div><EmptyState icon="leaf" title="Sin plan nutricional" text={canWrite ? 'Genera el primer plan: calcula las calorías con el peso y la talla del paciente y arma el menú de los 7 días.' : 'Todavía no hay un plan nutricional para este paciente.'}>
       {#if canWrite}<button type="button" class="btn-primary" onclick={() => { editing = true; openGenerator(); }}><Icon name="sparkles" size={18} />Generar plan nutricional</button>{/if}
     </EmptyState></div>
   {:else}
@@ -547,13 +547,13 @@
         {@const m = shown.days[di]?.meals[mi]}
         {#if m}
           <textarea class="field min-h-[5.5rem] !px-2.5 !py-2 text-[13px] leading-snug [field-sizing:content]" rows="4" maxlength="1200" readonly={readonly} value={m.items} aria-label="{shown.days[di].name}, {m.name}" onfocus={() => (smaeTarget = { di, mi })} oninput={(e) => setMeal(di, mi, { items: e.currentTarget.value })} placeholder={readonly ? '' : 'Alimentos y porciones'}></textarea>
-          <label class="mt-1 flex items-center gap-1 text-[11px] text-app-muted"><input class="w-14 rounded-md border border-app-ink/15 bg-app-panel px-1.5 py-0.5 text-right text-[11px] text-app-ink" inputmode="numeric" readonly={readonly} value={m.kcal || ''} aria-label="Calorías de {shown.days[di].name}, {m.name}" oninput={(e) => setMeal(di, mi, { kcal: Math.round(num(e.currentTarget.value)) })} />kcal</label>
+          <label class="mt-1 flex items-center gap-1 text-xs text-app-muted"><input class="w-14 rounded-md border border-app-ink/15 bg-app-panel px-1.5 py-0.5 text-right text-xs text-app-ink" inputmode="numeric" readonly={readonly} value={m.kcal || ''} aria-label="Calorías de {shown.days[di].name}, {m.name}" oninput={(e) => setMeal(di, mi, { kcal: Math.round(num(e.currentTarget.value)) })} />kcal</label>
           {#if !readonly && session.magic}
             <div class="mt-1 flex items-center gap-2">
-              <button type="button" class="inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[11px] font-medium text-app-primary hover:bg-app-primary/10 disabled:opacity-60" disabled={fragBusy !== ''} title="Cambiar esta comida por otra distinta (usa 1 uso de magia)" onclick={() => swapFrag(di, mi)}>
+              <button type="button" class="inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-xs font-medium text-app-primary hover:bg-app-primary/10 disabled:opacity-60" disabled={fragBusy !== ''} title="Cambiar esta comida por otra distinta (usa 1 uso de magia)" onclick={() => swapFrag(di, mi)}>
                 {#if fragBusy === `${di}-${mi}`}<span class="spin"></span>{:else}<Icon name="refresh" size={13} />{/if}Cambiar
               </button>
-              <button type="button" class="text-[11px] text-app-muted hover:text-app-ink hover:underline disabled:opacity-60" disabled={fragBusy !== ''} onclick={() => openFrag(di, mi)}>Indicar qué cambiar…</button>
+              <button type="button" class="text-xs text-app-muted hover:text-app-ink hover:underline disabled:opacity-60" disabled={fragBusy !== ''} onclick={() => openFrag(di, mi)}>Indicar qué cambiar…</button>
             </div>
           {/if}
         {/if}
@@ -568,22 +568,22 @@
                 <th class="w-24 px-2 py-2"></th>
                 {#each cols as c, ci}
                   <th class="border-l border-app-ink/10 px-1.5 py-2 text-center">
-                    {#if readonly}<span class="text-xs font-semibold uppercase tracking-wide">{c}</span>
+                    {#if readonly}<span class="text-xs font-semibold">{c}</span>
                     {:else}
                       <span class="flex items-center gap-1">
-                        <input class="w-full min-w-0 rounded-md bg-transparent px-1 text-center text-xs font-semibold uppercase tracking-wide hover:bg-app-ink/5 focus:bg-app-panel" value={c} maxlength="60" aria-label="Nombre de la comida {ci + 1}" oninput={(e) => renameColumn(ci, e.currentTarget.value)} />
+                        <input class="w-full min-w-0 rounded-md bg-transparent px-1 text-center text-xs font-semibold hover:bg-app-ink/5 focus:bg-app-panel" value={c} maxlength="60" aria-label="Nombre de la comida {ci + 1}" oninput={(e) => renameColumn(ci, e.currentTarget.value)} />
                         {#if cols.length > 1}<button type="button" class="icon-btn danger !h-6 !w-6 flex-none" title="Quitar esta comida de todos los días" aria-label="Quitar {c}" onclick={() => removeColumn(ci)}><Icon name="x" size={13} /></button>{/if}
                       </span>
                     {/if}
                   </th>
                 {/each}
-                <th class="w-20 border-l border-app-ink/10 px-1.5 py-2 text-center text-xs font-semibold uppercase tracking-wide">Total</th>
+                <th class="w-20 border-l border-app-ink/10 px-1.5 py-2 text-center text-xs font-semibold">Total</th>
               </tr>
             </thead>
             <tbody>
               {#each shown.days as d, di}
                 <tr class="border-t border-app-ink/10">
-                  <th scope="row" class="px-2 py-2 text-left align-top text-sm font-semibold">{d.name}{#if !readonly && session.magic}<button type="button" class="mt-1 flex items-center gap-1 text-[11px] font-medium text-app-primary hover:underline" disabled={fragBusy !== ''} onclick={() => swapFrag(di, null)}>{#if fragBusy === `${di}-day`}<span class="spin"></span>{:else}<Icon name="refresh" size={12} />{/if}Cambiar día</button>{/if}</th>
+                  <th scope="row" class="px-2 py-2 text-left align-top text-sm font-semibold">{d.name}{#if !readonly && session.magic}<button type="button" class="mt-1 flex items-center gap-1 text-xs font-medium text-app-primary hover:underline" disabled={fragBusy !== ''} onclick={() => swapFrag(di, null)}>{#if fragBusy === `${di}-day`}<span class="spin"></span>{:else}<Icon name="refresh" size={12} />{/if}Cambiar día</button>{/if}</th>
                   {#each cols as _, ci}<td class="border-l border-app-ink/10 p-1.5 align-top">{@render cell(di, ci)}</td>{/each}
                   <td class="border-l border-app-ink/10 px-1.5 py-2 text-center align-top text-xs {shown.kcal && Math.abs(dayTotal(d) - shown.kcal) > shown.kcal * 0.1 ? 'font-semibold text-app-warning' : 'text-app-muted'}">{dayTotal(d)} kcal</td>
                 </tr>
@@ -594,11 +594,11 @@
       {:else if cols.length > 0}
         <ul class="mt-3 grid gap-3">
           {#each shown.days as d, di}
-            <li class="rounded-xl border border-app-ink/10 p-3">
+            <li class="border-t border-app-ink/14 pt-4">
               <p class="flex items-baseline justify-between gap-2 font-semibold">{d.name}{#if !readonly && session.magic}<button type="button" class="text-xs font-medium text-app-primary hover:underline" disabled={fragBusy !== ''} onclick={() => swapFrag(di, null)}>Cambiar día</button>{/if}<span class="text-xs font-normal {shown.kcal && Math.abs(dayTotal(d) - shown.kcal) > shown.kcal * 0.1 ? 'text-app-warning' : 'text-app-muted'}">{dayTotal(d)} kcal</span></p>
               <div class="mt-2 grid gap-2.5">
                 {#each cols as c, ci}
-                  <div><p class="mb-1 text-[11px] font-semibold uppercase tracking-wide text-app-muted">{c}</p>{@render cell(di, ci)}</div>
+                  <div><p class="mb-1 text-xs font-semibold text-app-muted">{c}</p>{@render cell(di, ci)}</div>
                 {/each}
               </div>
             </li>

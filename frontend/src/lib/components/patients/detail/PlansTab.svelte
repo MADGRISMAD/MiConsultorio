@@ -160,14 +160,14 @@
 {:else if ld.error}
   <Alert>{ld.error}</Alert>
 {:else if plans.length === 0}
-  <div class="card"><EmptyState icon="clock-plus" title="Sin planes de tratamiento" text="Arma un plan por fases para {patient.names}, preséntalo y regístralo con firma.">
+  <div><EmptyState icon="clock-plus" title="Sin planes de tratamiento" text="Arma un plan por fases para {patient.names}, preséntalo y regístralo con firma.">
     {#if canWrite}<button type="button" class="btn-primary" onclick={() => (editor = { mode: 'create', plan: null })}><Icon name="plus" size={18} />Nuevo plan</button>{/if}
   </EmptyState></div>
 {:else}
-  <ul class="space-y-3">
+  <ul class="border-t border-app-ink/14">
     {#each plans as p (p.id)}
       {@const open = openId === p.id}
-      <li class="card p-4 sm:p-5">
+      <li class="border-b border-app-ink/14 py-5">
         <button type="button" class="flex w-full flex-wrap items-center justify-between gap-2 text-left" aria-expanded={open} aria-controls="plan-{p.id}" onclick={() => (openId = open ? null : p.id)}>
           <span class="min-w-0">
             <span class="display block truncate text-xl">{p.title}</span>
@@ -196,7 +196,7 @@
               {@const list = p.items.filter((i) => i.phase === ph)}
               <section aria-label="Fase {ph}">
                 <h4 class="section-title mb-1">Fase {ph} · {moneyCents(list.filter((i) => i.status !== 'cancelled').reduce((s, i) => s + i.total_cents, 0))}</h4>
-                <ul class="divide-y divide-app-ink/8 rounded-2xl border border-app-ink/10">
+                <ul class="divide-y divide-app-ink/12 rounded-2xl border border-app-ink/10">
                   {#each list as it (it.id)}
                     <li class="flex flex-wrap items-center justify-between gap-2 px-3 py-2.5 {it.status === 'cancelled' ? 'opacity-60' : ''}">
                       <div class="min-w-0 flex-1">

@@ -132,14 +132,14 @@
   {/if}
 
   {#if list.length === 0}
-    <div class="card"><EmptyState icon="droplet" title="Sin medicación crónica" text="Registra lo que {patient.names} toma de forma continua para detectar interacciones al recetar.">
+    <div><EmptyState icon="droplet" title="Sin medicación crónica" text="Registra lo que {patient.names} toma de forma continua para detectar interacciones al recetar.">
       {#if canWrite}<button type="button" class="btn-primary" onclick={openAdd}><Icon name="plus" size={18} />Agregar medicamento</button>{/if}
     </EmptyState></div>
   {:else}
-    <ul class="space-y-3">
+    <ul class="border-t border-app-ink/14">
       {#each active as m (m.id)}
         {@const r = renewal(m)}
-        <li class="card p-4">
+        <li class="border-b border-app-ink/14 py-5">
           <div class="flex flex-wrap items-center gap-2">
             <span class="font-medium">{m.name}</span>
             {#if r === 'late'}<Pill tone="bad">Renovación vencida</Pill>{:else if r === 'soon'}<Pill tone="warn">Por renovar</Pill>{/if}
@@ -159,9 +159,9 @@
     {#if stopped.length}
       <label class="mt-3 inline-flex items-center gap-2 text-sm text-app-muted"><input type="checkbox" bind:checked={showStopped} />Mostrar {stopped.length} suspendido{stopped.length === 1 ? '' : 's'}</label>
       {#if showStopped}
-        <ul class="mt-3 space-y-3">
+        <ul class="mt-3 border-t border-app-ink/14">
           {#each stopped as m (m.id)}
-            <li class="card p-4 opacity-70">
+            <li class="border-b border-app-ink/14 py-5 opacity-70">
               <span class="font-medium line-through">{m.name}</span>
               <p class="text-sm">{[m.dose, m.frequency].filter(Boolean).join(' · ')}</p>
               <p class="text-xs text-app-muted">Suspendido {d(m.stopped_at)}: {m.stopped_reason}</p>

@@ -11,7 +11,7 @@
     <EmptyState icon="shield" title="Sin accesos registrados" />
   {:else}
     <p class="px-5 pt-4 text-sm text-app-muted">Cada apertura o impresión del expediente queda registrada.</p>
-    <ul class="divide-y divide-app-ink/8">
+    <ul class="divide-y divide-app-ink/12">
       {#each access as a}
         <li class="flex flex-wrap items-center justify-between gap-2 px-5 py-3 text-sm">
           <span><strong>{a.user}</strong> <span class="text-app-muted">· {ACTION[a.action] ?? a.action}</span></span>
