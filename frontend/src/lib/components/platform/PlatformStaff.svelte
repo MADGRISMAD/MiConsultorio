@@ -101,7 +101,7 @@
   {:else if ld.error}
     <Alert class="m-5">{ld.error}</Alert>
   {:else}
-    <ul class="divide-y divide-app-ink/8">
+    <ul class="divide-y divide-app-ink/12">
       {#each active as p (p.id)}
         {@const self = p.id === me}
         <li class="flex flex-wrap items-center gap-x-4 gap-y-3 px-5 py-4">
@@ -132,7 +132,7 @@
     </ul>
     {#if inactive.length}
       <div class="border-t border-app-ink/10 bg-app-elevated px-5 py-2.5"><p class="section-title">Desactivadas</p></div>
-      <ul class="divide-y divide-app-ink/8">
+      <ul class="divide-y divide-app-ink/12">
         {#each inactive as p (p.id)}
           <li class="flex flex-wrap items-center gap-x-4 gap-y-3 px-5 py-4 opacity-75">
             <Avatar name={p.name} size={44} />
