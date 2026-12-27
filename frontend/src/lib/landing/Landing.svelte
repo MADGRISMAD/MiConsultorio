@@ -8,6 +8,7 @@
   import { i18n } from '$lib/i18n/index.svelte';
   import { translateToEnglish } from './translate';
   import { reducedMotion } from './motion';
+  import Tramas from './Tramas.svelte';
   import { faqs, plans } from './data';
 
   const SITE = 'https://caresia.mx';
@@ -79,6 +80,7 @@
 </svelte:head>
 
 <div class="landing grabado min-h-screen overflow-x-clip bg-paper font-body text-ink antialiased selection:bg-signal selection:text-white [-webkit-tap-highlight-color:transparent]" data-theme={theme.mode}>
+  <Tramas />
   <Nav lang />
   <main>
   <Hero />

@@ -15,7 +15,7 @@
     <div>
       <h2 class="font-display text-[clamp(2.25rem,4.4vw,4rem)] leading-[1.04] tracking-[-0.03em] [text-wrap:balance]">Información clínica, con acceso controlado.</h2>
       <p class="mt-5 max-w-lg text-lg leading-relaxed text-ink-soft [text-wrap:pretty]">Un expediente es de lo más privado que existe. Por eso no basta con una contraseña.</p>
-      <div aria-hidden="true" class="mt-10 rounded-xl bg-panel p-5 shadow-[0_30px_60px_-34px_rgb(var(--l-shade)/0.4)] sm:p-8"><Permisos /></div>
+      <div aria-hidden="true" class="mt-10 rounded-xl bg-panel p-5 ring-1 ring-ink/20 sm:p-8"><Permisos /></div>
     </div>
     <div>
       <dl class="divide-y divide-ink/15 border-y border-ink/15">

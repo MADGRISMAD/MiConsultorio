@@ -66,7 +66,7 @@ Aplica a portada, páginas por especialidad, blog, directorio y legales. **No** 
 - **Letra:** titulares en STIX Two Text 500 (`font-display`), una sola familia y sin cursivas; texto en Instrument Sans, 17–20 px. Se escribe con mayúscula inicial normal: sin rótulos en mayúsculas espaciadas ni numeración 01/02/03.
 - **Formas:** botones `rounded-lg`, maquetas del producto `rounded-xl`. Las listas van separadas por líneas finas, no en tarjetas con ícono.
 - **Láminas:** componente `Lamina.svelte`, archivos y fuentes en `frontend/static/laminas/README.md`. Son tinta con transparencia: en oscuro se vuelven blancas, salvo las que tienen personas (`con-papel`), que van sobre blanco. Solo obras de dominio público.
-- **Fichas por especialidad** (`SpecialtyArt.svelte`): dibujo propio a tinta sobre `bg-panel`, sin imitar pantallas de la app. Lápiz azul = hecho, lápiz rojo = atención (`--l-lapiz-azul`, `--l-lapiz-rojo`), tramas en vez de rellenos planos. Todo con tokens para que siga el tema.
+- **Fichas** (`SpecialtyArt.svelte`, `screens/*`; tramas en `Tramas.svelte`): dibujo propio a tinta sobre `bg-panel`, sin imitar pantallas de la app. Lápiz azul = hecho, lápiz rojo = atención (`--l-lapiz-azul`, `--l-lapiz-rojo`), tramas en vez de rellenos planos. Todo con tokens para que siga el tema.
 - **Movimiento:** un solo gesto, la lámina «se imprime» de arriba abajo; las tres manos suben a distinta velocidad con el scroll en escritorio. Con movimiento reducido todo aparece completo.
 - **Textos:** cada cadena nueva en español necesita su par en `landing/en.ts`. No prometer lo que la app no hace ni inventar clientes o cifras.
 

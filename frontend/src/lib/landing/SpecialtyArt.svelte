@@ -67,14 +67,6 @@
 {/snippet}
 
 <div class="arte text-ink">
-  <svg width="0" height="0" class="absolute" aria-hidden="true">
-    <defs>
-      <pattern id="ra-azul" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V4" class="azul" stroke="currentColor" stroke-width="2.6" /></pattern>
-      <pattern id="ra-rojo" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><path d="M0 0V4" class="rojo" stroke="currentColor" stroke-width="2.6" /></pattern>
-      <pattern id="ra-tinta" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V5" stroke="currentColor" stroke-width="1.1" /></pattern>
-    </defs>
-  </svg>
-
   {#if kind === 'dental'}
     {@render titulo('Mariana López', 'Odontograma')}
     <svg viewBox="-2 -16 {ancho + 2} 206" class="mt-5 w-full" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
@@ -229,12 +221,3 @@
     <p class="mt-5 border-t border-ink/15 pt-3 text-[15px] text-ink-soft">Plan de 8 sesiones · 3 completadas</p>
   {/if}
 </div>
-
-<style>
-  .azul {
-    color: rgb(var(--l-lapiz-azul));
-  }
-  .rojo {
-    color: rgb(var(--l-lapiz-rojo));
-  }
-</style>

@@ -135,6 +135,13 @@
   font-weight: 500;
   font-style: normal;
 }
+/* Anotaciones a lápiz de los dibujos: azul = hecho, rojo = atención */
+.grabado .azul {
+  color: rgb(var(--l-lapiz-azul));
+}
+.grabado .rojo {
+  color: rgb(var(--l-lapiz-rojo));
+}
 /* Láminas: tinta con transparencia, así que en fondo oscuro basta con pasarla a blanco */
 .grabado[data-theme='dark'] .lamina,
 .grabado .l-deep .lamina {
@@ -510,81 +517,3 @@ html.lenis body {
 }
 
 /* Mount animations for the landing's product screens (delay via --d, duration via --t) */
-@keyframes k-scaley {
-  from {
-    opacity: 0;
-    transform: scaleY(0);
-  }
-}
-@keyframes k-up8 {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-}
-@keyframes k-pop {
-  from {
-    opacity: 0;
-    transform: scale(0.8);
-  }
-}
-@keyframes k-x16 {
-  from {
-    opacity: 0;
-    transform: translateX(16px);
-  }
-}
-@keyframes k-line {
-  from {
-    transform: scaleY(0);
-  }
-}
-@keyframes k-thumb {
-  from {
-    left: 2px;
-  }
-}
-.a-scaley,
-.a-up8,
-.a-pop,
-.a-x16,
-.a-line,
-.a-thumb {
-  animation-duration: var(--t, 0.6s);
-  animation-delay: var(--d, 0s);
-  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-  animation-fill-mode: both;
-}
-.a-scaley {
-  animation-name: k-scaley;
-  transform-origin: top;
-}
-.a-up8 {
-  animation-name: k-up8;
-}
-.a-pop {
-  animation-name: k-pop;
-}
-.a-x16 {
-  animation-name: k-x16;
-}
-.a-line {
-  animation-name: k-line;
-  transform-origin: top;
-}
-.a-thumb {
-  animation-name: k-thumb;
-  animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-@media (prefers-reduced-motion: reduce) {
-  .a-scaley,
-  .a-up8,
-  .a-pop,
-  .a-x16 {
-    animation-name: fade;
-  }
-  .a-line,
-  .a-thumb {
-    animation: none;
-  }
-}

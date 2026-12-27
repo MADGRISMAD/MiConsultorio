@@ -19,7 +19,7 @@
     <ul class="space-y-16 lg:space-y-24">
       {#each herramientas as { title, text, Screen }}
         <li>
-          <div aria-hidden="true" class="rounded-xl bg-panel p-5 shadow-[0_30px_60px_-34px_rgb(var(--l-shade)/0.4)] sm:p-8"><Screen /></div>
+          <div aria-hidden="true" class="rounded-xl bg-panel p-5 ring-1 ring-ink/20 sm:p-8"><Screen /></div>
           <h3 class="mt-7 font-display text-[1.75rem] leading-tight tracking-[-0.02em] sm:text-4xl">{title}</h3>
           <p class="mt-3 max-w-xl text-lg leading-relaxed text-ink-soft [text-wrap:pretty]">{text}</p>
         </li>
