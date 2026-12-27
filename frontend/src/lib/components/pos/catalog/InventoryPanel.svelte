@@ -194,7 +194,7 @@
   {:else}
     <div class="hidden overflow-x-auto md:block">
       <table class="w-full min-w-[52rem]">
-        <thead class="border-b border-app-ink/10 bg-app-elevated">
+        <thead class="border-b border-app-ink/10 bg-app-surface">
           <tr>
             <th class="th">Producto</th><th class="th">SKU / código</th><th class="th text-right">Existencia</th><th class="th">Caducidad</th>
             {#if counting}<th class="th">Conteo</th>{/if}

@@ -7,7 +7,7 @@
   {#each toast.items as t (t.id)}
     <div
       role={t.kind === 'error' ? 'alert' : 'status'}
-      class="page-in pointer-events-auto flex max-w-sm items-center gap-3 rounded-xl border border-app-ink/10 bg-app-panel px-4 py-3 text-sm font-semibold shadow-app"
+      class="page-in pointer-events-auto flex max-w-sm items-center gap-3 rounded-xl border border-app-ink/10 bg-app-panel px-4 py-3 text-sm font-medium shadow-app"
     >
       <span class="grid h-6 w-6 flex-none place-items-center rounded-full {t.kind === 'success' ? 'bg-app-success/20 text-app-success' : 'bg-app-danger/20 text-app-danger'}">
         <Icon name={t.kind === 'success' ? 'check' : 'alert'} size={14} stroke={2.6} />

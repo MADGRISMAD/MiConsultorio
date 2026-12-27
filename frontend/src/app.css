@@ -94,10 +94,7 @@
 }
 
 /* Sitio público (portada, especialidades, blog, directorio y legales): blanco, azul marino, STIX y láminas grabadas.
-   La app y las páginas de cada consultorio no llevan esta clase y conservan su aspecto. */
-:root:has(.grabado) {
-  --font-display: 'STIX Two Text Variable', 'STIX respaldo';
-}
+   La app usa la misma identidad con sus propios tokens (--app-*, más abajo). */
 .grabado {
   --l-paper: 255 255 255;
   --l-desk: 238 243 247;
@@ -143,12 +140,12 @@
   color: rgb(var(--l-lapiz-rojo));
 }
 /* Láminas: tinta con transparencia, así que en fondo oscuro basta con pasarla a blanco */
-.grabado[data-theme='dark'] .lamina,
-.grabado .l-deep .lamina {
+[data-theme='dark'] .lamina,
+.l-deep .lamina {
   filter: brightness(0) invert(1);
 }
 /* Las láminas con personas no se pasan a negativo: van en papel blanco */
-.grabado[data-theme='dark'] .lamina.con-papel {
+[data-theme='dark'] .lamina.con-papel {
   filter: none;
   background: #fff;
 }
@@ -259,66 +256,76 @@ html.lenis body {
 }
 
 /* ---------- App (panel, login, registro) ----------
-   Same palette and type as the landing (paper, ink, signal blue, mint).
-   Everything below is scoped to `.app`, so the landing keeps its own markup untouched. */
+   La misma identidad del sitio público, en versión de trabajo: papel blanco, tinta azul marino, líneas finas y lápiz azul.
+   Todo vive dentro de `.app`; en claro la hoja (`panel`) es blanca y el margen (`surface`: menú, recuadros) gris azulado. */
 .app {
-  --app-primary: 22 115 209; /* signal */
-  --app-accent: 15 158 142; /* mint */
+  --app-primary: 24 78 140; /* lápiz azul */
+  --app-accent: 45 105 62; /* correcto, igual que success */
   --app-ink: 11 37 64;
-  --app-muted: 75 97 119; /* ink-soft */
-  --app-surface: 244 248 251; /* paper */
+  --app-muted: 74 91 110;
+  --app-surface: 241 245 249;
   --app-panel: 255 255 255;
-  --app-elevated: 236 243 248;
-  --app-danger: 192 38 38;
-  --app-success: 15 158 142;
-  --app-warning: 180 83 9;
+  --app-elevated: 231 238 245;
+  --app-danger: 184 40 44; /* lápiz rojo */
+  --app-success: 45 105 62;
+  --app-warning: 133 80 10;
   --app-on-primary: 255 255 255;
-  --app-shadow: 0 1px 2px rgba(11, 37, 64, 0.04), 0 24px 48px -24px rgba(11, 37, 64, 0.22);
+  /* solo para lo que flota (menús, avisos, ventanas): las tarjetas se separan con línea */
+  --app-shadow: 0 12px 32px -12px rgba(11, 37, 64, 0.28);
+  /* radios más cerrados que los de Tailwind: hoja clínica, no burbuja */
+  --r-xl: 0.5rem;
+  --r-2xl: 0.625rem;
+  --r-3xl: 0.75rem;
+  --font-mono: 'Instrument Sans Variable';
   color-scheme: light;
 }
 .app[data-theme='dark'] {
-  --app-primary: 86 164 240;
-  --app-accent: 45 196 178;
-  --app-ink: 244 248 251;
-  --app-muted: 160 178 196;
-  --app-surface: 7 22 40;
-  --app-panel: 13 33 56;
-  --app-elevated: 20 46 76;
-  --app-danger: 248 113 113;
-  --app-success: 45 196 178;
-  --app-warning: 251 191 36;
-  --app-on-primary: 7 22 40;
-  --app-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 24px 48px -20px rgba(0, 0, 0, 0.55);
+  --app-primary: 150 200 245;
+  --app-accent: 142 205 152;
+  --app-ink: 240 245 250;
+  --app-muted: 163 180 198;
+  --app-surface: 14 32 51;
+  --app-panel: 8 20 33;
+  --app-elevated: 24 48 73;
+  --app-danger: 255 142 134;
+  --app-success: 142 205 152;
+  --app-warning: 236 190 112;
+  --app-on-primary: 8 20 33;
+  --app-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.7);
   color-scheme: dark;
 }
-/* Same idea as the landing: whatever peeks out around the panel (overscroll, a collapsed margin) matches the theme, never white */
+/* Same idea as the landing: whatever peeks out around the panel (overscroll, a collapsed margin) matches the theme */
 :root:has(.app) body {
-  background: rgb(244 248 251);
+  background: rgb(255 255 255);
 }
 :root:has(.app[data-theme='dark']) body {
-  background: rgb(7 22 40);
+  background: rgb(8 20 33);
 }
 .app {
   font-family: 'Instrument Sans Variable', system-ui, sans-serif;
-  background: rgb(var(--app-surface));
+  background: rgb(var(--app-panel));
   color: rgb(var(--app-ink));
   min-height: 100dvh;
   -webkit-font-smoothing: antialiased;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
+/* folios, horas y códigos: misma letra, cifras alineadas */
+.app .font-mono {
+  font-variant-numeric: tabular-nums;
+}
 .app ::selection {
   background: rgb(var(--app-primary));
-  color: #fff;
+  color: rgb(var(--app-on-primary));
 }
 .app *:focus-visible {
-  outline: 2px solid rgb(var(--app-primary) / 0.7);
+  outline: 2px solid rgb(var(--app-primary));
   outline-offset: 2px;
 }
 
 @layer components {
   /* the save button of a settings block: follows the scroll while that block is on screen */
   .save-sticky {
-    @apply sticky bottom-0 z-30 -mx-4 mt-5 border-t border-app-ink/10 bg-app-panel/95 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6;
+    @apply sticky bottom-0 z-30 -mx-4 mt-5 border-t border-app-ink/10 bg-app-panel px-4 py-3 sm:-mx-6 sm:px-6;
   }
   /* checkbox that matches the fields: rounded, the primary color when checked, a clear focus ring */
   .check {
@@ -326,8 +333,8 @@ html.lenis body {
     flex: none;
     width: 1.375rem;
     height: 1.375rem;
-    border-radius: 0.5rem;
-    border: 1.5px solid rgb(var(--app-ink) / 0.35);
+    border-radius: 0.25rem;
+    border: 1.5px solid rgb(var(--app-ink) / 0.45);
     background-color: rgb(var(--app-panel));
     background-position: center;
     background-repeat: no-repeat;
@@ -343,9 +350,8 @@ html.lenis body {
     border-color: rgb(var(--app-primary));
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
   }
-  .check:focus-visible {
-    outline: none;
-    box-shadow: 0 0 0 4px rgb(var(--app-primary) / 0.2);
+  [data-theme='dark'] .check:checked {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23081421' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
   }
   /* the row around a consent checkbox */
   .check-row {
@@ -353,7 +359,7 @@ html.lenis body {
     align-items: center;
     gap: 0.875rem;
     cursor: pointer;
-    border-radius: 0.875rem;
+    border-radius: 0.5rem;
     border: 1px solid rgb(var(--app-ink) / 0.15);
     padding: 0.875rem 1rem;
     transition: background-color 0.15s, border-color 0.15s;
@@ -369,10 +375,10 @@ html.lenis body {
     border-color: rgb(var(--app-danger));
   }
   .card {
-    @apply rounded-[22px] border border-app-ink/10 bg-app-panel shadow-app;
+    @apply rounded-2xl border border-app-ink/14 bg-app-panel;
   }
   .field {
-    @apply min-h-11 w-full rounded-xl border border-app-ink/15 bg-app-panel px-3.5 text-[15px] text-app-ink transition placeholder:text-app-muted/70 hover:border-app-ink/30 focus:border-app-primary focus:outline-none focus:ring-4 focus:ring-app-primary/15 aria-[invalid=true]:border-app-danger;
+    @apply min-h-11 w-full rounded-xl border border-app-ink/25 bg-app-panel px-3.5 text-[15px] text-app-ink transition-colors placeholder:text-app-muted hover:border-app-ink/45 focus:border-app-primary focus:outline-none focus:ring-2 focus:ring-app-primary/30 aria-[invalid=true]:border-app-danger;
   }
   textarea.field {
     @apply py-2.5;
@@ -387,50 +393,50 @@ html.lenis body {
     @apply mt-1 text-xs text-app-muted;
   }
   .btn {
-    @apply inline-flex min-h-10 select-none items-center justify-center gap-2 rounded-full px-5 text-sm font-medium transition-[transform,background-color,color,box-shadow] duration-200 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex min-h-10 select-none items-center justify-center gap-2 rounded-xl px-4 text-sm font-semibold transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-50;
   }
-  /* Same pill as the landing: ink fill that turns signal blue on hover */
+  /* Tinta, como en el sitio público; al pasar el cursor, lápiz azul */
   .btn-primary {
-    @apply btn bg-app-ink text-app-surface hover:bg-app-primary hover:text-white;
+    @apply btn bg-app-ink text-app-panel hover:bg-app-primary hover:text-app-on-primary active:bg-app-ink;
   }
   .btn-secondary {
-    @apply btn bg-app-panel text-app-ink ring-1 ring-inset ring-app-ink/15 hover:bg-app-elevated;
+    @apply btn bg-app-panel text-app-ink ring-1 ring-inset ring-app-ink/25 hover:bg-app-surface active:bg-app-elevated;
   }
   .btn-ghost {
     @apply btn text-app-muted hover:bg-app-ink/5 hover:text-app-ink;
   }
   .btn-danger {
-    @apply btn bg-app-danger text-white hover:brightness-110;
+    @apply btn bg-app-danger text-app-panel hover:brightness-110;
   }
   .btn-lg {
     @apply min-h-12 w-full text-base;
   }
   .icon-btn {
-    @apply inline-grid h-9 w-9 place-items-center rounded-full text-app-muted transition hover:bg-app-ink/8 hover:text-app-ink;
+    @apply inline-grid h-9 w-9 place-items-center rounded-xl text-app-muted transition-colors hover:bg-app-ink/8 hover:text-app-ink;
   }
   .icon-btn.danger {
     @apply hover:bg-app-danger/12 hover:text-app-danger;
   }
   .th {
-    @apply relative whitespace-nowrap px-4 py-3 text-left font-mono text-[11px] font-normal uppercase tracking-[0.12em] text-app-muted;
+    @apply relative whitespace-nowrap px-4 py-3 text-left text-[13px] font-medium text-app-muted;
   }
   .td {
     @apply px-4 py-3.5 text-sm;
   }
   .badge {
-    @apply inline-flex items-center gap-1 rounded-full bg-app-primary/10 px-2.5 py-0.5 text-xs font-medium text-app-primary;
+    @apply inline-flex items-center gap-1 rounded-md bg-app-primary/10 px-2 py-0.5 text-xs font-medium text-app-primary;
   }
   .badge-soon {
-    @apply inline-flex items-center rounded-full bg-app-accent/12 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.1em] text-app-accent;
+    @apply inline-flex items-center rounded-md bg-app-primary/10 px-2 py-0.5 text-xs font-medium text-app-primary;
   }
   .pill {
-    @apply inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-app-ink/8 px-2.5 py-0.5 text-xs font-medium text-app-muted;
+    @apply inline-flex items-center gap-1 whitespace-nowrap rounded-md bg-app-ink/8 px-2 py-0.5 text-xs font-medium text-app-muted;
   }
   .pill-info {
     @apply bg-app-primary/12 text-app-primary;
   }
   .pill-ok {
-    @apply bg-app-accent/14 text-app-accent;
+    @apply bg-app-success/12 text-app-success;
   }
   .pill-warn {
     @apply bg-app-warning/14 text-app-warning;
@@ -448,10 +454,15 @@ html.lenis body {
     @apply rounded-xl bg-app-warning/12 px-3.5 py-3 text-sm text-app-warning;
   }
   .section-title {
-    @apply font-mono text-[11px] font-normal uppercase tracking-[0.14em] text-app-muted;
+    @apply text-[13px] font-semibold text-app-muted;
   }
   .display {
-    @apply font-display font-normal tracking-[-0.02em];
+    @apply font-display font-medium tracking-[-0.012em];
+    text-wrap: balance;
+  }
+  /* cifras protagonistas (dinero, conteos): la letra de la interfaz, alineadas */
+  .cifra {
+    @apply font-semibold tabular-nums tracking-[-0.02em];
   }
 }
 

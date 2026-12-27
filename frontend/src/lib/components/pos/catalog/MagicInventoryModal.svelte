@@ -196,7 +196,7 @@
       <p class="text-sm text-app-muted">Revisa y corrige lo que propusimos. Los productos con existencia mayor a 0 quedan con control de inventario; el IVA queda en 0 % (puedes cambiarlo después).</p>
       <div class="overflow-x-auto rounded-2xl border border-app-ink/10">
         <table class="w-full min-w-[56rem]">
-          <thead class="border-b border-app-ink/10 bg-app-elevated">
+          <thead class="border-b border-app-ink/10 bg-app-surface">
             <tr>
               <th class="th">Tipo</th><th class="th">Nombre</th><th class="th">Categoría</th><th class="th">Precio</th><th class="th">Costo</th><th class="th">Existencia</th><th class="th"><span class="sr-only">Quitar</span></th>
             </tr>

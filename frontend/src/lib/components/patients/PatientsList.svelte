@@ -234,7 +234,7 @@
     <div class="hidden overflow-x-auto md:block {loading ? 'opacity-60' : ''}">
       <table class="w-full min-w-[44rem]">
         <caption class="sr-only">Lista de pacientes</caption>
-        <thead class="border-b border-app-ink/10 bg-app-elevated">
+        <thead class="border-b border-app-ink/10 bg-app-surface">
           <tr>
             <th class="th w-16">#</th>
             <th class="th">Paciente</th>

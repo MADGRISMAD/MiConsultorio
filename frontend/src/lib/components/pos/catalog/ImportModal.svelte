@@ -87,7 +87,7 @@
         </div>
         <div class="overflow-x-auto rounded-2xl border border-app-ink/10">
           <table class="w-full min-w-[40rem]">
-            <thead class="border-b border-app-ink/10 bg-app-elevated">
+            <thead class="border-b border-app-ink/10 bg-app-surface">
               <tr>
                 <th class="th">#</th><th class="th">Tipo</th><th class="th">Nombre</th><th class="th">Categoría</th>
                 <th class="th text-right">Precio</th><th class="th text-right">Costo</th><th class="th text-right">Exist.</th><th class="th">Revisión</th>

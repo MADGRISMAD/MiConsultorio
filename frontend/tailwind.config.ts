@@ -24,12 +24,14 @@ export default {
           ])
         )
       },
+      // La app cierra los radios con estas variables (app.css); el resto del sitio usa los de Tailwind
+      borderRadius: { xl: 'var(--r-xl, 0.75rem)', '2xl': 'var(--r-2xl, 1rem)', '3xl': 'var(--r-3xl, 1.5rem)' },
       boxShadow: { app: 'var(--app-shadow)' },
       opacity: { 6: '0.06', 8: '0.08', 12: '0.12', 14: '0.14' },
       fontFamily: {
-        display: ['var(--font-display, "Instrument Serif")', 'Georgia', 'serif'],
+        display: ['"STIX Two Text Variable"', '"STIX respaldo"', 'serif'],
         body: ['"Instrument Sans Variable"', 'system-ui', 'sans-serif'],
-        mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+        mono: ['var(--font-mono, "JetBrains Mono")', 'ui-monospace', 'monospace'],
         hand: ['Caveat', 'cursive']
       },
       transitionTimingFunction: { 'out-strong': 'cubic-bezier(0.23, 1, 0.32, 1)' }

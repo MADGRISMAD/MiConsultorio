@@ -338,7 +338,7 @@
   {:else}
     <div class="overflow-x-auto">
       <table class="w-full min-w-[40rem]">
-        <thead class="border-b border-app-ink/10 bg-app-elevated">
+        <thead class="border-b border-app-ink/10 bg-app-surface">
           <tr>
             <th class="th">Paciente</th>
             <th class="th">Fecha</th>

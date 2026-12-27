@@ -272,7 +272,7 @@
     <!-- table (tablet and up) -->
     <div class="hidden overflow-x-auto md:block">
       <table class="w-full min-w-[44rem]">
-        <thead class="border-b border-app-ink/10 bg-app-elevated">
+        <thead class="border-b border-app-ink/10 bg-app-surface">
           <tr>
             {#each [['name', 'Nombre', ''], ['category', 'Categoría', ''], ['price', 'Precio', 'text-right']] as [k, label, cls]}
               <th class="th {cls}" aria-sort={ariaSort(k as typeof sortKey)}>

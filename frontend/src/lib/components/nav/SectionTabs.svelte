@@ -19,10 +19,10 @@
 </script>
 
 {#if shown.length > 1}
-  <nav class="mb-6 flex gap-1 overflow-x-auto rounded-full bg-app-ink/5 p-1 sm:inline-flex" aria-label={label}>
+  <nav class="-mx-4 mb-7 flex gap-6 overflow-x-auto px-4 shadow-[inset_0_-1px_0_rgb(var(--app-ink)/0.14)] sm:mx-0 sm:px-0" aria-label={label}>
     {#each shown as t (t.href)}
       <a href={t.href} aria-current={current(t) ? 'page' : undefined}
-        class="whitespace-nowrap rounded-full px-4 py-1.5 text-sm font-medium transition {current(t) ? 'bg-app-panel text-app-ink shadow-sm' : 'text-app-muted hover:text-app-ink'}">{t.label}</a>
+        class="whitespace-nowrap pb-3 pt-1 text-[15px] font-medium transition-colors focus-visible:-outline-offset-2 {current(t) ? 'text-app-ink shadow-[inset_0_-2px_0_rgb(var(--app-primary))]' : 'text-app-muted hover:text-app-ink'}">{t.label}</a>
     {/each}
   </nav>
 {/if}

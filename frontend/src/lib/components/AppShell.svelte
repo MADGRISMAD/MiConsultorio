@@ -121,26 +121,26 @@
 <div class="app" data-theme={theme.mode}>
   <!-- Sidebar: fixed on desktop, drawer on small screens -->
   {#if drawer}
-    <button type="button" aria-label="Cerrar menú" class="fixed inset-0 z-30 bg-black/50 backdrop-blur-sm lg:hidden" onclick={() => (drawer = false)}></button>
+    <button type="button" aria-label="Cerrar menú" class="fixed inset-0 z-30 bg-[#06121f]/60 lg:hidden" onclick={() => (drawer = false)}></button>
   {/if}
   <aside
-    class="fixed inset-y-0 left-0 z-40 flex w-72 flex-col border-r border-app-ink/10 bg-app-panel transition-transform duration-300 lg:translate-x-0 {drawer ? 'translate-x-0' : '-translate-x-full'}"
+    class="fixed inset-y-0 left-0 z-40 flex w-64 flex-col border-r border-app-ink/12 bg-app-surface transition-transform duration-300 lg:translate-x-0 {drawer ? 'translate-x-0' : '-translate-x-full'}"
     aria-label="Navegación principal"
   >
-    <a href={session.home} class="px-5 py-5" aria-label="Caresia, inicio"><Brand size={32} class="text-[1.05rem]" /></a>
+    <a href={session.home} class="px-5 pb-6 pt-5" aria-label="Caresia, inicio"><Brand size={28} class="text-base" /></a>
     {#if desktop && !session.isPlatform}<div class="px-3 pb-3 empty:hidden"><BranchSwitcher /></div>{/if}
 
     <nav class="flex-1 space-y-6 overflow-y-auto px-3 pb-4">
       {#each visible as g}
         <div>
-          <p class="section-title px-3 pb-2">{g.title}</p>
+          {#if visible.length > 1}<p class="section-title px-3 pb-2">{g.title}</p>{/if}
           <ul class="space-y-0.5">
             {#each g.items as item}
               <li>
                 <a
                   href={item.href}
                   aria-current={isActive(item.match ?? item.href.split('?')[0]) || (item.also ?? []).some(isActive) ? 'page' : undefined}
-                  class="group flex items-center gap-3 rounded-xl px-3 py-2.5 text-[15px] font-medium text-app-muted transition hover:bg-app-ink/5 hover:text-app-ink aria-[current=page]:bg-app-primary/10 aria-[current=page]:text-app-primary"
+                  class="group flex min-h-11 items-center gap-3 rounded-xl px-3 text-[15px] font-medium text-app-muted transition-colors hover:bg-app-ink/5 hover:text-app-ink aria-[current=page]:bg-app-panel aria-[current=page]:font-semibold aria-[current=page]:text-app-ink aria-[current=page]:ring-1 aria-[current=page]:ring-app-ink/14 [&[aria-current=page]>svg]:text-app-primary"
                 >
                   <Icon name={item.icon} size={20} />
                   <span class="flex-1">{item.label}</span>
@@ -156,7 +156,7 @@
     <div class="border-t border-app-ink/10 p-3">
       {#if desktop && trial}
         <p class="mb-2 flex items-start gap-2 rounded-xl bg-app-primary/10 px-3 py-2 text-xs leading-snug text-app-primary" role="status">
-          <Icon name="sparkles" size={15} class="mt-0.5 flex-none" />
+          <Icon name="clock" size={15} class="mt-0.5 flex-none" />
           <span>{trial}</span>
         </p>
       {/if}
@@ -164,7 +164,7 @@
         <div class="mb-2 flex items-center gap-1">
           <a
             href="/ajustes"
-            class="flex min-w-0 flex-1 items-center gap-3 rounded-xl px-3 py-2 text-[15px] font-medium text-app-muted transition hover:bg-app-ink/5 hover:text-app-ink aria-[current=page]:bg-app-primary/10 aria-[current=page]:text-app-primary"
+            class="flex min-h-11 min-w-0 flex-1 items-center gap-3 rounded-xl px-3 text-[15px] font-medium text-app-muted transition-colors hover:bg-app-ink/5 hover:text-app-ink aria-[current=page]:bg-app-panel aria-[current=page]:font-semibold aria-[current=page]:text-app-ink aria-[current=page]:ring-1 aria-[current=page]:ring-app-ink/14"
             aria-current={page.url.pathname.startsWith('/ajustes') ? 'page' : undefined}
           >
             <Icon name="settings" size={20} />
@@ -184,7 +184,7 @@
       {/if}
       <div class="flex items-center gap-1 rounded-xl p-1">
         <a href="/cuenta" class="flex min-w-0 flex-1 items-center gap-3 rounded-xl p-1.5 transition hover:bg-app-ink/5" title="Mi cuenta" aria-label="Mi cuenta" aria-current={page.url.pathname === '/cuenta' ? 'page' : undefined}>
-          <Avatar name={session.user?.name || session.user?.username || '?'} size={40} />
+          <Avatar name={session.user?.name || session.user?.username || '?'} size={36} />
           <span class="min-w-0 flex-1">
             <span class="block truncate text-sm font-semibold">{session.user?.name || session.user?.username}</span>
             <span class="block truncate text-xs text-app-muted">{session.user ? ROLES[session.user.role]?.label : ''}{session.clinic ? ` · ${session.clinic.name}` : ''}</span>
@@ -197,15 +197,15 @@
     </div>
   </aside>
 
-  <div class="flow-root lg:pl-72" style="background-image: radial-gradient(ellipse 60% 360px at 50% 0%, rgb(var(--app-primary) / 0.08), transparent 75%); background-repeat: no-repeat">
+  <div class="flow-root lg:pl-64">
     {#if !desktop}
-    <header class="sticky top-0 z-20 px-3 pt-3 sm:px-5 lg:px-8">
-      <div class="mx-auto flex h-14 max-w-7xl items-center gap-2 rounded-full bg-app-surface/75 pl-2 pr-2.5 shadow-[0_1px_0_rgba(11,37,64,0.05),0_12px_32px_-14px_rgba(11,37,64,0.2)] ring-1 ring-app-ink/5 backdrop-blur-xl sm:pl-4">
+    <header class="sticky top-0 z-20 border-b border-app-ink/12 bg-app-panel px-2 sm:px-4">
+      <div class="flex h-14 items-center gap-1">
         <button type="button" class="icon-btn lg:hidden" aria-label="Abrir menú" aria-expanded={drawer} onclick={() => (drawer = true)}>
           <Icon name="menu" size={22} />
         </button>
         <div class="min-w-0 flex-1 px-1">
-          {#if title}<p class="truncate font-mono text-[11px] uppercase tracking-[0.14em] text-app-muted">{title}</p>{/if}
+          {#if title}<p class="truncate text-[15px] font-semibold">{title}</p>{/if}
         </div>
         {#if session.isPlatform}
           <span class="badge hidden sm:inline-flex">Plataforma</span>
@@ -237,8 +237,8 @@
 
     {#if !desktop && trial}
       <div class="mx-auto mt-3 max-w-7xl px-3 sm:px-5 lg:px-8" role="status">
-        <p class="flex items-center gap-2 rounded-2xl bg-app-primary/10 px-4 py-2.5 text-sm text-app-primary">
-          <Icon name="sparkles" size={17} class="flex-none" />
+        <p class="flex items-center gap-2 rounded-xl bg-app-primary/10 px-4 py-2.5 text-sm text-app-primary">
+          <Icon name="clock" size={17} class="flex-none" />
           <span>{trial}</span>
         </p>
       </div>
@@ -258,7 +258,7 @@
       </div>
     {/if}
 
-    <main class="page-fade mx-auto w-full max-w-7xl px-4 pb-10 pt-8 sm:px-6 lg:px-8">
+    <main class="page-fade mx-auto w-full max-w-7xl px-4 pb-16 pt-6 sm:px-6 lg:px-10 lg:pt-8">
       {@render children()}
     </main>
   </div>

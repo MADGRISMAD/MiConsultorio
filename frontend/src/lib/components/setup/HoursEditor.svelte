@@ -26,7 +26,7 @@
       <li class="flex flex-wrap items-center gap-x-4 gap-y-2 px-3 py-2.5 sm:px-4 {h.open ? '' : 'bg-app-ink/[0.03]'}">
         <label class="flex w-full cursor-pointer sm:w-36 items-center gap-3 text-sm font-medium">
           <input type="checkbox" class="peer sr-only" bind:checked={h.open} />
-          <span class="relative h-5 w-9 flex-none rounded-full bg-app-ink/15 transition peer-checked:bg-app-accent peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-app-primary/60 after:absolute after:left-0.5 after:top-0.5 after:h-4 after:w-4 after:rounded-full after:bg-white after:shadow after:transition peer-checked:after:translate-x-4" aria-hidden="true"></span>
+          <span class="relative h-5 w-9 flex-none rounded-full bg-app-ink/15 transition peer-checked:bg-app-primary peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-app-primary/60 after:absolute after:left-0.5 after:top-0.5 after:h-4 after:w-4 after:rounded-full after:bg-white after:shadow after:transition peer-checked:after:translate-x-4" aria-hidden="true"></span>
           <span class={h.open ? '' : 'text-app-muted'}>{label}</span>
         </label>
         {#if h.open}

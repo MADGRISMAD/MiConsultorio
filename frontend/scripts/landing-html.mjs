@@ -29,11 +29,7 @@ const css = new Set();
 const nuevos = [...files].filter((f) => !html.includes(`href="/${f}"`));
 const nuevosCss = [...css].filter((f) => !html.includes(`href="/${f}"`));
 const assets = fs.readdirSync('build/_caresia/immutable/assets');
-// El sitio público (.grabado) titula con STIX; la app y las páginas de consultorio (spa.html), con Instrument Serif.
-const PUBLICO = ['stix-two-text-latin-wght-normal', 'instrument-sans-latin-wght-normal'];
-const APP = ['instrument-serif-latin-400-normal', 'instrument-serif-latin-400-italic', 'instrument-sans-latin-wght-normal'];
-const buscar = (lista) => lista.map((n) => assets.find((f) => f.startsWith(n) && f.endsWith('.woff2'))).filter(Boolean);
-const fuentes = buscar(PUBLICO);
+const fuentes = ['stix-two-text-latin-wght-normal', 'instrument-sans-latin-wght-normal'].map((n) => assets.find((f) => f.startsWith(n) && f.endsWith('.woff2'))).filter(Boolean);
 const tags = [
   ...fuentes.map((f) => `<link rel="preload" href="/_caresia/immutable/assets/${f}" as="font" type="font/woff2" crossorigin>`),
   ...nuevos.map((f) => `<link href="/${f}" rel="modulepreload">`),
@@ -59,7 +55,7 @@ let conFuentes = 0;
 for (const f of pages) {
   const h = fs.readFileSync(f, 'utf8');
   if (!h.includes('</head>') || h.includes('as="font"')) continue;
-  fs.writeFileSync(f, h.replace('</head>', `\t\t${precarga(h.includes('grabado') ? fuentes : buscar(APP))}\n  </head>`));
+  fs.writeFileSync(f, h.replace('</head>', `\t\t${precarga(fuentes)}\n  </head>`));
   conFuentes++;
 }
 console.log(`fuentes precargadas en ${conFuentes} páginas más`);
