@@ -34,14 +34,14 @@
       {@const isClosed = !!closed[g.id]}
       <section class="card overflow-hidden">
         <button class="flex w-full items-center justify-between gap-3 px-4 py-3 text-left sm:px-5" aria-expanded={!isClosed} onclick={() => (closed[g.id] = !isClosed)}>
-          <span class="font-semibold">{g.label} <span class="ml-1.5 rounded-full bg-app-ink/8 px-1.5 py-0.5 font-mono text-[11px] font-normal">{g.rows.length}</span></span>
+          <span class="font-semibold">{g.label} <span class="ml-1.5 rounded-md bg-app-ink/8 px-1.5 py-0.5 font-mono text-xs font-normal">{g.rows.length}</span></span>
           <span class="text-app-muted transition {isClosed ? '' : 'rotate-180'}"><Icon name="chevron-down" size={18} /></span>
         </button>
         {#if !isClosed}
-          <ul class="divide-y divide-app-ink/8 border-t border-app-ink/10">
+          <ul class="divide-y divide-app-ink/12 border-t border-app-ink/10">
             {#each g.rows as r (r.type + r.id)}
               <li class="px-4 py-2.5 text-sm sm:px-5">
-                <p><span class="mr-1.5 rounded-full bg-app-ink/6 px-2 py-0.5 text-[11px] text-app-muted">{TYPES[r.type] ?? r.type}</span><strong class="font-medium">{r.title}</strong></p>
+                <p><span class="mr-1.5 rounded-md bg-app-ink/6 px-2 py-0.5 text-xs text-app-muted">{TYPES[r.type] ?? r.type}</span><strong class="font-medium">{r.title}</strong></p>
                 <p class="mt-0.5 text-app-muted">{fmt(r.at)}{r.by ? ` · ${r.by}` : ''}{multi ? ` · ${r.patient_name}` : ''}</p>
               </li>
             {/each}

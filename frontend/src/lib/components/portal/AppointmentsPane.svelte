@@ -96,7 +96,7 @@
   <Alert>{loadOp.message}</Alert>
 {:else}
   <div class="grid gap-8">
-    {#if notice}<p class="rounded-xl bg-app-accent/12 px-3.5 py-3 text-sm font-medium text-app-accent" role="status">{notice}</p>{/if}
+    {#if notice}<p class="rounded-xl border border-app-success/50 px-3.5 py-3 text-sm font-medium text-app-success" role="status">{notice}</p>{/if}
     <section aria-labelledby="ap-next">
       <div class="mb-3 flex flex-wrap items-center justify-between gap-3">
         <h2 id="ap-next" class="section-title">{t('portal.appts.next')}</h2>

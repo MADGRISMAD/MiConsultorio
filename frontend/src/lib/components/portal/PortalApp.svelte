@@ -119,7 +119,7 @@
       </div>
     {/if}
 
-    <div role="tablist" aria-label={t('portal.app.tabsLabel')} class="mb-5 flex gap-1 overflow-x-auto rounded-full bg-app-ink/6 p-1" tabindex="-1">
+    <div role="tablist" aria-label={t('portal.app.tabsLabel')} class="mb-5 flex overflow-x-auto rounded-xl bg-app-ink/6 p-0.5" tabindex="-1">
       {#each tabs as tb (tb.id)}
         <button
           role="tab"
@@ -127,7 +127,7 @@
           aria-selected={tab === tb.id}
           aria-controls="pp-{tb.id}"
           tabindex={tab === tb.id ? 0 : -1}
-          class="inline-flex min-h-10 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full px-4 text-sm font-medium transition {tab === tb.id ? 'bg-app-panel text-app-ink shadow-app' : 'text-app-muted hover:text-app-ink'}"
+          class="inline-flex min-h-10 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-[6px] px-4 text-sm font-medium transition {tab === tb.id ? 'bg-app-panel text-app-ink ring-1 ring-app-ink/14' : 'text-app-muted hover:text-app-ink'}"
           onclick={() => (tab = tb.id)}
           onkeydown={onKey}
         >

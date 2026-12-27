@@ -33,7 +33,7 @@
 </script>
 
 <section class="card px-6 py-8 sm:px-8" aria-labelledby="pl-title">
-  <div class="grid h-12 w-12 place-items-center rounded-full bg-app-primary/10 text-app-primary"><Icon name="user" size={24} /></div>
+  <Icon name="user" size={34} class="text-app-primary" />
   <p class="section-title mt-5">{info.name}</p>
   <h1 id="pl-title" class="display mt-1 text-3xl leading-tight">{t('portal.login.title')}</h1>
   {#if info.welcome}<p class="mt-3 whitespace-pre-line text-app-muted">{info.welcome}</p>{/if}
@@ -60,7 +60,7 @@
         <input id="pl-code" class="field text-center font-mono text-2xl tracking-[0.4em]" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]*" maxlength="7" required bind:value={code} />
       </div>
       <OpError op={loginOp} />
-      {#if sendOp.phase === 'success'}<p class="text-sm text-app-accent" role="status">{sendOp.message}</p>{/if}
+      {#if sendOp.phase === 'success'}<p class="text-sm text-app-success" role="status">{sendOp.message}</p>{/if}
       <button class="btn-primary btn-lg" disabled={loginOp.phase === 'loading' || code.replace(/\s/g, '').length !== 6}>
         {loginOp.phase === 'loading' ? t('portal.login.entering') : t('portal.login.enter')}
       </button>

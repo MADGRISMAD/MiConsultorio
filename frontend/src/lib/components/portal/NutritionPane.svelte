@@ -51,7 +51,7 @@
           <div class="mt-4 border-t border-app-ink/10 pt-4">
             {#if daysOf(p).length}
               {@const cols = daysOf(p)[0].meals.map((m) => m.name)}
-              <table class="w-full table-fixed border-collapse text-[11px] leading-snug sm:text-xs">
+              <table class="w-full table-fixed border-collapse text-xs leading-snug sm:text-xs">
                 <thead>
                   <tr>
                     <th class="w-[13%] border border-app-ink/12 bg-app-ink/5 px-1.5 py-1 text-left"></th>
