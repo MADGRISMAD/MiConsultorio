@@ -1,37 +1,19 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
-  import ButtonLabel from './ButtonLabel.svelte';
-  import Ecg from './Ecg.svelte';
-  import Icon from './Icon.svelte';
-  import Split from './Split.svelte';
+  import Lamina from './Lamina.svelte';
   import { registerHref } from './data';
-  import { btn, interp, reducedMotion, track } from './motion';
-
-  let section: HTMLElement;
-  let card: HTMLDivElement;
-
-  onMount(() => {
-    const reduce = reducedMotion();
-    return track(section, ['start end', 'end end'], (p) => {
-      card.style.transform = `scale(${reduce ? 1 : interp(p, [0, 1], [0.94, 1])})`;
-      card.style.borderRadius = `${reduce ? 36 : interp(p, [0, 1], [64, 36])}px`;
-    });
-  });
+  import { btn } from './motion';
 </script>
 
-<section id="contacto" bind:this={section} class="scroll-mt-24 px-3 sm:px-5">
-  <div bind:this={card} class="l-deep relative isolate overflow-hidden bg-signal px-6 py-16 text-center text-white sm:py-24">
-    <Ecg class="absolute inset-x-0 bottom-3 -z-10 h-32 w-full" base="stroke-white/15" sweep="stroke-white/70" beats={5} />
-    <Split text={'Conoce Caresia\n*en una demo.*'} class="mx-auto max-w-4xl font-display text-[clamp(2.5rem,6vw,5rem)] leading-[0.95] tracking-[-0.035em]" accent="italic" />
-    <p class="mx-auto mt-5 max-w-md text-lg leading-relaxed text-white/85">Te mostramos cómo funciona para tu especialidad.</p>
-    <div class="mt-9 flex justify-center">
-      <a href={registerHref} class="{btn} h-14 bg-ink pl-7 pr-2 text-[16px] text-paper hover:bg-paper hover:text-ink focus-visible:ring-offset-signal">
-        <ButtonLabel>Probar gratis</ButtonLabel>
-        <span class="ml-2 grid h-10 w-10 place-items-center rounded-full bg-signal text-white transition-transform duration-500 ease-out-strong group-hover:rotate-[-45deg]">
-          <Icon name="arrow" class="h-4 w-4" />
-        </span>
-      </a>
+<section id="contacto" class="scroll-mt-20 border-t border-ink/15">
+  <div class="mx-auto grid max-w-[1360px] gap-10 px-5 pt-16 sm:px-8 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-20 lg:pt-0">
+    <div class="lg:py-28">
+      <h2 class="font-display text-[clamp(2.5rem,5vw,4.75rem)] leading-[1.04] tracking-[-0.03em] [text-wrap:balance]">Pruébalo con tu especialidad.</h2>
+      <p class="mt-6 max-w-md text-xl leading-relaxed text-ink-soft [text-wrap:pretty]">14 días gratis en el plan Básico, sin plazo forzoso.</p>
+      <a href={registerHref} class="{btn} mt-9 h-14 bg-ink px-8 text-[17px] text-paper hover:bg-signal">Probar gratis</a>
     </div>
-    <p class="mt-5 font-mono text-[11px] uppercase tracking-[0.16em] text-white/90">Demo gratuita · 20 minutos · Sin compromiso</p>
+    <figure class="lg:pt-16">
+      <Lamina n="escena" w={1000} h={1223} alt="Grabado de René Laënnec escuchando el pecho de un paciente en 1816" class="w-full" />
+      <figcaption class="py-3 text-[14px] text-ink-soft">René Laënnec, inventor del estetoscopio, con un paciente en 1816.</figcaption>
+    </figure>
   </div>
 </section>

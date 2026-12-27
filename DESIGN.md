@@ -59,6 +59,16 @@ Objetivo: en 3 segundos, "¿a quién atiendo ahora y qué sigue?". Orden fijo:
 6. **Mañana:** `card` con título `display text-3xl`, máximo 3 filas y «Ver agenda».
 No volver a poner: tarjeta «Cobros» (duplica el menú), chips de navegación, banner de cookies dentro de la app.
 
+## Sitio público: «Grabado médico» (`frontend/src/lib/landing/*`, clase `.grabado`)
+Aplica a portada, páginas por especialidad, blog, directorio y legales. **No** aplica a la app ni a las páginas de cada consultorio, que siguen con lo descrito arriba.
+- **Idea:** la misma mano vista por tres especialistas; el expediente cambia según quién lo mira. Las láminas anatómicas son el contenido visual, no adorno: una por giro.
+- **Color:** fondo blanco, azul marino para texto, botones y secciones profundas, gris azulado (`bg-desk`) para alternar. Sin degradados, grano, vidrio ni acentos de color sueltos.
+- **Letra:** titulares en STIX Two Text 500 (`font-display`), una sola familia y sin cursivas; texto en Instrument Sans, 17–20 px. Se escribe con mayúscula inicial normal: sin rótulos en mayúsculas espaciadas ni numeración 01/02/03.
+- **Formas:** botones `rounded-lg`, maquetas del producto `rounded-xl`. Las listas van separadas por líneas finas, no en tarjetas con ícono.
+- **Láminas:** componente `Lamina.svelte`, archivos y fuentes en `frontend/static/laminas/README.md`. Son tinta con transparencia: en oscuro se vuelven blancas, salvo las que tienen personas (`con-papel`), que van sobre blanco. Solo obras de dominio público.
+- **Movimiento:** un solo gesto, la lámina «se imprime» de arriba abajo; las tres manos suben a distinta velocidad con el scroll en escritorio. Con movimiento reducido todo aparece completo.
+- **Textos:** cada cadena nueva en español necesita su par en `landing/en.ts`. No prometer lo que la app no hace ni inventar clientes o cifras.
+
 ## 8. Lista de verificación antes de entregar
 - [ ] Solo tokens `app-*`; ningún hex ni `rounded-xl` donde corresponde `card`/píldora.
 - [ ] Titulares con `display`; etiquetas con `section-title`; acento en cursiva solo en el titular de página.

@@ -56,7 +56,7 @@
   <meta property="og:description" content={description} />
 </svelte:head>
 
-<div class="landing grain min-h-screen overflow-x-clip bg-paper font-body text-ink antialiased selection:bg-signal selection:text-white" data-theme={theme.mode}>
+<div class="landing grabado min-h-screen overflow-x-clip bg-paper font-body text-ink antialiased selection:bg-signal selection:text-white" data-theme={theme.mode}>
   <Nav home="/" />
 
   <main class="mx-auto max-w-6xl px-5 pb-28 pt-32 sm:px-8 sm:pt-40">
@@ -64,7 +64,7 @@
       <span class="h-1.5 w-1.5 rounded-full bg-signal"></span>Blog
     </p>
     <h1 class="mt-6 font-display text-[clamp(3rem,10vw,6.5rem)] font-normal leading-[0.92] tracking-[-0.035em]">
-      Ideas para tu <span class="italic text-signal">consultorio.</span>
+      Ideas para tu <span class="text-signal">consultorio.</span>
     </h1>
     <p class="mt-6 max-w-2xl text-lg leading-relaxed text-ink-soft [text-wrap:pretty]">{description}</p>
 

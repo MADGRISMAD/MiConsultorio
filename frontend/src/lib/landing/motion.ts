@@ -5,7 +5,7 @@ export const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
 
 /** Primary pill button classes. */
 export const btn =
-  'group relative inline-flex select-none touch-manipulation items-center justify-center gap-2 overflow-hidden rounded-full font-medium transition-[transform,background-color,color] duration-200 ease-out-strong active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2';
+  'group relative inline-flex select-none touch-manipulation items-center justify-center gap-2 overflow-hidden rounded-lg font-medium transition-[transform,background-color,color] duration-200 ease-out-strong active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2';
 
 export const reducedMotion = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 

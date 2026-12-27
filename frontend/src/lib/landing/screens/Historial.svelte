@@ -1,5 +1,5 @@
 <script lang="ts">
-  const label = 'font-mono text-[10px] uppercase tracking-[0.14em] text-ink-faint';
+  const label = 'text-[13px] text-ink-faint';
   const items = [
     ['12 feb', 'Valoración inicial', 'Radiografía panorámica', 'dental'],
     ['04 mar', 'Colocación de brackets', 'Arcada superior e inferior', 'dental'],

@@ -78,13 +78,12 @@
   {@html `<script type="application/ld+json">${jsonld}<` + `/script>`}
 </svelte:head>
 
-<div class="landing grain min-h-screen overflow-x-clip bg-paper font-body text-ink antialiased selection:bg-signal selection:text-white [-webkit-tap-highlight-color:transparent]" data-theme={theme.mode}>
+<div class="landing grabado min-h-screen overflow-x-clip bg-paper font-body text-ink antialiased selection:bg-signal selection:text-white [-webkit-tap-highlight-color:transparent]" data-theme={theme.mode}>
   <Nav lang />
   <main>
   <Hero />
-  <LazySection load={() => import('./Chaos.svelte')} height="90vh" />
-  <LazySection load={() => import('./Features.svelte')} id="funciones" height="90vh" />
   <LazySection load={() => import('./Specialties.svelte')} id="especialidades" height="80vh" />
+  <LazySection load={() => import('./Features.svelte')} id="funciones" height="90vh" />
   <LazySection load={() => import('./Retention.svelte')} id="retencion" height="60vh" />
   <LazySection load={() => import('./Modules.svelte')} id="incluye" height="70vh" />
   <LazySection load={() => import('./Security.svelte')} id="seguridad" height="70vh" />

@@ -29,8 +29,11 @@ const css = new Set();
 const nuevos = [...files].filter((f) => !html.includes(`href="/${f}"`));
 const nuevosCss = [...css].filter((f) => !html.includes(`href="/${f}"`));
 const assets = fs.readdirSync('build/_caresia/immutable/assets');
-const FUENTES = ['instrument-serif-latin-400-normal', 'instrument-serif-latin-400-italic', 'instrument-sans-latin-wght-normal'];
-const fuentes = FUENTES.map((n) => assets.find((f) => f.startsWith(n) && f.endsWith('.woff2'))).filter(Boolean);
+// El sitio público (.grabado) titula con STIX; la app y las páginas de consultorio (spa.html), con Instrument Serif.
+const PUBLICO = ['stix-two-text-latin-wght-normal', 'instrument-sans-latin-wght-normal'];
+const APP = ['instrument-serif-latin-400-normal', 'instrument-serif-latin-400-italic', 'instrument-sans-latin-wght-normal'];
+const buscar = (lista) => lista.map((n) => assets.find((f) => f.startsWith(n) && f.endsWith('.woff2'))).filter(Boolean);
+const fuentes = buscar(PUBLICO);
 const tags = [
   ...fuentes.map((f) => `<link rel="preload" href="/_caresia/immutable/assets/${f}" as="font" type="font/woff2" crossorigin>`),
   ...nuevos.map((f) => `<link href="/${f}" rel="modulepreload">`),
@@ -41,9 +44,9 @@ if (!html.includes('</head>')) throw new Error('index.html sin </head>');
 fs.writeFileSync('build/index.html', html.replace('</head>', `\t\t${tags}\n  </head>`));
 console.log(`index.html (landing) y spa.html: ${nuevos.length} módulos, ${nuevosCss.length} estilos y ${fuentes.length} fuentes precargados (nodo ${node})`);
 
-// Las tres fuentes de la marca se precargan en TODAS las páginas generadas (no solo la portada): si el título grande
+// Las fuentes de la marca se precargan en TODAS las páginas generadas (no solo la portada): si el título grande
 // cambia de tipografía después de pintar, mueve todo lo de abajo (salto de diseño, CLS) en artículos, blog y legales.
-const fontTags = fuentes.map((f) => `<link rel="preload" href="/_caresia/immutable/assets/${f}" as="font" type="font/woff2" crossorigin>`).join('\n\t\t');
+const precarga = (lista) => lista.map((f) => `<link rel="preload" href="/_caresia/immutable/assets/${f}" as="font" type="font/woff2" crossorigin>`).join('\n\t\t');
 const pages = [];
 (function walk(dir) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -55,8 +58,8 @@ const pages = [];
 let conFuentes = 0;
 for (const f of pages) {
   const h = fs.readFileSync(f, 'utf8');
-  if (!h.includes('</head>') || h.includes(`href="/_caresia/immutable/assets/${fuentes[0]}"`)) continue;
-  fs.writeFileSync(f, h.replace('</head>', `\t\t${fontTags}\n  </head>`));
+  if (!h.includes('</head>') || h.includes('as="font"')) continue;
+  fs.writeFileSync(f, h.replace('</head>', `\t\t${precarga(h.includes('grabado') ? fuentes : buscar(APP))}\n  </head>`));
   conFuentes++;
 }
 console.log(`fuentes precargadas en ${conFuentes} páginas más`);

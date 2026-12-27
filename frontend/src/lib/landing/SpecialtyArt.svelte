@@ -19,7 +19,7 @@
 
 <div class="text-paper">
   {#if kind === 'dental'}
-    <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-paper/55">Odontograma · Mariana López</p>
+    <p class="text-[13px] text-paper/55">Odontograma · Mariana López</p>
     <div class="mt-4 space-y-3">
       {#each teeth as row}
         <div class="flex justify-between">
@@ -34,11 +34,11 @@
     </div>
     <div class="mt-5 grid grid-cols-3 gap-2 text-[12px]">
       {#each ['Fase 1 · Limpieza', 'Fase 2 · Resina', 'Fase 3 · Control'] as f, i}
-        <span class="rounded-xl px-3 py-2 {i === 0 ? 'bg-mint text-white' : 'bg-paper/8 text-paper/75'}">{f}</span>
+        <span class="rounded-xl px-3 py-2 {i === 0 ? 'bg-mint text-ink' : 'bg-paper/8 text-paper/75'}">{f}</span>
       {/each}
     </div>
   {:else if kind === 'medico'}
-    <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-paper/55">Signos vitales · Consulta de hoy</p>
+    <p class="text-[13px] text-paper/55">Signos vitales · Consulta de hoy</p>
     <div class="mt-4 grid grid-cols-2 gap-2.5">
       {#each [['Presión', '120/80', 'mmHg'], ['Pulso', '72', 'lpm'], ['Temperatura', '36.6', '°C'], ['Saturación', '98', '%']] as [l, v, u]}
         <div class="rounded-2xl bg-paper/8 p-3.5"><p class="text-[11px] text-paper/55">{l}</p><p class="mt-1 font-display text-3xl leading-none">{v}<span class="ml-1 text-sm text-paper/55">{u}</span></p></div>
@@ -49,7 +49,7 @@
     </div>
     <svg viewBox="0 0 220 44" class="mt-3 h-11 w-full" fill="none" aria-hidden="true"><path d="M2 34 C30 30 40 14 70 20 S110 38 140 22 S190 6 218 12" stroke="rgb(var(--l-mint))" stroke-width="2.5" stroke-linecap="round" /></svg>
   {:else if kind === 'nutricion'}
-    <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-paper/55">Plan de 7 días · 1,850 kcal al día</p>
+    <p class="text-[13px] text-paper/55">Plan de 7 días · 1,850 kcal al día</p>
     <div class="mt-5 flex h-28 items-end justify-between gap-2">
       {#each bars as h, i}
         <div class="flex h-full flex-1 flex-col items-center justify-end gap-2">
@@ -62,12 +62,12 @@
     <div class="mt-2 flex justify-between text-[11px] text-paper/60"><span>Proteínas 25%</span><span>Carbohidratos 50%</span><span>Grasas 25%</span></div>
     <p class="mt-4 rounded-xl bg-paper/8 px-3 py-2 text-[12px] text-paper/75">Borrador con IA · tú lo revisas y lo ajustas</p>
   {:else if kind === 'veterinaria'}
-    <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-paper/55">Propietario · Jorge Medina</p>
+    <p class="text-[13px] text-paper/55">Propietario · Jorge Medina</p>
     <div class="mt-4 space-y-3">
       {#each [['Luna', 'Labrador · 3 años', ['Rabia ✓', 'Triple ✓', 'Desparasitar']], ['Miel', 'Gato · 5 años', ['Rabia ✓', 'Triple ✓']]] as [n, d, v]}
         <div class="rounded-2xl bg-paper/8 p-4">
           <div class="flex items-center gap-3">
-            <span class="grid h-10 w-10 place-items-center rounded-full bg-mint font-display text-lg text-white">{String(n)[0]}</span>
+            <span class="grid h-10 w-10 place-items-center rounded-full bg-mint font-display text-lg text-ink">{String(n)[0]}</span>
             <span><span class="block text-[15px] font-medium">{n}</span><span class="block text-[12px] text-paper/60">{d}</span></span>
           </div>
           <div class="mt-3 flex flex-wrap gap-1.5">
@@ -77,7 +77,7 @@
       {/each}
     </div>
   {:else if kind === 'pediatria'}
-    <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-paper/55">Curva de crecimiento · Peso</p>
+    <p class="text-[13px] text-paper/55">Curva de crecimiento · Peso</p>
     <svg viewBox="0 0 240 110" class="mt-4 w-full" fill="none" aria-hidden="true">
       <path d="M8 98 C60 82 120 60 232 24" stroke="rgb(var(--l-paper) / 0.18)" stroke-width="2" />
       <path d="M8 88 C60 68 120 44 232 10" stroke="rgb(var(--l-paper) / 0.35)" stroke-width="2" stroke-dasharray="4 4" />
@@ -91,7 +91,7 @@
       {/each}
     </ul>
   {:else if kind === 'psicologia'}
-    <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-paper/55">Seguimiento por sesión · Ánimo</p>
+    <p class="text-[13px] text-paper/55">Seguimiento por sesión · Ánimo</p>
     <svg viewBox="0 0 200 80" class="mt-4 w-full" fill="none" aria-hidden="true">
       <path d={moodPath} stroke="rgb(var(--l-mint))" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
       {#each mood as m, i}<circle cx={10 + i * 36} cy={70 - m * 8} r="4" fill="rgb(var(--l-paper))" />{/each}
@@ -103,7 +103,7 @@
     </div>
     <p class="mt-3 rounded-xl bg-paper/8 px-3 py-2 text-[12px] text-paper/75">Consentimiento firmado en pantalla ✓</p>
   {:else}
-    <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-paper/55">Esquema corporal · Zonas de dolor</p>
+    <p class="text-[13px] text-paper/55">Esquema corporal · Zonas de dolor</p>
     <div class="mt-4 grid grid-cols-[auto_1fr] items-center gap-6">
       <svg viewBox="0 0 90 170" class="h-44" fill="none" stroke="rgb(var(--l-paper) / 0.45)" stroke-width="2" stroke-linecap="round" aria-hidden="true">
         <circle cx="45" cy="16" r="11" /><path d="M32 34h26l6 44H26z" /><path d="M26 78l-6 66M64 78l6 66M38 78l-2 84M52 78l2 84M32 34l-16 36M58 34l16 36" />

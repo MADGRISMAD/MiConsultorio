@@ -93,6 +93,88 @@
   opacity: 0;
 }
 
+/* Sitio público (portada, especialidades, blog, directorio y legales): blanco, azul marino, STIX y láminas grabadas.
+   La app y las páginas de cada consultorio no llevan esta clase y conservan su aspecto. */
+:root:has(.grabado) {
+  --font-display: 'STIX Two Text Variable', 'STIX respaldo';
+}
+.grabado {
+  --l-paper: 255 255 255;
+  --l-desk: 238 243 247;
+  --l-ink-soft: 66 84 104;
+  --l-ink-faint: 90 106 122;
+  --l-signal: 24 78 140;
+  --l-signal-soft: 220 232 244;
+  --l-mint: 74 111 144;
+  --l-mint-soft: 232 238 243;
+}
+.grabado[data-theme='dark'] {
+  --l-paper: 8 20 33;
+  --l-desk: 13 29 46;
+  --l-panel: 15 34 54;
+  --l-signal: 150 200 245;
+  --l-signal-soft: 24 52 80;
+  --l-mint: 120 156 188;
+  --l-mint-soft: 22 42 62;
+}
+.grabado .l-deep {
+  --l-paper: 255 255 255;
+  --l-ink: 11 37 64;
+  --l-signal: 24 78 140;
+  --l-signal-soft: 220 232 244;
+  --l-mint: 169 214 255;
+}
+.grabado[data-theme='dark'] .l-deep {
+  --l-ink: 17 45 74;
+}
+.grabado .font-display {
+  font-weight: 500;
+  font-style: normal;
+}
+/* Láminas: tinta con transparencia, así que en fondo oscuro basta con pasarla a blanco */
+.grabado[data-theme='dark'] .lamina,
+.grabado .l-deep .lamina {
+  filter: brightness(0) invert(1);
+}
+/* Las láminas con personas no se pasan a negativo: van en papel blanco */
+.grabado[data-theme='dark'] .lamina.con-papel {
+  filter: none;
+  background: #fff;
+}
+@keyframes grabar {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes subir {
+  to {
+    transform: translateY(var(--sube, 0px));
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .grabar {
+    animation: grabar 1.5s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0s) both;
+  }
+  @supports (animation-timeline: view()) {
+    /* La lámina se imprime de arriba abajo conforme entra en pantalla */
+    .grabar-scroll {
+      animation: grabar linear both;
+      animation-timeline: view();
+      animation-range: entry 5% cover 42%;
+    }
+    @media (min-width: 1024px) {
+      .subir-scroll {
+        animation: subir linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0 100vh;
+      }
+    }
+  }
+}
+
 /* Lenis smooth scroll */
 html.lenis,
 html.lenis body {

@@ -101,7 +101,7 @@
   {/if}
 </svelte:head>
 
-<div class="landing grain min-h-screen overflow-x-clip bg-paper font-body text-ink antialiased selection:bg-signal selection:text-white" data-theme={theme.mode}>
+<div class="landing grabado min-h-screen overflow-x-clip bg-paper font-body text-ink antialiased selection:bg-signal selection:text-white" data-theme={theme.mode}>
   <Nav home="/" />
 
   <main class="mx-auto max-w-6xl px-5 pb-24 pt-32 sm:px-8 sm:pt-40">
@@ -143,7 +143,7 @@
 
           <aside class="lg:sticky lg:top-28 lg:self-start">
             <div class="l-deep rounded-[24px] bg-ink p-6 text-paper">
-              <p class="font-display text-[26px] leading-[1.05]">Tu consultorio, <span class="italic text-signal">en orden.</span></p>
+              <p class="font-display text-[26px] leading-[1.05]">Tu consultorio, <span class="text-signal">en orden.</span></p>
               <p class="mt-3 text-[14px] leading-relaxed text-paper/70">Agenda, expedientes, recordatorios y cobros en un solo lugar. Para dentistas, médicos, nutriólogos, veterinarias y más.</p>
               <a href={registerHref} class="mt-5 inline-flex h-11 w-full items-center justify-center rounded-full bg-signal text-[14px] font-medium text-white transition-colors hover:bg-paper hover:text-ink">Probar gratis</a>
               <a href="/" class="mt-2 inline-flex h-11 w-full items-center justify-center rounded-full text-[14px] font-medium text-paper ring-1 ring-inset ring-paper/25 transition-colors hover:bg-paper/10">Conocer Caresia</a>

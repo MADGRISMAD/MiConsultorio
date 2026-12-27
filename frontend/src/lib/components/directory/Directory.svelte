@@ -95,7 +95,7 @@
   <link rel="canonical" href={page.url.origin + page.url.pathname} />
 </svelte:head>
 
-<div class="landing grain min-h-screen overflow-x-clip bg-paper font-body text-ink antialiased" data-theme={theme.mode}>
+<div class="landing grabado min-h-screen overflow-x-clip bg-paper font-body text-ink antialiased" data-theme={theme.mode}>
   <header class="sticky top-0 z-30 border-b border-ink/10 bg-paper/85 backdrop-blur-xl">
     <div class="mx-auto flex h-16 max-w-6xl items-center gap-4 px-5 sm:px-8">
       <a href="/" class="flex items-center gap-2 font-display text-xl"><span class="grid h-8 w-8 place-items-center rounded-xl bg-ink text-paper"><Icon name="plus" size={16} stroke={2.6} /></span>Caresia</a>

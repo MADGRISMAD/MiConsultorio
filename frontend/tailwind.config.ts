@@ -27,7 +27,7 @@ export default {
       boxShadow: { app: 'var(--app-shadow)' },
       opacity: { 6: '0.06', 8: '0.08', 12: '0.12', 14: '0.14' },
       fontFamily: {
-        display: ['"Instrument Serif"', 'Georgia', 'serif'],
+        display: ['var(--font-display, "Instrument Serif")', 'Georgia', 'serif'],
         body: ['"Instrument Sans Variable"', 'system-ui', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
         hand: ['Caveat', 'cursive']

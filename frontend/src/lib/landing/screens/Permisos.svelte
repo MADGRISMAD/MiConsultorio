@@ -1,5 +1,5 @@
 <script lang="ts">
-  const label = 'font-mono text-[10px] uppercase tracking-[0.14em] text-ink-faint';
+  const label = 'text-[13px] text-ink-faint';
   const users: [string, string, boolean[]][] = [
     ['Dra. Ana Ruiz', 'Odontóloga', [true, true, true]],
     ['Dr. Luis Paredes', 'Médico general', [true, true, true]],

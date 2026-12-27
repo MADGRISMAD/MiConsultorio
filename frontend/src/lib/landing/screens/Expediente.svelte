@@ -1,5 +1,5 @@
 <script lang="ts">
-  const label = 'font-mono text-[10px] uppercase tracking-[0.14em] text-ink-faint';
+  const label = 'text-[13px] text-ink-faint';
   const rows = [['CURP', 'MEJJ700312HDFDRR04'], ['Edad', '54 años'], ['Peso', '78 kg'], ['Estatura', '172 cm'], ['Ocupación', 'Contador'], ['Actividad física', '3 veces / semana']];
   const ant: [string, boolean][] = [['Diabetes', true], ['Alergias', false], ['Cardiopatías', false], ['Cirugías', true], ['Fracturas', false], ['Transfusiones', false]];
 </script>

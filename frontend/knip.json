@@ -5,6 +5,7 @@
     "exports": "off"
   },
   "ignoreDependencies": [
-    "@fontsource/instrument-serif"
+    "@fontsource/instrument-serif",
+    "@fontsource-variable/stix-two-text"
   ]
 }

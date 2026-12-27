@@ -22,7 +22,7 @@
   <link rel="canonical" href="https://caresia.mx{page.url.pathname}" />
 </svelte:head>
 
-<div class="landing grain min-h-screen overflow-x-clip bg-paper font-body text-ink antialiased selection:bg-signal selection:text-white" data-theme={theme.mode}>
+<div class="landing grabado min-h-screen overflow-x-clip bg-paper font-body text-ink antialiased selection:bg-signal selection:text-white" data-theme={theme.mode}>
   <Nav home="/" />
 
   <main class="mx-auto max-w-6xl px-5 pb-28 pt-32 sm:px-8 sm:pt-40">

@@ -1,5 +1,5 @@
 <script lang="ts">
-  const label = 'font-mono text-[10px] uppercase tracking-[0.14em] text-ink-faint';
+  const label = 'text-[13px] text-ink-faint';
   const days = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie'];
   const blocks = [
     [0, 0, 2, 'dental'], [0, 3, 1, 'medica'], [1, 1, 2, 'medica'], [1, 4, 2, 'dental'], [2, 0, 1, 'dental'],
