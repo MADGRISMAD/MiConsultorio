@@ -178,7 +178,7 @@
       onblur={() => !priceBusy && (priceEditId = null)}
     />
   {:else if canManage && i.active}
-    <button type="button" class="rounded-lg px-2 py-1 tabular-nums transition hover:bg-app-primary/10 hover:text-app-primary" title="Clic para cambiar el precio" onclick={() => startPrice(i)}>{moneyCents(i.price_cents)}</button>
+    <button type="button" class="rounded-md px-2 py-1 tabular-nums transition-colors hover:bg-app-primary/10 hover:text-app-primary" title="Clic para cambiar el precio" onclick={() => startPrice(i)}>{moneyCents(i.price_cents)}</button>
   {:else}
     <span class="tabular-nums">{moneyCents(i.price_cents)}</span>
   {/if}
@@ -194,7 +194,7 @@
   {#if i.system_key && i.active}<span class="pill pill-ok" title="Es el servicio con el que se cobran las citas al terminar. Ajusta su precio.">Cobro de citas</span>
   {:else if !i.active}<span class="pill">Archivado</span>
   {:else if isLow(i)}<span class="pill pill-bad">{i.stock <= 0 ? 'Agotado' : 'Bajo mínimo'}</span>
-  {:else}<span class="pill pill-ok">Activo</span>{/if}
+  {:else}<span class="text-sm text-app-muted">Activo</span>{/if}
 {/snippet}
 
 {#snippet rowActions(i: CatalogItem)}
@@ -211,7 +211,7 @@
     {#if canManage}
       <details class="relative">
         <summary class="btn-secondary cursor-pointer list-none [&::-webkit-details-marker]:hidden">Más acciones</summary>
-        <div class="absolute right-0 z-20 mt-2 grid w-56 gap-1 rounded-2xl border border-app-ink/10 bg-app-panel p-2 shadow-app">
+        <div class="absolute right-0 z-20 mt-2 grid w-56 gap-1 rounded-xl border border-app-ink/14 bg-app-panel p-2 shadow-app">
           <button type="button" class="btn-ghost justify-start" onclick={(e) => { e.currentTarget.closest('details')?.removeAttribute('open'); magicInvOpen = true; }}><Icon name="sparkles" size={16} />Inventario Mágico</button>
           <button type="button" class="btn-ghost justify-start" onclick={(e) => { e.currentTarget.closest('details')?.removeAttribute('open'); magicPriceOpen = true; }}><Icon name="sparkles" size={16} />Precio Mágico</button>
           <button type="button" class="btn-ghost justify-start" onclick={(e) => { e.currentTarget.closest('details')?.removeAttribute('open'); importOpen = true; }}><Icon name="receipt" size={16} />Importar</button>
@@ -222,13 +222,13 @@
   {/snippet}
 </PageHeader>
 
-<div class="card overflow-hidden">
-  <div class="space-y-3 border-b border-app-ink/10 p-4">
+<div>
+  <div class="space-y-3 pb-4">
     <div class="flex flex-wrap items-center gap-3">
       <Segmented label="Tipo" value={tab} options={[{ value: 'all', label: `Todo ${counts.all}` }, { value: 'service', label: `Servicios ${counts.service}` }, { value: 'product', label: `Productos ${counts.product}` }]} onselect={(v) => (tab = v)} />
       {#if archivedCount}
         <label class="ml-auto flex cursor-pointer items-center gap-2 text-sm text-app-muted">
-          <input type="checkbox" class="h-4 w-4 accent-[rgb(var(--app-primary))]" bind:checked={showArchived} />Mostrar archivados ({archivedCount})
+          <input type="checkbox" class="h-4 w-4" bind:checked={showArchived} />Mostrar archivados ({archivedCount})
         </label>
       {/if}
     </div>
@@ -316,7 +316,7 @@
     <ul class="divide-y divide-app-ink/8 md:hidden">
       {#each visible as i (i.id)}
         {@const m = marginPct(i.price_cents, i.cost_cents)}
-        <li class="space-y-2 p-4 {i.active ? '' : 'opacity-60'}">
+        <li class="space-y-2 py-4 {i.active ? '' : 'opacity-60'}">
           <div class="flex items-start justify-between gap-3">
             <div class="min-w-0">
               <p class="font-medium">{i.name}</p>
