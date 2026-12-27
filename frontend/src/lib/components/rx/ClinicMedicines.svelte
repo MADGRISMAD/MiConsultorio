@@ -122,11 +122,11 @@
 {:else if !list.length}
   <EmptyState icon="box" title="Aún no hay medicamentos propios" text="El catálogo general ya incluye los medicamentos de uso común. Agrega aquí lo que sea exclusivo de tu clínica." />
 {:else}
-  <ul class="card divide-y divide-app-ink/10">
+  <ul class="divide-y divide-app-ink/12 border-y border-app-ink/14">
     {#each list as m (m.id)}
-      <li class="flex flex-wrap items-center justify-between gap-3 px-5 py-4">
+      <li class="flex flex-wrap items-center justify-between gap-3 py-4">
         <div class="min-w-0">
-          <p class="font-medium">{m.name}{#if m.brand}<span class="text-app-muted"> · {m.brand}</span>{/if}</p>
+          <p class="text-[15px] font-semibold">{m.name}{#if m.brand}<span class="text-app-muted"> · {m.brand}</span>{/if}</p>
           <p class="truncate text-sm text-app-muted">{m.subject === 'animal' ? 'Veterinaria' : 'Personas'} · {m.route}{m.control !== 'No' ? ` · ${m.control}` : ''}{m.presentations.length ? ` · ${m.presentations.join(', ')}` : ''}</p>
         </div>
         {#if canWrite}
