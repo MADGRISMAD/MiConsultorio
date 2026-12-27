@@ -8,8 +8,8 @@
   ];
 </script>
 
-<nav class="mb-5 flex gap-2" aria-label="Catálogo">
+<nav class="mb-6 inline-flex rounded-xl bg-app-ink/6 p-0.5" aria-label="Catálogo">
   {#each links as l (l.href)}
-    <a href={l.href} class="min-h-10 px-4 {page.url.pathname === l.href ? 'btn-primary' : 'btn-secondary'}" aria-current={page.url.pathname === l.href ? 'page' : undefined}>{l.label}</a>
+    <a href={l.href} class="inline-flex min-h-9 items-center rounded-[6px] px-4 text-sm font-medium {page.url.pathname === l.href ? 'bg-app-panel text-app-ink ring-1 ring-app-ink/14' : 'text-app-muted hover:text-app-ink'}" aria-current={page.url.pathname === l.href ? 'page' : undefined}>{l.label}</a>
   {/each}
 </nav>

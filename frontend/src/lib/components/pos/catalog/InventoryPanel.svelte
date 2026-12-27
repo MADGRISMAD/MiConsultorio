@@ -155,19 +155,19 @@
 
 {#if !ld.loading && !ld.error && tracked.length}
   <AlertsPanel refresh={alertsKey} onitem={(id) => (search = all.find((x) => x.id === id)?.name ?? '')} />
-  <div class="mb-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
+  <div class="cifras mb-7">
     {#each [['Artículos controlados', String(tracked.length), ''], ['Bajo mínimo', String(lowCount), lowCount ? 'text-app-danger' : ''], ['Valor al costo', moneyCents(costValue), ''], ['Valor a precio público', moneyCents(retailValue), '']] as [label, val, cls]}
-      <div class="card p-4">
+      <div>
         <p class="section-title">{label}</p>
-        <p class="display mt-1 text-[1.75rem] leading-tight tabular-nums {cls}">{val}</p>
+        <p class="cifra mt-1 text-2xl {cls}">{val}</p>
       </div>
     {/each}
   </div>
 {/if}
 
-<div class="card overflow-hidden">
+<div>
   {#if tracked.length}
-  <div class="flex flex-wrap items-center gap-3 border-b border-app-ink/10 p-4">
+  <div class="flex flex-wrap items-center gap-3 pb-4">
     <Segmented label="Filtro" value={filter} options={[{ value: 'all', label: 'Todos' }, { value: 'low', label: 'Bajo mínimo' }, { value: 'out', label: 'Agotados' }]} onselect={(v) => (filter = v)} />
     <div class="relative min-w-[14rem] flex-1">
       <label class="sr-only" for="inv-search">Buscar o escanear código de barras</label>
@@ -202,7 +202,7 @@
             {#if canManage && !counting}<th class="th"><span class="sr-only">Acciones</span></th>{/if}
           </tr>
         </thead>
-        <tbody class="divide-y divide-app-ink/8">
+        <tbody class="divide-y divide-app-ink/12">
           {#each visible as i (i.id)}
             {@const c = counts[i.id]}
             {@const cn = c === undefined || c.trim() === '' ? null : parsePesos(c)}
@@ -217,7 +217,7 @@
                 <td class="td">
                   <div class="flex items-center gap-2">
                     <input class="field !min-h-9 !w-24 !px-2 text-right" inputmode="decimal" aria-label="Cantidad contada de {i.name}" aria-invalid={cn !== null && (Number.isNaN(cn) || cn < 0)} bind:value={counts[i.id]} autocomplete="off" />
-                    {#if cn !== null && !Number.isNaN(cn) && cn !== i.stock}<span class="text-xs font-medium tabular-nums {cn > i.stock ? 'text-app-accent' : 'text-app-danger'}">{delta(cn - i.stock)}</span>{/if}
+                    {#if cn !== null && !Number.isNaN(cn) && cn !== i.stock}<span class="text-xs font-medium tabular-nums {cn > i.stock ? 'text-app-success' : 'text-app-danger'}">{delta(cn - i.stock)}</span>{/if}
                   </div>
                 </td>
               {/if}
@@ -227,9 +227,9 @@
               {#if canManage && !counting}
                 <td class="td">
                   <div class="flex justify-end gap-1">
-                    <button type="button" class="btn-ghost min-h-8 px-3 text-xs" onclick={() => openStock(i, 'in')}>Entrada</button>
-                    <button type="button" class="btn-ghost min-h-8 px-3 text-xs" onclick={() => openStock(i, 'out')}>Salida</button>
-                    <button type="button" class="btn-ghost min-h-8 px-3 text-xs" onclick={() => openStock(i, 'count')}>Contar</button>
+                    <button type="button" class="btn-ghost min-h-9 !px-2.5 text-[13px]" onclick={() => openStock(i, 'in')}>Entrada</button>
+                    <button type="button" class="btn-ghost min-h-9 !px-2.5 text-[13px]" onclick={() => openStock(i, 'out')}>Salida</button>
+                    <button type="button" class="btn-ghost min-h-9 !px-2.5 text-[13px]" onclick={() => openStock(i, 'count')}>Contar</button>
                     <button type="button" class="icon-btn" aria-label="Historial de {i.name}" onclick={() => ((histItem = i), (histOpen = true))}><Icon name="clock" size={17} /></button>
                   </div>
                 </td>
@@ -240,10 +240,10 @@
       </table>
     </div>
 
-    <ul class="divide-y divide-app-ink/8 md:hidden">
+    <ul class="divide-y divide-app-ink/12 md:hidden">
       {#each visible as i (i.id)}
         {@const c = counts[i.id]}
-        <li class="space-y-2 p-4">
+        <li class="space-y-2 py-4">
           <div class="flex items-start justify-between gap-3">
             <div class="min-w-0">
               <p class="font-medium">{i.name}</p>
@@ -263,9 +263,9 @@
             </div>
           {:else if canManage}
             <div class="flex flex-wrap justify-end gap-1">
-              <button type="button" class="btn-ghost min-h-8 px-3 text-xs" onclick={() => openStock(i, 'in')}>Entrada</button>
-              <button type="button" class="btn-ghost min-h-8 px-3 text-xs" onclick={() => openStock(i, 'out')}>Salida</button>
-              <button type="button" class="btn-ghost min-h-8 px-3 text-xs" onclick={() => openStock(i, 'count')}>Contar</button>
+              <button type="button" class="btn-ghost min-h-9 !px-2.5 text-[13px]" onclick={() => openStock(i, 'in')}>Entrada</button>
+              <button type="button" class="btn-ghost min-h-9 !px-2.5 text-[13px]" onclick={() => openStock(i, 'out')}>Salida</button>
+              <button type="button" class="btn-ghost min-h-9 !px-2.5 text-[13px]" onclick={() => openStock(i, 'count')}>Contar</button>
               <button type="button" class="icon-btn" aria-label="Historial de {i.name}" onclick={() => ((histItem = i), (histOpen = true))}><Icon name="clock" size={17} /></button>
             </div>
           {/if}
@@ -286,12 +286,12 @@
   <StockModal open={stockOpen} item={stockItem} mode={stockMode} onsaved={stockSaved} onclose={() => (stockOpen = false)} />
   <Modal open={reviewOpen} title="Confirmar conteo físico" onclose={() => (reviewOpen = false)}>
     <p class="mb-3 text-sm text-app-muted">Estas existencias se ajustarán a lo que contaste. Cada cambio queda en el historial.</p>
-    <ul class="divide-y divide-app-ink/8 rounded-2xl border border-app-ink/10">
+    <ul class="divide-y divide-app-ink/12 border-y border-app-ink/14">
       {#each diffs as d (d.item.id)}
         <li class="flex items-center justify-between gap-3 px-4 py-2.5 text-sm">
           <span class="min-w-0 truncate font-medium">{d.item.name}</span>
           <span class="shrink-0 tabular-nums text-app-muted">{qty(d.item.stock)} → <strong class="text-app-ink">{qty(d.counted)}</strong>
-            <span class="ml-1 font-medium {d.counted > d.item.stock ? 'text-app-accent' : 'text-app-danger'}">{delta(d.counted - d.item.stock)}</span></span>
+            <span class="ml-1 font-medium {d.counted > d.item.stock ? 'text-app-success' : 'text-app-danger'}">{delta(d.counted - d.item.stock)}</span></span>
         </li>
       {/each}
     </ul>

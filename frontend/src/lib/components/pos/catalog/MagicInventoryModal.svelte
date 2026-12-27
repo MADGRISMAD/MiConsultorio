@@ -201,7 +201,7 @@
               <th class="th">Tipo</th><th class="th">Nombre</th><th class="th">Categoría</th><th class="th">Precio</th><th class="th">Costo</th><th class="th">Existencia</th><th class="th"><span class="sr-only">Quitar</span></th>
             </tr>
           </thead>
-          <tbody class="divide-y divide-app-ink/8">
+          <tbody class="divide-y divide-app-ink/12">
             {#each rows as r, i (r.key)}
               {@const p = rowProblem(r)}
               <tr>

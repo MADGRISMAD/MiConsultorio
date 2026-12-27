@@ -49,7 +49,7 @@
         <thead class="border-b border-app-ink/10 bg-app-surface">
           <tr><th class="th">Fecha</th><th class="th">Motivo</th><th class="th text-right">Cambio</th><th class="th text-right">Saldo</th><th class="th">Quién</th><th class="th">Nota</th></tr>
         </thead>
-        <tbody class="divide-y divide-app-ink/8">
+        <tbody class="divide-y divide-app-ink/12">
           {#each moves as m (m.id)}
             <tr>
               <td class="td whitespace-nowrap text-app-muted">{when(m.created_at)}</td>

@@ -38,9 +38,9 @@
 </script>
 
 {#snippet lots(list: LotAlert[], tone: string)}
-  <ul class="divide-y divide-app-ink/10">
+  <ul>
     {#each list as l (l.lot_id)}
-      <li class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4 py-2.5 text-sm">
+      <li class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-app-ink/12 py-2 text-[15px]">
         <button type="button" class="min-h-9 min-w-0 flex-1 truncate text-left font-medium hover:underline" onclick={() => onitem?.(l.item_id)}>{l.name}</button>
         <span class="text-xs text-app-muted">Lote {l.lot_code} · {qty(l.qty)} {l.unit}</span>
         <span class="pill {tone}">{dayText(l.days_left)} · {dayLabel(l.expires_on)}</span>
@@ -49,9 +49,9 @@
   </ul>
 {/snippet}
 
-<section class="card mb-5 overflow-hidden" aria-labelledby="{uid}-t">
-  <div class="flex flex-wrap items-center justify-between gap-3 px-4 py-3">
-    <h2 id="{uid}-t" class="flex items-center gap-2 font-medium">
+<section class="mb-7" aria-labelledby="{uid}-t">
+  <div class="flex flex-wrap items-center justify-between gap-3 py-2">
+    <h2 id="{uid}-t" class="flex items-center gap-2 text-base font-semibold">
       <Icon name="alert" size={18} class={total ? 'text-app-warning' : 'text-app-accent'} />Alertas de inventario
       {#if alerts}<span class="pill {total ? 'pill-warn' : 'pill-ok'}">{total || 'Todo en orden'}</span>{/if}
     </h2>
@@ -65,20 +65,20 @@
   {#if ld.error}
     <Alert class="m-4">{ld.error}</Alert>
   {:else if alerts && total > 0}
-    <div class="border-t border-app-ink/10">
+    <div class="border-t border-app-ink/14">
       {#if alerts.expired.length}
-        <h3 class="section-title bg-app-danger/10 px-4 py-1.5 text-app-danger">Ya caducados · no se pueden vender</h3>
+        <h3 class="section-title pb-1 pt-4 text-app-danger">Ya caducados · no se pueden vender</h3>
         {@render lots(alerts.expired, 'pill-bad')}
       {/if}
       {#if alerts.expiring.length}
-        <h3 class="section-title bg-app-warning/10 px-4 py-1.5 text-app-warning">Caducan pronto</h3>
+        <h3 class="section-title pb-1 pt-4 text-app-warning">Caducan pronto</h3>
         {@render lots(alerts.expiring, 'pill-warn')}
       {/if}
       {#if alerts.low.length}
-        <h3 class="section-title bg-app-ink/5 px-4 py-1.5">Bajo mínimo</h3>
-        <ul class="divide-y divide-app-ink/10">
+        <h3 class="section-title pb-1 pt-4">Bajo mínimo</h3>
+        <ul>
           {#each alerts.low as l (l.item_id)}
-            <li class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4 py-2.5 text-sm">
+            <li class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-app-ink/12 py-2 text-[15px]">
               <button type="button" class="min-h-9 min-w-0 flex-1 truncate text-left font-medium hover:underline" onclick={() => onitem?.(l.item_id)}>{l.name}</button>
               <span class="pill pill-warn">Quedan {qty(l.stock)} {l.unit} · mínimo {qty(l.min_stock)}</span>
             </li>
