@@ -64,8 +64,8 @@
   {:else if loading && !data}
     <LoadingRows />
   {:else if data && c && p}
-    <p class="mb-3 text-xs text-app-muted">{dateShort(data.from)} – {dateShort(data.to)} · comparado con {dateShort(data.prev_from)} – {dateShort(data.prev_to)}</p>
-    <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 {loading ? 'opacity-60' : ''}">
+    <p class="mb-3 text-sm text-app-muted">{dateShort(data.from)} – {dateShort(data.to)} · comparado con {dateShort(data.prev_from)} – {dateShort(data.prev_to)}</p>
+    <div class="cifras {loading ? 'opacity-60' : ''}">
       <Kpi label="Consultas realizadas" value={String(c.encounters)} now={c.encounters} before={p.encounters} />
       <Kpi label="Citas agendadas" value={String(c.appointments)} now={c.appointments} before={p.appointments} hint="{c.completed} atendidas" />
       <Kpi label="Pacientes nuevos" value={String(c.new_patients)} now={c.new_patients} before={p.new_patients} />
@@ -78,10 +78,10 @@
         <Kpi label="Ingresos" value={money(c.revenue_cents / 100)} now={c.revenue_cents} before={p.revenue_cents} hint="{c.sales} venta{c.sales === 1 ? '' : 's'}" />
         <Kpi label="Ticket promedio" value={money(c.avg_ticket_cents / 100)} now={c.avg_ticket_cents} before={p.avg_ticket_cents} />
       {/if}
-      <div class="card p-4">
-        <p class="text-xs text-app-muted">Satisfacción</p>
+      <div>
+        <p class="section-title">Satisfacción</p>
         {#if c.satisfaction_responses > 0}
-          <p class="display mt-1 text-3xl">{c.satisfaction_avg.toFixed(1)} <span class="align-middle"><Stars value={c.satisfaction_avg} size={16} /></span></p>
+          <p class="cifra mt-1 text-2xl">{c.satisfaction_avg.toFixed(1)} <span class="align-middle"><Stars value={c.satisfaction_avg} size={16} /></span></p>
           <p class="mt-1 text-xs text-app-muted">{c.satisfaction_responses} respuesta{c.satisfaction_responses === 1 ? '' : 's'}{p.satisfaction_responses > 0 ? ` · antes ${p.satisfaction_avg.toFixed(1)}` : ''}</p>
         {:else}
           <p class="mt-1 text-sm text-app-muted">Sin respuestas todavía. Activa la encuesta en <a class="underline" href="/ajustes?s=enlinea&t=opiniones">Ajustes › Reservas y página pública › Opiniones</a>.</p>
@@ -89,8 +89,8 @@
       </div>
     </div>
 
-    <section class="card mt-6 p-5 sm:p-6">
-      <h2 class="display text-2xl">Consultas {gran[data.granularity]}</h2>
+    <section class="mt-10">
+      <h2 class="display border-b border-app-ink/14 pb-2.5 text-2xl">Consultas {gran[data.granularity]}</h2>
       {#if data.trend.length}
         <div class="mt-4"><Line ariaLabel="Consultas {gran[data.granularity]}" points={data.trend.map((t) => ({ label: label(t.key, data!.granularity), value: t.count }))} /></div>
       {:else}
@@ -99,13 +99,13 @@
     </section>
 
     {#if data.professionals.length}
-      <section class="card mt-6 overflow-x-auto p-5 sm:p-6">
-        <h2 class="display mb-3 text-2xl">Por profesional</h2>
-        <table class="w-full min-w-[32rem] text-sm">
-          <thead class="text-left text-xs text-app-muted"><tr><th class="py-2 pr-3 font-medium">Profesional</th><th class="py-2 pr-3 font-medium">Consultas</th><th class="py-2 pr-3 font-medium">Citas</th><th class="py-2 pr-3 font-medium">Inasistencias</th><th class="py-2 font-medium">Duración media</th></tr></thead>
+      <section class="mt-10 overflow-x-auto">
+        <h2 class="display border-b border-app-ink/14 pb-2.5 text-2xl">Por profesional</h2>
+        <table class="w-full min-w-[32rem] text-[15px]">
+          <thead class="text-left text-[13px] text-app-muted"><tr><th class="py-2 pr-3 font-medium">Profesional</th><th class="py-2 pr-3 font-medium">Consultas</th><th class="py-2 pr-3 font-medium">Citas</th><th class="py-2 pr-3 font-medium">Inasistencias</th><th class="py-2 font-medium">Duración media</th></tr></thead>
           <tbody>
             {#each data.professionals as r (r.id)}
-              <tr class="border-t border-app-ink/8"><td class="py-2 pr-3 font-medium">{r.name || 'Sin asignar'}</td><td class="py-2 pr-3">{r.encounters}</td><td class="py-2 pr-3">{r.appointments}</td><td class="py-2 pr-3">{r.no_show}</td><td class="py-2">{mins(r.avg_attention_min)}</td></tr>
+              <tr class="border-t border-app-ink/12"><td class="py-2 pr-3 font-medium">{r.name || 'Sin asignar'}</td><td class="py-2 pr-3">{r.encounters}</td><td class="py-2 pr-3">{r.appointments}</td><td class="py-2 pr-3">{r.no_show}</td><td class="py-2">{mins(r.avg_attention_min)}</td></tr>
             {/each}
           </tbody>
         </table>
