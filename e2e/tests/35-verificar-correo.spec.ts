@@ -49,6 +49,7 @@ test('si cambia el correo, hay que pedir otro código', async ({ page }) => {
   await page.getByRole('checkbox').check();
   await page.getByRole('button', { name: 'Crear mi consultorio' }).click();
   await expect(page.getByLabel('Código de verificación')).toBeVisible();
+  await page.getByRole('button', { name: 'Corregir mis datos' }).click();
   await page.fill(ui.register.email, `otro${id}@e2e.test`);
   await expect(page.getByLabel('Código de verificación')).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Crear mi consultorio' })).toBeVisible();
