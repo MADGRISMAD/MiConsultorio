@@ -51,7 +51,7 @@
                   type="button"
                   role="radio"
                   aria-checked={str(f.key) === o}
-                  class="min-h-10 rounded-full border px-4 text-sm font-medium transition {str(f.key) === o ? 'border-app-primary bg-app-primary/10 text-app-primary' : 'border-app-ink/15 text-app-muted hover:border-app-ink/30 hover:text-app-ink'}"
+                  class="min-h-10 rounded-xl border px-4 text-sm font-medium transition {str(f.key) === o ? 'border-app-primary bg-app-primary/10 text-app-primary' : 'border-app-ink/15 text-app-muted hover:border-app-ink/30 hover:text-app-ink'}"
                   onclick={() => set(f.key, str(f.key) === o ? '' : o)}
                 >{o}</button>
               {/each}
@@ -63,7 +63,7 @@
                 <button
                   type="button"
                   aria-pressed={list(f.key).includes(o)}
-                  class="min-h-10 rounded-full border px-3.5 text-sm font-medium transition {list(f.key).includes(o) ? 'border-app-primary bg-app-primary/10 text-app-primary' : 'border-app-ink/15 text-app-muted hover:border-app-ink/30 hover:text-app-ink'}"
+                  class="min-h-10 rounded-xl border px-3.5 text-sm font-medium transition {list(f.key).includes(o) ? 'border-app-primary bg-app-primary/10 text-app-primary' : 'border-app-ink/15 text-app-muted hover:border-app-ink/30 hover:text-app-ink'}"
                   onclick={() => toggle(f.key, o)}
                 >{o}</button>
               {/each}

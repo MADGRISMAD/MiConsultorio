@@ -102,7 +102,7 @@
           <span class="label" id="{uid}-s">¿Quién es el paciente?</span>
           <div class="flex gap-2" role="radiogroup" aria-labelledby="{uid}-s">
             {#each subjects as s}
-              <button type="button" role="radio" aria-checked={subject === s} class="inline-flex min-h-10 items-center gap-2 rounded-full border px-4 text-sm font-medium transition {subject === s ? 'border-app-primary bg-app-primary/10 text-app-primary' : 'border-app-ink/15 text-app-muted hover:border-app-ink/30 hover:text-app-ink'}" onclick={() => (subject = s)}>
+              <button type="button" role="radio" aria-checked={subject === s} class="inline-flex min-h-10 items-center gap-2 rounded-xl border px-4 text-sm font-medium transition {subject === s ? 'border-app-primary bg-app-primary/10 text-app-primary' : 'border-app-ink/15 text-app-muted hover:border-app-ink/30 hover:text-app-ink'}" onclick={() => (subject = s)}>
                 <Icon name={s === 'animal' ? 'paw' : 'user'} size={17} />{s === 'animal' ? 'Animal' : 'Persona'}
               </button>
             {/each}

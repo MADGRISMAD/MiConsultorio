@@ -252,11 +252,11 @@
   }
 
   const chip = (on: boolean) =>
-    `inline-flex min-h-10 items-center gap-2 rounded-full border px-4 text-sm font-medium transition ${on ? 'border-app-primary bg-app-primary/10 text-app-primary' : 'border-app-ink/15 text-app-muted hover:border-app-ink/30 hover:text-app-ink'}`;
+    `inline-flex min-h-10 items-center gap-2 rounded-xl border px-4 text-sm font-medium transition ${on ? 'border-app-primary bg-app-primary/10 text-app-primary' : 'border-app-ink/15 text-app-muted hover:border-app-ink/30 hover:text-app-ink'}`;
 </script>
 
 {#snippet err(key: string)}
-  {#if errors[key]}<p id="pf-{key}-h" class="mt-1 text-xs text-app-danger" role="alert">{errors[key]}</p>{/if}
+  {#if errors[key]}<p id="pf-{key}-h" class="mt-1 text-sm text-app-danger" role="alert">{errors[key]}</p>{/if}
 {/snippet}
 
 {#if loadError}
@@ -264,9 +264,9 @@
 {:else if !schema}
   <div class="card"><LoadingRows /></div>
 {:else}
-  <form id="patient-form" class="flex flex-col gap-5 pb-24" onsubmit={submit} novalidate>
+  <form id="patient-form" class="flex max-w-[68rem] flex-col gap-9 pb-28" onsubmit={submit} novalidate>
     {#if fromAppt}
-      <p class="order-first flex items-start gap-2 rounded-2xl bg-app-primary/10 px-4 py-3 text-sm text-app-primary" role="status">
+      <p class="order-first flex items-start gap-2 rounded-xl bg-app-surface px-4 py-3 text-[15px]" role="status">
         <Icon name="info" size={17} class="mt-0.5 flex-none" />
         <span>Datos tomados de la cita del {dateShort(fromAppt.date)} a las {fromAppt.startHour}. Completa lo que falte; al guardar, la cita queda ligada a este paciente.</span>
       </p>
@@ -286,15 +286,16 @@
             </div>
           </div>
         {:else if editing}
-          <p class="flex items-center gap-2 text-sm text-app-muted "><Icon name={animal ? 'paw' : 'user'} size={17} />{animal ? 'Paciente animal' : 'Paciente persona'} · expediente #{patient?.file_number}</p>
+          <p class="flex items-center gap-2 text-sm text-app-muted"><Icon name={animal ? 'paw' : 'user'} size={17} />{animal ? 'Paciente animal' : 'Paciente persona'} · expediente No. {patient?.file_number}</p>
         {/if}
 
       </div>
     {/if}
 
     <!-- Datos generales -->
-    <section class="card p-5 sm:p-6" aria-labelledby="pf-general">
-      <h2 id="pf-general" class="display mb-4 text-2xl">{animal ? 'Datos de la mascota' : 'Datos generales'}</h2>
+    <section class="grid gap-x-12 gap-y-5 border-t border-app-ink/14 pt-7 lg:grid-cols-[17rem_minmax(0,1fr)]" aria-labelledby="pf-general">
+      <div><h2 id="pf-general" class="display text-2xl">{animal ? 'Datos de la mascota' : 'Datos generales'}</h2></div>
+      <div class="min-w-0">
       <div class="grid gap-4 sm:grid-cols-2">
         {#if animal}
           <div class="sm:col-span-2">
@@ -345,12 +346,14 @@
           </div>
         {/if}
       </div>
+      </div>
     </section>
 
     <!-- Contacto (de una mascota es el del propietario, abajo) -->
     {#if !animal}
-    <section class="card p-5 sm:p-6" aria-labelledby="pf-contact">
-      <h2 id="pf-contact" class="display mb-4 text-2xl">Contacto</h2>
+    <section class="grid gap-x-12 gap-y-5 border-t border-app-ink/14 pt-7 lg:grid-cols-[17rem_minmax(0,1fr)]" aria-labelledby="pf-contact">
+      <div><h2 id="pf-contact" class="display text-2xl">Contacto</h2></div>
+      <div class="min-w-0">
       <div class="grid gap-4 sm:grid-cols-2">
         <div>
           <label class="label" for="pf-phone">Teléfono</label>
@@ -366,18 +369,20 @@
           <input id="pf-address" class="field" bind:value={f.address} maxlength="240" autocomplete="street-address" />
         </div>
       </div>
+      </div>
     </section>
 
     {/if}
 
     <!-- Responsable / tutor / propietario -->
-    <section class="card p-5 sm:p-6 {animal ? 'order-first' : ''}" aria-labelledby="pf-guardian">
-      <h2 id="pf-guardian" class="display text-2xl">{animal ? 'Primero, el propietario' : 'Responsable o tutor'}</h2>
-      <p class="mb-4 mt-1 text-sm text-app-muted">
+    <section class="grid gap-x-12 gap-y-5 border-t border-app-ink/14 pt-7 lg:grid-cols-[17rem_minmax(0,1fr)] {animal ? 'order-first' : ''}" aria-labelledby="pf-guardian">
+      <div><h2 id="pf-guardian" class="display text-2xl">{animal ? 'Primero, el propietario' : 'Responsable o tutor'}</h2>
+      <p class="mt-2 text-sm text-app-muted">
         {#if animal}Busca al propietario: si ya tiene otras mascotas, se agrupan con él. Si es nuevo, escribe sus datos. Es quien autoriza la atención y recibe las indicaciones.
         {:else if minor}El paciente es menor de edad ({ageText(age)}): los datos del padre, madre o tutor son obligatorios.
         {:else}Opcional para personas adultas. Se vuelve obligatorio si el paciente es menor de 18 años.{/if}
-      </p>
+      </p></div>
+      <div class="min-w-0">
       {#if animal}
         <div class="mb-4"><OwnerPicker selected={owner} onpick={pickOwner} onclear={clearOwner} id="pf-owner-search" /></div>
       {/if}
@@ -428,26 +433,30 @@
           </div>
         {/if}
       </div>
+      </div>
     </section>
 
     <!-- Datos clínicos del giro -->
     {#if fields.length}
-      <section class="card p-5 sm:p-6" aria-labelledby="pf-clinical">
-        <h2 id="pf-clinical" class="display mb-1 text-2xl">{animal ? 'Datos del animal' : 'Antecedentes y datos clínicos'}</h2>
-        <p class="mb-5 text-sm text-app-muted">Lo que pide tu especialidad. Los campos con <span class="text-app-danger">*</span> son obligatorios.</p>
+      <section class="grid gap-x-12 gap-y-5 border-t border-app-ink/14 pt-7 lg:grid-cols-[17rem_minmax(0,1fr)]" aria-labelledby="pf-clinical">
+        <div><h2 id="pf-clinical" class="display text-2xl">{animal ? 'Datos del animal' : 'Antecedentes y datos clínicos'}</h2>
+        <p class="mt-2 text-sm text-app-muted">Lo que pide tu especialidad. Los campos con <span class="text-app-danger">*</span> son obligatorios.</p></div>
+      <div class="min-w-0">
         <div class="space-y-6">
           {#key subject}
             <DynamicFields {fields} bind:values={profile} id="pf-p" errors={profileErrors} />
           {/key}
         </div>
-      </section>
+      </div>
+    </section>
     {/if}
 
     <!-- Aviso de privacidad -->
-    <section class="card p-5 sm:p-6" aria-labelledby="pf-privacy">
-      <h2 id="pf-privacy" class="display mb-3 text-2xl">Aviso de privacidad</h2>
+    <section class="grid gap-x-12 gap-y-5 border-t border-app-ink/14 pt-7 lg:grid-cols-[17rem_minmax(0,1fr)]" aria-labelledby="pf-privacy">
+      <div><h2 id="pf-privacy" class="display text-2xl">Aviso de privacidad</h2></div>
+      <div class="min-w-0">
       {#if noticeDate}
-        <p class="flex items-start gap-2 text-sm"><Icon name="shield" size={18} class="mt-0.5 flex-none text-app-accent" /><span>Registrado el {dateShort(noticeDate)}{patient?.privacy_notice_by ? ` por ${patient.privacy_notice_by}` : ''}. <button type="button" class="text-app-primary underline underline-offset-2" onclick={() => (noticeOpen = true)}>Ver el aviso de privacidad</button></span></p>
+        <p class="flex items-start gap-2 text-sm"><Icon name="shield" size={18} class="mt-0.5 flex-none text-app-success" /><span>Registrado el {dateShort(noticeDate)}{patient?.privacy_notice_by ? ` por ${patient.privacy_notice_by}` : ''}. <button type="button" class="text-app-primary underline underline-offset-2" onclick={() => (noticeOpen = true)}>Ver el aviso de privacidad</button></span></p>
       {:else}
         <label class="check-row {errors.ack ? 'invalid' : ''}">
           <input id="pf-ack" type="checkbox" class="check" bind:checked={ack} aria-invalid={!!errors.ack} aria-describedby={errors.ack ? 'pf-ack-h' : undefined} />
@@ -460,12 +469,13 @@
         <input id="pf-mail" type="checkbox" class="check" bind:checked={mailOk} />
         <span class="text-sm leading-snug">{animal ? 'El propietario acepta' : 'El paciente acepta'} recibir correos del consultorio: felicitación de cumpleaños{animal ? ' (suyo y de su mascota)' : ''} y recordatorios de citas. Puede darse de baja en cualquier momento desde el mismo correo.</span>
       </label>
+      </div>
     </section>
   </form>
 
   <!-- save bar -->
-  <div class="page-in fixed inset-x-0 bottom-0 z-30 border-t border-app-ink/10 bg-app-panel/95 px-4 py-3 shadow-app backdrop-blur">
-    <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-end gap-2 lg:pl-72">
+  <div class="fixed inset-x-0 bottom-0 z-30 border-t border-app-ink/14 bg-app-panel px-4 py-3 sm:px-6 lg:left-64 lg:px-10">
+    <div class="flex max-w-[68rem] flex-wrap items-center justify-end gap-2">
       <div class="mr-auto min-w-0 flex-1 text-sm" aria-live="polite">
         {#if op.phase === 'error'}<span class="flex items-center gap-2 text-app-danger" role="alert"><Icon name="alert" size={17} class="flex-none" />{op.message}</span>
         {:else if Object.keys(errors).length || Object.keys(profileErrors).length}<span class="text-app-danger">Revisa los campos marcados.</span>{/if}
