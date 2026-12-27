@@ -37,7 +37,7 @@
 </script>
 
 {#if feed}
-  <section class="card mt-6 p-5 sm:p-6" aria-labelledby="cal-h">
+  <section class="mt-6 border-t border-app-ink/14 pb-3 pt-6" aria-labelledby="cal-h">
     <h3 id="cal-h" class="display text-xl">Mis citas en Google Calendar</h3>
     <p class="mt-1 text-sm text-app-muted">
       Suscribe tu calendario personal a tus citas de Caresia y verás tu agenda junto a todo lo demás. Es de un solo sentido: Caresia publica tus citas, pero nunca lee ni guarda nada de tu calendario.

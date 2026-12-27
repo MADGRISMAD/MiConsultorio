@@ -54,7 +54,7 @@
   }
 </script>
 
-<section class="card px-5 py-5 sm:px-6" aria-labelledby="{uid}-t">
+<section class="border-t border-app-ink/14 pb-3 pt-6" aria-labelledby="{uid}-t">
   <h2 id="{uid}-t" class="font-semibold">Servicios en la agenda y en la reserva en línea</h2>
   <p class="mt-1 text-sm text-app-muted">Cuánto tiempo reserva cada servicio (si lo dejas vacío se usa el intervalo del profesional){#if videoOk}, y si se da en persona, por videollamada o de las dos formas. La videollamada solo la dan los profesionales de psicología, nutrición, medicina general o interna, dermatología y pediatría, y nunca a mascotas{/if}.</p>
   {#if session.cobros}<p id="{uid}-dep" class="mt-1 text-xs text-app-muted">Anticipo: el porcentaje que se paga al reservar en línea; vacío usa el de los ajustes de la agenda.</p>{/if}
@@ -66,7 +66,7 @@
   {:else if rows.length === 0}
     <p class="mt-4 text-sm text-app-muted">Aún no hay servicios en el catálogo.</p>
   {:else}
-    <ul class="mt-4 divide-y divide-app-ink/8">
+    <ul class="mt-4 divide-y divide-app-ink/12">
       {#each rows as r (r.id)}
         <li class="py-4">
           <p class="text-sm font-medium [overflow-wrap:anywhere]">{r.name}</p>

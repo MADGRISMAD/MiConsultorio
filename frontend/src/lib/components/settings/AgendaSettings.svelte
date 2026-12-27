@@ -144,7 +144,7 @@
           <p class="hint mb-2 !mt-0">Tamaño de cada hueco de la agenda y duración que se propone al agendar.</p>
           <div class="flex flex-wrap items-center gap-2">
             {#each SLOTS as m}
-              <button type="button" aria-pressed={s.slot_minutes === m} class="rounded-full px-4 py-1.5 text-sm font-medium transition {s.slot_minutes === m ? 'bg-app-ink text-app-surface' : 'bg-app-ink/6 text-app-muted hover:bg-app-ink/10 hover:text-app-ink'}" onclick={() => s && (s.slot_minutes = m)}>{m} min</button>
+              <button type="button" aria-pressed={s.slot_minutes === m} class="rounded-xl px-4 py-1.5 text-sm font-medium transition {s.slot_minutes === m ? 'bg-app-primary/10 text-app-primary ring-2 ring-inset ring-app-primary' : 'bg-app-ink/6 text-app-muted hover:bg-app-ink/10 hover:text-app-ink'}" onclick={() => s && (s.slot_minutes = m)}>{m} min</button>
             {/each}
           </div>
         </div>
@@ -197,7 +197,7 @@
         {#if slugInfo && slugInfo.state === 'checking'}
           <p class="mt-2 text-sm text-app-muted" role="status">Revisando si está disponible…</p>
         {:else if slugInfo && slugInfo.state === 'ok'}
-          <p class="mt-2 flex items-center gap-1.5 text-sm font-medium text-app-accent" role="status"><Icon name="check" size={16} />Disponible</p>
+          <p class="mt-2 flex items-center gap-1.5 text-sm font-medium text-app-success" role="status"><Icon name="check" size={16} />Disponible</p>
         {:else if slugInfo && (slugInfo.state === 'taken' || slugInfo.state === 'reserved' || slugInfo.state === 'invalid')}
           <p class="mt-2 text-sm font-medium text-app-danger" role="alert">
             {slugInfo.state === 'taken' ? 'Esa dirección ya la usa otro consultorio.' : slugInfo.state === 'reserved' ? 'Esa dirección está reservada por la plataforma.' : 'Usa letras minúsculas, números y guiones (2 a 63 caracteres), y empieza con letra o número.'}
@@ -207,7 +207,7 @@
               <p class="text-sm text-app-muted">Prueba con una de estas, que están libres:</p>
               <div class="mt-1.5 flex flex-wrap gap-2">
                 {#each slugInfo.suggestions as sg (sg)}
-                  <button type="button" class="rounded-full border border-app-ink/15 bg-app-panel px-3 py-1.5 text-sm hover:border-app-primary hover:bg-app-primary/8" onclick={() => useSlug(sg)}>{sg}</button>
+                  <button type="button" class="rounded-xl border border-app-ink/15 bg-app-panel px-3 py-1.5 text-sm hover:border-app-primary hover:bg-app-primary/8" onclick={() => useSlug(sg)}>{sg}</button>
                 {/each}
               </div>
             </div>
@@ -227,7 +227,7 @@
       </div>
 
       <!-- 2. Encender o apagar -->
-      <label class="flex cursor-pointer items-start gap-3 rounded-2xl p-4 ring-1 ring-app-ink/12 {s.booking_enabled ? 'bg-app-accent/8' : ''}">
+      <label class="flex cursor-pointer items-start gap-3 rounded-xl p-4 ring-1 {s.booking_enabled ? 'ring-app-primary bg-app-primary/5' : 'ring-app-ink/20'}">
         <input type="checkbox" class="mt-0.5 h-4 w-4 accent-[rgb(var(--app-primary))]" bind:checked={s.booking_enabled} disabled={!slugOk} />
         <span>
           <span class="font-medium">Permitir que los pacientes reserven en línea</span>
@@ -354,7 +354,7 @@
             </div>
             <fieldset>
               <legend class="label">Horario semanal</legend>
-              <ul class="divide-y divide-app-ink/8 overflow-hidden rounded-xl border border-app-ink/10">
+              <ul class="divide-y divide-app-ink/12 overflow-hidden rounded-xl border border-app-ink/10">
                 {#each DAYS as [d, label]}
                   <li class="flex flex-wrap items-center gap-x-4 gap-y-2 px-3.5 py-2.5 text-sm">
                     <span class="w-full font-medium sm:w-24">{label}</span>
