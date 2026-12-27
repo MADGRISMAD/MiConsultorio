@@ -116,7 +116,7 @@
     >
       <Icon name="bell" size={20} />
       {#if unread > 0}
-        <span class="absolute -right-0.5 -top-0.5 grid min-w-[1.1rem] place-items-center rounded-full bg-app-danger px-1 text-[10px] font-semibold leading-[1.1rem] text-white" aria-hidden="true">{unread > 99 ? '99+' : unread}</span>
+        <span class="absolute -right-0.5 -top-0.5 grid min-w-[1.1rem] place-items-center rounded-xl bg-app-danger px-1 text-xs font-semibold leading-[1.1rem] text-white" aria-hidden="true">{unread > 99 ? '99+' : unread}</span>
       {/if}
     </button>
 
@@ -125,7 +125,7 @@
         id="{uid}-panel"
         role="region"
         aria-label="Avisos"
-        class="fixed inset-x-3 top-16 z-50 max-h-[75vh] overflow-hidden rounded-2xl border border-app-ink/10 bg-app-panel shadow-xl sm:absolute sm:inset-x-auto sm:w-[22rem] {up ? 'sm:bottom-full sm:left-0 sm:top-auto sm:mb-2' : 'sm:right-0 sm:top-full sm:mt-2'}"
+        class="fixed inset-x-3 top-16 z-50 max-h-[75vh] overflow-hidden rounded-2xl border border-app-ink/10 bg-app-panel sm:absolute sm:inset-x-auto sm:w-[22rem] {up ? 'sm:bottom-full sm:left-0 sm:top-auto sm:mb-2' : 'sm:right-0 sm:top-full sm:mt-2'}"
       >
         <div class="flex items-center justify-between gap-2 border-b border-app-ink/10 px-4 py-3">
           <h2 class="text-sm font-semibold">Avisos</h2>
@@ -147,7 +147,7 @@
                     <span class="min-w-0 flex-1">
                       <span class="block text-sm {n.read ? 'font-normal' : 'font-semibold'}">{#if !n.read}<span class="sr-only">Sin leer: </span>{/if}{n.title}</span>
                       {#if n.body}<span class="mt-0.5 block text-xs text-app-muted [overflow-wrap:anywhere]">{n.body}</span>{/if}
-                      <span class="mt-1 block font-mono text-[11px] text-app-muted">{timeAgo(n.created_at)}</span>
+                      <span class="mt-1 block font-mono text-xs text-app-muted">{timeAgo(n.created_at)}</span>
                     </span>
                   </button>
                 </li>

@@ -68,18 +68,18 @@
   {:else if load.error}
     <Alert>{load.error}</Alert>
   {:else if shown.length === 0}
-    <div class="card"><EmptyState icon="check" title={onlyUnread ? 'Estás al día' : 'Sin avisos'} text="Cuando algo requiera tu atención aparecerá aquí." /></div>
+    <div><EmptyState icon="check" title={onlyUnread ? 'Estás al día' : 'Sin avisos'} text="Cuando algo requiera tu atención aparecerá aquí." /></div>
   {:else}
-    <ul class="card divide-y divide-app-ink/8 overflow-hidden p-0">
+    <ul class="divide-y divide-app-ink/12 border-y border-app-ink/14">
       {#each shown as n (n.id)}
         <li>
-          <button type="button" class="flex w-full items-start gap-3 px-4 py-4 text-left transition hover:bg-app-ink/5 sm:px-5" onclick={() => open(n)}>
-            <span class="mt-1.5 h-2.5 w-2.5 flex-none rounded-full {n.read ? 'bg-app-ink/15' : 'bg-app-primary'}" aria-hidden="true"></span>
+          <button type="button" class="flex w-full items-start gap-3 py-4 text-left transition-colors hover:text-app-primary" onclick={() => open(n)}>
+            <span class="mt-1.5 h-2.5 w-2.5 flex-none rounded-full {n.read ? 'bg-app-ink/20' : 'bg-app-primary'}" aria-hidden="true"></span>
             <span class="min-w-0 flex-1">
               <span class="block {n.read ? '' : 'font-semibold'}">{#if !n.read}<span class="sr-only">Sin leer: </span>{/if}{n.title}</span>
               {#if n.body}<span class="mt-0.5 block text-sm text-app-muted [overflow-wrap:anywhere]">{n.body}</span>{/if}
             </span>
-            <time class="flex-none font-mono text-xs text-app-muted" datetime={n.created_at}>{timeAgo(n.created_at)}</time>
+            <time class="flex-none text-[13px] text-app-muted" datetime={n.created_at}>{timeAgo(n.created_at)}</time>
           </button>
         </li>
       {/each}
