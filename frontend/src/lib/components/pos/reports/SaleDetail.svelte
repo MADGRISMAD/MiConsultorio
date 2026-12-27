@@ -107,7 +107,7 @@
     </div>
     {#if sale.customer_name}<p class="mb-3 text-sm"><span class="text-app-muted">Paciente:</span> {sale.customer_name}</p>{/if}
     {#if sale.status === 'void'}
-      <p class="mb-4 rounded-xl bg-app-danger/10 px-3.5 py-3 text-sm text-app-danger">
+      <p class="mb-4 rounded-xl border border-app-danger/40 px-3.5 py-3 text-sm text-app-danger">
         <strong>Cancelada{sale.voided_by ? ` por ${sale.voided_by}` : ''}.</strong> {sale.void_reason}
       </p>
     {/if}
@@ -160,7 +160,7 @@
     <OpError op={printOp} class="mt-4" />
 
     {#if voiding}
-      <form class="mt-5 grid gap-3 rounded-xl border border-app-danger/30 bg-app-danger/5 p-4" onsubmit={doVoid}>
+      <form class="mt-5 grid gap-3 rounded-xl border border-app-danger/40 p-4" onsubmit={doVoid}>
         <p class="text-sm">Al cancelar, la venta deja de contar en reportes y caja, y los productos con control de existencias <strong>regresan al inventario</strong>{#if (sale.paid_cents ?? 0) > 0 && sale.status === 'open'} (se devolverá lo abonado: {moneyCents(sale.paid_cents ?? 0)}){/if}. Si tiene una solicitud de factura pendiente, también se cancela. Esto no se puede deshacer.</p>
         <div>
           <label class="label" for="void-reason">Motivo de la cancelación</label>

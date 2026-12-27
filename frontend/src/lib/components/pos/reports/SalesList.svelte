@@ -72,11 +72,11 @@
 
 <section class={heading ? 'mt-8' : 'mt-5'} aria-label="Ventas">
   <div class="mb-3 flex flex-wrap items-end justify-between gap-3">
-    {#if heading}<h2 class="display text-3xl">Ventas</h2>{:else}<span></span>{/if}
+    {#if heading}<h2 class="display text-2xl">Ventas</h2>{:else}<span></span>{/if}
     <div class="flex flex-wrap gap-2">
       <div class="relative">
         <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-app-muted"><Icon name="search" size={16} /></span>
-        <input class="field w-56 pl-9" type="search" placeholder="Folio o paciente" aria-label="Buscar ventas por folio o paciente" bind:value={q} />
+        <input class="field w-64 pl-9" type="search" placeholder="Folio o paciente" aria-label="Buscar ventas por folio o paciente" bind:value={q} />
       </div>
       <select class="field w-auto" aria-label="Estado" bind:value={status}>
         <option value="">Todas</option>
@@ -86,7 +86,7 @@
       </select>
     </div>
   </div>
-  <div class="card overflow-hidden">
+  <div class="border-t border-app-ink/14">
     {#if sLoading && !sales.length}
       <LoadingRows />
     {:else if sError}
@@ -99,7 +99,7 @@
           <thead class="border-b border-app-ink/10"><tr><th class="th">Folio</th><th class="th">Fecha</th><th class="th">Paciente</th><th class="th">Atendió</th><th class="th text-right">Total</th><th class="th">Estado</th></tr></thead>
           <tbody class="divide-y divide-app-ink/10">
             {#each sales as s (s.id)}
-              <tr class="cursor-pointer hover:bg-app-elevated/50" onclick={() => (detailId = s.id)}>
+              <tr class="cursor-pointer transition-colors hover:bg-app-ink/[0.03]" onclick={() => (detailId = s.id)}>
                 <td class="td font-medium"><button type="button" class="text-left hover:text-app-primary hover:underline" onclick={(e) => { e.stopPropagation(); detailId = s.id; }}>#{s.folio}</button></td>
                 <td class="td whitespace-nowrap text-app-muted">{dateShort(s.created_at)} · {new Date(s.created_at).toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' })}</td>
                 <td class="td max-w-[14rem] truncate">{s.customer_name || '—'}</td>
