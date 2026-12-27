@@ -15,9 +15,9 @@
   const isAdmin = $derived(session.user?.role === 'admin');
 </script>
 
-<div class="card mx-auto mt-6 max-w-lg px-6 py-12 text-center sm:px-10">
-  <span class="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-app-warning/14 text-app-warning"><Icon name="lock" size={26} /></span>
-  <h1 class="display mt-5 text-4xl leading-none">{copy.title}</h1>
+<div class="mx-auto mt-6 max-w-lg px-6 py-12 text-center sm:px-10">
+  <Icon name="lock" size={34} class="mx-auto text-app-primary" />
+  <h1 class="display mt-5 text-3xl leading-tight">{copy.title}</h1>
   <p class="mt-3 text-[15px] text-app-muted">{copy.text}</p>
   <p class="mt-2 text-sm text-app-muted">
     {isAdmin ? 'Tus datos están a salvo y no se pierde nada.' : 'Avísale al administrador de tu consultorio.'}

@@ -189,21 +189,21 @@
   <PageHeader title="Suscripción y plan" subtitle="Tu plan, tus pagos y qué incluye cada opción." />
 
   {#if loading}
-    <div class="card"><LoadingRows /></div>
+    <div><LoadingRows /></div>
   {:else if error}
     <Alert>{error} <button type="button" class="ml-2 underline" onclick={() => load()}>Reintentar</button></Alert>
   {:else if billing}
     <!-- Return from Mercado Pago -->
     {#if pago === 'error'}
-      <p class="mb-4 flex items-start gap-2.5 rounded-xl bg-app-danger/10 px-3.5 py-3 text-sm text-app-danger" role="alert">
+      <p class="mb-4 flex items-start gap-2.5 rounded-xl border border-app-danger/50 px-3.5 py-3 text-sm text-app-danger" role="alert">
         <Icon name="alert" size={18} /><span><strong>El pago no se completó.</strong> No se hizo ningún cargo. Puedes intentarlo de nuevo cuando quieras.</span>
       </p>
     {:else if pago && confirmed}
-      <p class="mb-4 flex items-start gap-2.5 rounded-xl bg-app-accent/12 px-3.5 py-3 text-sm text-app-accent" role="status">
+      <p class="mb-4 flex items-start gap-2.5 rounded-xl border border-app-success/50 px-3.5 py-3 text-sm text-app-success" role="status">
         <Icon name="check" size={18} /><span><strong>¡Pago recibido!</strong> Tu plan {billing.plan_name} ya está activo. Gracias por confiar en Caresia.</span>
       </p>
     {:else if pago}
-      <p class="mb-4 flex items-start gap-2.5 rounded-xl bg-app-primary/10 px-3.5 py-3 text-sm text-app-primary" role="status">
+      <p class="mb-4 flex items-start gap-2.5 rounded-xl border border-app-primary/50 px-3.5 py-3 text-sm" role="status">
         {#if polling}<span class="spin mt-0.5"></span>{:else}<Icon name="clock" size={18} />{/if}
         <span>
           <strong>{pago === 'ok' ? 'Estamos confirmando tu pago.' : 'Tu pago está pendiente.'}</strong>
@@ -213,13 +213,13 @@
     {/if}
 
     {#if session.locked}
-      <p class="mb-4 flex items-start gap-2.5 rounded-xl bg-app-warning/14 px-3.5 py-3 text-sm" role="status">
+      <p class="mb-4 flex items-start gap-2.5 rounded-xl border border-app-warning/50 px-3.5 py-3 text-sm" role="status">
         <Icon name="lock" size={18} /><span><strong>Tus funciones están limitadas.</strong> Elige un plan y paga para recuperar la agenda, los expedientes, la página pública y los cobros. Tus datos están a salvo: no se pierde nada.</span>
       </p>
     {/if}
 
     <!-- Current plan -->
-    <section class="card mb-6 flex flex-wrap items-center justify-between gap-4 p-5">
+    <section class="tinta mb-9 flex flex-wrap items-center justify-between gap-5 rounded-2xl p-6">
       <div>
         <p class="section-title">Plan actual</p>
         <p class="display mt-1 flex flex-wrap items-center gap-3 text-3xl">{billing.plan_name}<StatePill state={billing.state} /></p>
@@ -248,7 +248,7 @@
     </section>
 
     {#if !online}
-      <div class="card mb-6 p-6">
+      <div class="mb-6">
         <EmptyState icon="wallet" title="El pago en línea aún no está disponible" text="Por ahora te ayudamos a contratar o cambiar de plan directamente: escríbenos y lo activamos.">
           <a class="btn-primary" href="mailto:{contactEmail}?subject={encodeURIComponent('Quiero contratar un plan de Caresia')}"><Icon name="mail" size={18} />Contactar a Caresia</a>
         </EmptyState>
@@ -264,26 +264,26 @@
 
     {#if payError}<Alert class="mb-4">{payError}</Alert>{/if}
 
-    <div class="grid gap-4 lg:grid-cols-3">
+    <div class="grid gap-x-10 gap-y-12 lg:grid-cols-3">
       {#each offers as o (o.id)}
         {@const featured = o.id === 'crecimiento'}
         {@const current = isCurrent(o)}
-        <article class="card relative flex flex-col p-6 {featured ? 'ring-2 ring-app-primary' : ''}">
-          {#if featured}<span class="badge absolute right-5 top-5">Recomendado</span>{/if}
-          <h2 class="display text-3xl">{o.name}</h2>
+        <article class="relative flex flex-col border-t-2 pt-5 {featured ? 'border-app-primary' : 'border-app-ink/20'}">
+          {#if featured}<span class="badge absolute right-0 top-5">Recomendado</span>{/if}
+          <h2 class="display text-2xl">{o.name}</h2>
           <p class="mt-1 min-h-[2.5rem] text-sm text-app-muted">{o.description}</p>
           <div class="mt-4">
             {#if o.online && o.month_cents > 0}
-              <p class="display text-4xl">{moneyCents(monthly(o))}<span class="font-sans text-sm text-app-muted"> / mes</span></p>
+              <p class="cifra text-4xl">{moneyCents(monthly(o))}<span class="font-sans text-sm text-app-muted"> / mes</span></p>
               <p class="mt-0.5 min-h-5 text-xs text-app-muted">
-                {#if period === 'year'}{moneyCents(o.year_cents)} al año{#if saves(o)} · <span class="font-medium text-app-accent">Ahorras 2 meses</span>{/if}{:else}Se cobra solo cada mes{/if} · IVA incluido
+                {#if period === 'year'}{moneyCents(o.year_cents)} al año{#if saves(o)} · <span class="font-medium text-app-success">Ahorras 2 meses</span>{/if}{:else}Se cobra solo cada mes{/if} · IVA incluido
               </p>
             {:else}
-              <p class="display text-4xl">A tu medida</p>
+              <p class="display text-3xl">A tu medida</p>
               <p class="mt-0.5 min-h-5 text-xs text-app-muted">Te cotizamos según tu consultorio</p>
             {/if}
           </div>
-          <ul class="mt-5 grid flex-1 content-start gap-2 text-sm">
+          <ul class="mt-5 grid flex-1 content-start gap-2.5 text-[15px]">
             {#each features(o) as f}
               <li class="flex gap-2 {f.on ? '' : 'text-app-muted'}"><Icon name={f.icon ?? (f.on ? 'check' : 'x')} size={16} class="mt-0.5 flex-none" />{f.text}</li>
             {/each}
@@ -306,9 +306,9 @@
     <p class="mt-1 text-xs text-app-muted">Si tu consultorio ya tiene más personas de las que permite un plan, no se podrá cambiar a él y te lo indicaremos al intentar pagar.</p>
 
     <!-- History -->
-    <section class="mt-8" aria-labelledby="hist-h">
-      <h2 id="hist-h" class="display mb-3 text-3xl">Pagos recientes</h2>
-      <div class="card overflow-hidden">
+    <section class="mt-12" aria-labelledby="hist-h">
+      <h2 id="hist-h" class="display mb-3 text-2xl">Pagos recientes</h2>
+      <div class="border-t border-app-ink/14">
         {#if !checkouts.length}
           <EmptyState icon="receipt" title="Aún no hay pagos" text="Cuando pagues un plan, lo verás aquí." />
         {:else}
