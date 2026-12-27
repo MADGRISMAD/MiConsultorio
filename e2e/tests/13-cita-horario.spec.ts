@@ -23,8 +23,11 @@ test('una cita de otro día no se puede marcar como llegada ni terminar', async 
   await page.waitForLoadState('networkidle'); // the list must have loaded before looking for the row (otherwise «Siguiente» skips past it)
   const row = page.getByRole('button', { name: new RegExp(`Ver detalles de la cita de Anticipada${id}`) });
   for (let i = 0; i < 3 && !(await row.isVisible()); i++) {
+    // «networkidle» is already true right after the click: wait for the month's own answer
+    const loaded = page.waitForResponse((r) => r.url().includes('/api/appointments?'));
     await page.getByRole('button', { name: 'Siguiente' }).click();
-    await page.waitForLoadState('networkidle');
+    await loaded;
+    await row.waitFor({ timeout: 2000 }).catch(() => {});
   }
   await row.click();
   const dialog = page.locator(ui.dialog);
