@@ -107,6 +107,8 @@
   --l-signal-soft: 220 232 244;
   --l-mint: 74 111 144;
   --l-mint-soft: 232 238 243;
+  --l-lapiz-azul: 24 88 158;
+  --l-lapiz-rojo: 184 40 44;
 }
 .grabado[data-theme='dark'] {
   --l-paper: 8 20 33;
@@ -116,6 +118,8 @@
   --l-signal-soft: 24 52 80;
   --l-mint: 120 156 188;
   --l-mint-soft: 22 42 62;
+  --l-lapiz-azul: 140 196 247;
+  --l-lapiz-rojo: 255 142 134;
 }
 .grabado .l-deep {
   --l-paper: 255 255 255;

@@ -62,7 +62,7 @@
         <div>
           <h3 class="font-display text-3xl leading-tight tracking-[-0.02em] sm:text-4xl">{cur.area}</h3>
           <p class="mt-3 max-w-md text-lg leading-relaxed text-ink-soft">{cur.text}</p>
-          <div class="l-deep mt-7 rounded-xl bg-ink p-5 sm:p-7">
+          <div class="mt-7 rounded-xl bg-panel p-5 ring-1 ring-ink/20 sm:p-7">
             <SpecialtyArt kind={cur.kind} />
           </div>
           <ul class="mt-6 space-y-2.5 text-[17px]">
