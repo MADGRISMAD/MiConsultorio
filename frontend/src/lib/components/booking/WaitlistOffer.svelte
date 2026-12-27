@@ -55,7 +55,7 @@
   <div class="card-empty" role="status">{t('common.loading')}</div>
 {:else if !data}
   <section class="card px-6 py-9" role="alert">
-    <div class="grid h-12 w-12 place-items-center rounded-full bg-app-ink/8 text-app-muted"><Icon name="clock" size={24} /></div>
+    <Icon name="clock" size={34} class="text-app-muted" />
     <h1 class="display mt-4 text-3xl leading-tight">{t('waitlist.missingTitle')}</h1>
     <p class="mt-3 text-app-muted">{t('waitlist.missingText')}</p>
   </section>
@@ -67,21 +67,21 @@
 
   <section class="card page-in px-5 py-6 sm:px-8" aria-live="polite">
     {#if result === 'accepted' || data.status === 'booked'}
-      <div class="grid h-12 w-12 place-items-center rounded-full bg-app-accent/14 text-app-accent"><Icon name="check" size={26} /></div>
-      <h2 class="display mt-4 text-3xl leading-tight">{t('waitlist.bookedTitle')}</h2>
+      <Icon name="check" size={34} class="text-app-success" />
+      <h2 class="display mt-4 text-2xl leading-tight">{t('waitlist.bookedTitle')}</h2>
       <p class="mt-3 text-app-muted">{t('waitlist.bookedText')}</p>
     {:else if result === 'declined'}
-      <h2 class="display text-3xl leading-tight">{t('waitlist.declinedTitle')}</h2>
+      <h2 class="display text-2xl leading-tight">{t('waitlist.declinedTitle')}</h2>
       <p class="mt-3 text-app-muted">{t('waitlist.declinedText')}</p>
       <button type="button" class="btn-secondary mt-5" onclick={() => respond('leave')} disabled={act.phase === 'loading'}>{t('waitlist.leaveInstead')}</button>
     {:else if result === 'left' || data.status === 'cancelled'}
-      <h2 class="display text-3xl leading-tight">{t('waitlist.leftTitle')}</h2>
+      <h2 class="display text-2xl leading-tight">{t('waitlist.leftTitle')}</h2>
       <p class="mt-3 text-app-muted">{t('waitlist.leftText')}</p>
     {:else if data.status === 'expired'}
-      <h2 class="display text-3xl leading-tight">{t('waitlist.expiredTitle')}</h2>
+      <h2 class="display text-2xl leading-tight">{t('waitlist.expiredTitle')}</h2>
       <p class="mt-3 text-app-muted">{t('waitlist.expiredText')}</p>
     {:else if data.offer}
-      <h2 class="display text-3xl leading-tight">{t('waitlist.offerTitle')}</h2>
+      <h2 class="display text-2xl leading-tight">{t('waitlist.offerTitle')}</h2>
       <dl class="mt-5 grid gap-2 rounded-xl bg-app-elevated p-4 text-sm">
         <div><dt class="text-xs text-app-muted">{t('common.date')}</dt><dd class="font-semibold first-letter:uppercase">{fmtDay(data.offer.date)}</dd></div>
         <div><dt class="text-xs text-app-muted">{t('common.time')}</dt><dd class="font-semibold">{t('common.hourSuffix', { time: data.offer.start })}</dd></div>
@@ -97,7 +97,7 @@
         <button type="button" class="btn-secondary btn-lg" onclick={() => respond('decline')} disabled={act.phase === 'loading'}>{t('waitlist.decline')}</button>
       </div>
     {:else}
-      <h2 class="display text-3xl leading-tight">{data.expired ? t('waitlist.timeUpTitle') : t('waitlist.stillTitle', { name: data.name ? ', ' + data.name : '' })}</h2>
+      <h2 class="display text-2xl leading-tight">{data.expired ? t('waitlist.timeUpTitle') : t('waitlist.stillTitle', { name: data.name ? ', ' + data.name : '' })}</h2>
       <p class="mt-3 text-app-muted">
         {data.expired ? t('waitlist.timeUpText') : t('waitlist.stillText')}
       </p>

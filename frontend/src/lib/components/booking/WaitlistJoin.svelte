@@ -55,7 +55,7 @@
 
 <div class="mt-4 rounded-2xl border border-app-primary/25 bg-app-primary/6 p-4 sm:p-5" aria-live="polite">
   {#if done}
-    <p class="flex items-start gap-2 text-sm"><Icon name="check" size={18} class="mt-0.5 flex-none text-app-accent" /><span><strong>{t('waitlist.join.done')}</strong>{t('waitlist.join.doneText')}</span></p>
+    <p class="flex items-start gap-2 text-sm"><Icon name="check" size={18} class="mt-0.5 flex-none text-app-success" /><span><strong>{t('waitlist.join.done')}</strong>{t('waitlist.join.doneText')}</span></p>
   {:else if !open}
     <p class="text-sm font-medium">{t('waitlist.join.none')}</p>
     <p class="mt-1 text-sm text-app-muted">{t('waitlist.join.noneText')}</p>
