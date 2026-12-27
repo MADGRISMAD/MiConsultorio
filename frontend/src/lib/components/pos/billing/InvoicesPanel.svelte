@@ -126,14 +126,14 @@
 </PageHeader>
 
 {#if !canManage}
-  <div class="card">
+  <div>
     <EmptyState icon="receipt" title="Solicita la factura de una venta" text="Captura los datos fiscales de quien la pide. Quien administra la caja revisa la solicitud y emite la factura.">
       <button type="button" class="btn-primary min-h-12" onclick={openNew}><Icon name="plus" size={18} />Nueva solicitud</button>
     </EmptyState>
   </div>
 {:else}
-<p class="mb-5 flex items-start gap-2.5 rounded-xl bg-app-primary/10 px-3.5 py-3 text-sm text-app-primary">
-  <Icon name="info" size={18} />
+<p class="mb-6 flex max-w-[46rem] items-start gap-2.5 text-sm text-app-muted">
+  <Icon name="info" size={18} class="flex-none text-app-primary" />
     {#if stampEnabled}
     <span>Caresia guarda los datos fiscales de cada solicitud y puede <strong>timbrar el CFDI 4.0</strong> por ti. También puedes emitirla por tu cuenta y marcarla como emitida con su folio fiscal (UUID).</span>
   {:else}
@@ -150,7 +150,7 @@
 
 <Segmented scroll class="mb-4" label="Estado de la solicitud" value={tab} options={TABS.map((t) => ({ value: t.id, label: t.label }))} onselect={(v) => (tab = v)} />
 
-<div class="card overflow-hidden">
+<div class="border-t border-app-ink/14">
   {#if ld.loading && !rows.length}
     <LoadingRows />
   {:else if ld.error}
@@ -167,7 +167,7 @@
         </thead>
         <tbody class="divide-y divide-app-ink/10">
           {#each rows as i (i.id)}
-            <tr class="hover:bg-app-elevated/50">
+            <tr class="hover:bg-app-ink/[0.03]">
               <td class="td font-medium">#{i.folio}</td>
               <td class="td whitespace-nowrap text-app-muted">{dateShort(i.created_at)}</td>
               <td class="td font-mono text-[13px]">{i.rfc}</td>
