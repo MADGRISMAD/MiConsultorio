@@ -60,10 +60,7 @@
   <Nav home="/" />
 
   <main class="mx-auto max-w-6xl px-5 pb-28 pt-32 sm:px-8 sm:pt-40">
-    <p class="flex items-center gap-2 text-sm font-medium text-ink-soft">
-      <span class="h-1.5 w-1.5 rounded-full bg-signal"></span>Blog
-    </p>
-    <h1 class="mt-6 font-display text-[clamp(3rem,10vw,6.5rem)] font-normal leading-[0.92] tracking-[-0.035em]">
+    <h1 class="font-display text-[clamp(2.6rem,7vw,4.75rem)] font-normal leading-[1.02] tracking-[-0.02em]">
       Ideas para tu <span class="text-signal">consultorio.</span>
     </h1>
     <p class="mt-6 max-w-2xl text-lg leading-relaxed text-ink-soft [text-wrap:pretty]">{description}</p>

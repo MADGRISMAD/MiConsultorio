@@ -27,9 +27,6 @@
   href="/blog/{post.slug}"
   class="group relative flex h-full flex-col justify-between overflow-hidden rounded-xl border border-ink/10 bg-panel/70 p-6 transition-[border-color,transform,box-shadow] duration-300 ease-out-strong hover:border-ink/25 sm:p-8"
 >
-  {#if featured}
-    <span aria-hidden="true" class="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-signal/10 blur-3xl"></span>
-  {/if}
   <div class="relative">
     <p class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-medium text-ink-soft">
       <span class="text-signal">{post.category || 'Blog'}</span>
