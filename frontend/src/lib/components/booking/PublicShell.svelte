@@ -18,9 +18,8 @@
 
 <!-- Public pages (no session): brand frame only, no AppShell -->
 <div
-  class="app fixed inset-0 overflow-y-auto overflow-x-hidden px-4 py-6 sm:py-10"
+  class="app fixed inset-0 !bg-app-surface overflow-y-auto overflow-x-hidden px-4 py-6 sm:py-10"
   data-theme={theme.mode}
-  style="background-image: radial-gradient(ellipse 60% 420px at 50% 0%, rgb(var(--app-primary) / 0.1), transparent 75%); background-repeat: no-repeat"
 >
   <div class="mx-auto w-full {wide === 'xl' ? 'max-w-5xl' : wide ? 'max-w-2xl' : 'max-w-lg'}">
     <div class="mb-2 flex justify-end"><LanguageSwitch /></div>

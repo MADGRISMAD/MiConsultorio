@@ -243,8 +243,8 @@
 
 {#if done && done.deposit?.state === 'pending'}
   <section class="card page-in px-5 py-7 sm:px-8" aria-live="polite">
-    <div class="grid h-12 w-12 place-items-center rounded-full bg-app-warning/16 text-app-warning"><Icon name="wallet" size={26} /></div>
-    <h2 class="display mt-4 text-3xl leading-tight">{t('deposit.title')}</h2>
+    <Icon name="wallet" size={34} class="text-app-warning" />
+    <h2 class="display mt-4 text-2xl leading-tight">{t('deposit.title')}</h2>
     <p class="mt-3 text-app-muted">{t('deposit.text', { amount: fmtMoneyCents(done.deposit.cents) })}</p>
     <dl class="mt-5 grid gap-2 rounded-xl bg-app-elevated p-4 text-sm">
       <div><dt class="text-xs text-app-muted">{t('common.date')}</dt><dd class="font-semibold first-letter:uppercase">{fmtDay(done.date)}</dd></div>
@@ -257,8 +257,8 @@
   </section>
 {:else if done}
   <section class="card page-in px-5 py-7 sm:px-8" aria-live="polite">
-    <div class="grid h-12 w-12 place-items-center rounded-full bg-app-accent/14 text-app-accent"><Icon name="check" size={26} /></div>
-    <h2 class="display mt-4 text-3xl leading-tight">{done.pending_confirmation ? t('booking.doneRequested') : t('booking.doneBooked')}</h2>
+    <Icon name="check" size={34} class="text-app-success" />
+    <h2 class="display mt-4 text-2xl leading-tight">{done.pending_confirmation ? t('booking.doneRequested') : t('booking.doneBooked')}</h2>
     <p class="mt-3 text-app-muted">
       {#if done.pending_confirmation}{t('booking.doneRequestedText')}{:else}{t('booking.doneBookedText')}{/if}
     </p>
@@ -404,9 +404,9 @@
                 <label class="flex min-h-11 cursor-pointer items-center justify-between gap-3 rounded-xl border border-app-ink/12 px-3.5 py-2 text-sm has-[:checked]:border-app-primary has-[:checked]:bg-app-primary/8 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-app-primary/50">
                   <input type="radio" class="sr-only" name="svc" value={s.id} bind:group={serviceId} onchange={loadDay} />
                   <span>{s.name}{#if s.duration_minutes} <span class="text-app-muted">· {t('booking.minutes', { n: s.duration_minutes })}</span>{/if}
-                    {#if s.modality === 'videollamada'}<span class="ml-1 inline-flex items-center gap-1 rounded-full bg-app-primary/10 px-2 py-0.5 text-[11px] font-semibold text-app-primary"><Icon name="video" size={12} />{t('booking.videoOnly')}</span>{:else if s.modality === 'ambas' && !forPet}<span class="ml-1 inline-flex items-center gap-1 rounded-full bg-app-primary/10 px-2 py-0.5 text-[11px] font-semibold text-app-primary"><Icon name="video" size={12} />{t('booking.videoBoth')}</span>{/if}</span>
+                    {#if s.modality === 'videollamada'}<span class="ml-1 inline-flex items-center gap-1 rounded-md bg-app-primary/10 px-2 py-0.5 text-xs font-semibold text-app-primary"><Icon name="video" size={12} />{t('booking.videoOnly')}</span>{:else if s.modality === 'ambas' && !forPet}<span class="ml-1 inline-flex items-center gap-1 rounded-md bg-app-primary/10 px-2 py-0.5 text-xs font-semibold text-app-primary"><Icon name="video" size={12} />{t('booking.videoBoth')}</span>{/if}</span>
                   {#if s.price_cents !== undefined}<span class="font-mono text-xs text-app-muted">{fmtMoneyCents(s.price_cents)}</span>{/if}
-                  {#if s.deposit_cents}<span class="ml-1 rounded-full bg-app-warning/14 px-2 py-0.5 text-[11px] font-semibold text-app-ink">{t('deposit.badge', { amount: fmtMoneyCents(s.deposit_cents) })}</span>{/if}
+                  {#if s.deposit_cents}<span class="ml-1 rounded-md px-2 ring-1 ring-inset ring-app-warning/50 py-0.5 text-xs font-semibold text-app-ink">{t('deposit.badge', { amount: fmtMoneyCents(s.deposit_cents) })}</span>{/if}
                 </label>
               {/each}
             </div>
@@ -442,7 +442,7 @@
               <Alert>{dayOp.message}</Alert>
             {:else if day}
               {#if !anySlot}<p class="mb-3 rounded-xl bg-app-elevated px-4 py-3 text-sm text-app-muted">{t('booking.noneThatDay')}</p>{/if}
-              <p class="mb-2 text-xs font-semibold uppercase tracking-wide text-app-muted">{t('booking.specialists')}</p>
+              <p class="mb-2 text-xs font-semibold text-app-muted">{t('booking.specialists')}</p>
               <ul class="grid gap-3">
                 {#each day as p (p.id)}
                   <li class="rounded-xl border border-app-ink/10 p-3 {p.slots.length === 0 ? 'opacity-60' : ''}">

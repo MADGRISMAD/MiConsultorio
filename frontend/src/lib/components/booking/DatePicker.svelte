@@ -74,7 +74,7 @@
   </div>
   <div class="grid grid-cols-7 gap-1 text-center" role="grid" aria-label={t('datepicker.label')}>
     {#each DAYS as d}
-      <span class="py-1 font-mono text-[11px] uppercase text-app-muted" aria-hidden="true">{t(`datepicker.d${d}`)}</span>
+      <span class="py-1 font-mono text-xs uppercase text-app-muted" aria-hidden="true">{t(`datepicker.d${d}`)}</span>
     {/each}
     {#each cells as d}
       {#if d === null}

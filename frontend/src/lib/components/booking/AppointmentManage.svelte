@@ -81,7 +81,7 @@
   <div class="card-empty" role="status">{t('appt.loading')}</div>
 {:else if missing}
   <section class="card px-6 py-9">
-    <div class="grid h-12 w-12 place-items-center rounded-full bg-app-ink/8 text-app-muted"><Icon name="calendar" size={24} /></div>
+    <Icon name="calendar" size={34} class="text-app-muted" />
     <h1 class="display mt-4 text-3xl leading-tight">{t('appt.missingTitle')}</h1>
     <p class="mt-3 text-app-muted">{t('appt.missingText')}</p>
   </section>
@@ -100,14 +100,14 @@
     </div>
 
     <div class="mt-4 space-y-3" aria-live="polite">
-      {#if notice}<p class="flex items-start gap-2 rounded-xl bg-app-accent/10 px-3.5 py-3 text-sm font-medium text-app-accent" role="status"><Icon name="check" size={18} class="mt-px flex-none" />{notice}</p>{/if}
+      {#if notice}<p class="flex items-start gap-2 rounded-xl border border-app-success/50 px-3.5 py-3 text-sm font-medium text-app-success" role="status"><Icon name="check" size={18} class="mt-px flex-none" />{notice}</p>{/if}
       <OpError op={act} />
     </div>
 
     {#if appt.deposit}
       {@const d = appt.deposit}
       {#if appt.status === 'pending_payment' && d.pay_url}
-        <div class="mt-4 rounded-xl border border-app-warning/40 bg-app-warning/10 p-4">
+        <div class="mt-4 rounded-xl border border-app-warning/50 p-4">
           <p class="font-semibold">{t('deposit.title')}</p>
           <p class="mt-1 text-sm text-app-muted">{t('deposit.text', { amount: fmtMoneyCents(d.cents) })}</p>
           <a class="btn-primary btn-lg mt-3" href={d.pay_url}>{t('deposit.pay', { amount: fmtMoneyCents(d.cents) })}</a>
@@ -148,7 +148,7 @@
       {#if appt.can_cancel && !askCancel}
         <button class="btn-ghost btn-lg !text-app-danger" onclick={() => (askCancel = true)}>{t('appt.cancel')}</button>
       {:else if !appt.can_cancel && (appt.status === 'scheduled' || appt.status === 'confirmed') && !appt.past}
-        <p class="rounded-xl bg-app-warning/12 px-3.5 py-3 text-sm">{t('appt.tooLate', { hours: appt.cancel_min_hours, phone: appt.clinic.phone ? t('appt.tooLatePhone', { phone: appt.clinic.phone }) : '' })}</p>
+        <p class="rounded-xl border border-app-warning/50 px-3.5 py-3 text-sm">{t('appt.tooLate', { hours: appt.cancel_min_hours, phone: appt.clinic.phone ? t('appt.tooLatePhone', { phone: appt.clinic.phone }) : '' })}</p>
       {/if}
     </div>
 

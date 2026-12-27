@@ -18,7 +18,7 @@
 
 {#if fix}
   <section class="card mt-4 border border-app-primary/30 px-6 py-6" aria-live="polite">
-    <p class="text-xs font-semibold uppercase tracking-wide text-app-primary">Solo lo ves tú, porque tienes la sesión iniciada</p>
+    <p class="text-sm font-medium text-app-muted">Solo lo ves tú, porque tienes la sesión iniciada</p>
     <h2 class="display mt-2 text-2xl leading-tight">{fix.title}</h2>
     <p class="mt-2 text-app-muted">{fix.text}</p>
     <a href={fix.to} class="btn-primary mt-5 inline-flex items-center gap-2">{fix.action}<Icon name="arrow-right" size={16} /></a>
