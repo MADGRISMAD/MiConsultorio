@@ -277,7 +277,6 @@ html.lenis body {
   --r-xl: 0.5rem;
   --r-2xl: 0.625rem;
   --r-3xl: 0.75rem;
-  --font-mono: 'Instrument Sans Variable';
   color-scheme: light;
   accent-color: rgb(var(--app-primary)); /* casillas y radios nativos */
 }
@@ -313,6 +312,7 @@ html.lenis body {
 }
 /* folios, horas y códigos: misma letra, cifras alineadas */
 .app .font-mono {
+  font-family: 'Instrument Sans Variable', system-ui, sans-serif;
   font-variant-numeric: tabular-nums;
 }
 .app ::selection {
