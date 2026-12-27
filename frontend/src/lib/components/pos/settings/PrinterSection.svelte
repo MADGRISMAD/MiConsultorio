@@ -50,7 +50,7 @@
   }
 </script>
 
-<section class="card p-6">
+<section class="border-t border-app-ink/14 pb-3 pt-6">
   <h2 class="display text-2xl">Impresora de tickets</h2>
   <p class="mt-1 text-sm text-app-muted">Elige cómo se imprime en esta computadora. La opción se guarda para el negocio; la conexión a la impresora se hace en cada navegador o dispositivo.</p>
 

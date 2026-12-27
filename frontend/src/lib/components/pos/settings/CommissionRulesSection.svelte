@@ -108,7 +108,7 @@
   }
 </script>
 
-<section class="card p-6" aria-labelledby="{uid}-t">
+<section class="border-t border-app-ink/14 pb-3 pt-6" aria-labelledby="{uid}-t">
   <div class="flex flex-wrap items-start justify-between gap-3">
     <div>
       <h2 id="{uid}-t" class="display text-2xl">Comisiones</h2>
@@ -133,7 +133,7 @@
       <ul class="divide-y divide-app-ink/10 rounded-2xl ring-1 ring-inset ring-app-ink/10">
         {#each rules as r (r.id)}
           <li class="flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3 {r.active ? '' : 'opacity-60'}">
-            <span class="display w-20 text-2xl tabular-nums">{pctText(r.percent)}</span>
+            <span class="cifra w-20 text-2xl">{pctText(r.percent)}</span>
             <span class="min-w-0 flex-1 text-sm">
               <span class="block font-medium">{scope(r)}</span>
               <span class="block text-xs text-app-muted">{who(r)} · prioridad {priority(r).toLowerCase()}</span>

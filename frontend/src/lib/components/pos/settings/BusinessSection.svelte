@@ -5,7 +5,7 @@
   let { s = $bindable() }: { s: PosSettings } = $props();
 </script>
 
-<section class="card p-6">
+<section class="border-t border-app-ink/14 pb-3 pt-6">
   <h2 class="display text-2xl">Datos del negocio y fiscales</h2>
   <p class="mt-1 text-sm text-app-muted">Aparecen en el ticket y se usan como tus datos fiscales.</p>
   <div class="mt-5 grid gap-4 sm:grid-cols-2">

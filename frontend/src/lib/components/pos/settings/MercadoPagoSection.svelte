@@ -64,7 +64,7 @@
   const modeLabel = (m: string) => (m === 'PDV' ? 'Modo PDV' : m === 'STANDALONE' ? 'Modo independiente' : m || 'Modo desconocido');
 </script>
 
-<section class="card p-6">
+<section class="border-t border-app-ink/14 pb-3 pt-6">
   <div class="flex flex-wrap items-center justify-between gap-2">
     <h2 class="display text-2xl">Mercado Pago (cobros con tarjeta)</h2>
     {#if providers.point_connected}<Pill tone="ok">Conectada</Pill>{:else if providers.point_available}<Pill>Sin conectar</Pill>{:else}<Pill tone="warn">No disponible</Pill>{/if}
@@ -97,7 +97,7 @@
         <button type="button" class="icon-btn" aria-label="Actualizar terminales" onclick={load}><Icon name="refresh" size={18} /></button>
       </div>
       {#if ready}
-        <p class="mt-2 flex items-start gap-2 text-sm {ready.ok ? 'text-app-accent' : 'text-app-muted'}">
+        <p class="mt-2 flex items-start gap-2 text-sm {ready.ok ? 'text-app-success' : 'text-app-muted'}">
           <Icon name={ready.ok ? 'check' : 'info'} size={18} class="mt-px flex-none" />
           <span>{ready.ok ? `Lista para cobrar${ready.terminal_label ? ` en ${ready.terminal_label}` : ''}.` : ready.message}</span>
         </p>

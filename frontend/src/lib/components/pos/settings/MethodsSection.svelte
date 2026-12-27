@@ -18,7 +18,7 @@
   }
 </script>
 
-<section class="card p-6">
+<section class="border-t border-app-ink/14 pb-3 pt-6">
   <h2 class="display text-2xl">Métodos de pago</h2>
   <p class="mt-1 text-sm text-app-muted">Los que estén activos aparecerán al cobrar. Debe haber al menos uno.</p>
   <ul class="mt-4 divide-y divide-app-ink/10">

@@ -5,7 +5,7 @@
   let { s = $bindable() }: { s: PosSettings } = $props();
 </script>
 
-<section class="card p-6">
+<section class="border-t border-app-ink/14 pb-3 pt-6">
   <h2 class="display text-2xl">Reglas de venta</h2>
   <div class="mt-5 grid gap-4 sm:grid-cols-2">
     <div>

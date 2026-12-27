@@ -32,7 +32,7 @@
   const html = $derived(ticketHtml(sample, $state.snapshot(s) as PosSettings));
 </script>
 
-<section class="card p-6">
+<section class="border-t border-app-ink/14 pb-3 pt-6">
   <h2 class="display text-2xl">Ticket</h2>
   <p class="mt-1 text-sm text-app-muted">Así se verá el ticket que entregas al paciente. La vista previa se actualiza mientras escribes.</p>
   <div class="mt-5 grid gap-6 lg:grid-cols-[1fr_20rem]">
