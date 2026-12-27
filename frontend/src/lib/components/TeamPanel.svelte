@@ -128,10 +128,10 @@
 </PageHeader>
 
 {#if seats}
-  <section class="card mb-4 p-5 sm:p-6" aria-label="Lugares del plan">
+  <section class="mb-9 border-t border-app-ink/14 pt-6" aria-label="Lugares del plan">
     <h2 class="display text-2xl">Plan {seats.plan_name}</h2>
     <p class="text-sm text-app-muted">{seats.used_users} {seats.used_users === 1 ? 'persona entra' : 'personas entran'} a la app. Las cuentas de administración no cuentan para el límite.{#if !session.cobros} Las cuentas de caja se usan en la sección de Cobros, que viene con el plan Crecimiento.{/if}</p>
-    <div class="mt-4 grid gap-4 sm:grid-cols-3">
+    <div class="mt-4 grid gap-x-10 gap-y-5 sm:grid-cols-3">
       {#each [{ label: 'Especialistas', used: seats.used_doctors, max: seats.max_doctors }, { label: 'Recepcionistas', used: seats.used_reception, max: seats.max_reception }, { label: 'Cajeros', used: seats.used_cashiers, max: seats.max_cashiers }].filter((x) => x.max !== 0) as r}
         <div>
           <p class="flex items-baseline justify-between text-sm"><span class="font-medium">{r.label}</span><strong class="font-mono">{r.max === null ? `${r.used} · sin límite` : `${r.used} de ${r.max}`}</strong></p>
@@ -147,16 +147,16 @@
   </section>
 {/if}
 
-<section class="card overflow-hidden">
+<section class="border-y border-app-ink/14">
   {#if ld.loading}
     <LoadingRows />
   {:else if ld.error}
     <Alert class="m-5">{ld.error}</Alert>
   {:else}
-    <ul class="divide-y divide-app-ink/8">
+    <ul class="divide-y divide-app-ink/12">
       {#each active as p (p.id)}
         {@const self = p.id === me}
-        <li class="flex flex-wrap items-center gap-x-4 gap-y-3 px-5 py-4">
+        <li class="flex flex-wrap items-center gap-x-4 gap-y-3 py-4">
           <Avatar name={p.name} size={44} />
           <div class="min-w-0 flex-1 basis-48">
             <p class="flex flex-wrap items-center gap-2 font-semibold">
@@ -197,10 +197,10 @@
     </ul>
 
     {#if inactive.length}
-      <div class="border-t border-app-ink/10 bg-app-elevated px-5 py-2.5"><p class="section-title">Desactivadas</p></div>
-      <ul class="divide-y divide-app-ink/8">
+      <div class="border-t border-app-ink/14 pb-1 pt-5"><p class="section-title">Desactivadas</p></div>
+      <ul class="divide-y divide-app-ink/12">
         {#each inactive as p (p.id)}
-          <li class="flex flex-wrap items-center gap-x-4 gap-y-3 px-5 py-4 opacity-75">
+          <li class="flex flex-wrap items-center gap-x-4 gap-y-3 py-4 opacity-75">
             <Avatar name={p.name} size={44} />
             <div class="min-w-0 flex-1 basis-48">
               <p class="truncate font-semibold">{p.name}</p>
@@ -213,29 +213,29 @@
       </ul>
     {/if}
 
-    <p class="border-t border-app-ink/10 px-5 py-4 text-sm text-app-muted">
+    <p class="border-t border-app-ink/14 py-4 text-sm text-app-muted">
       Si alguien se va, desactívalo: deja de poder entrar al instante, aunque tenga la sesión abierta, y libera su lugar en el plan. Al cambiar un rol o una contraseña, la persona vuelve a iniciar sesión. Siempre debe quedar al menos un administrador activo.
     </p>
   {/if}
 </section>
 
-<section class="card mt-4 overflow-hidden" aria-label="Qué puede hacer cada rol">
-  <div class="px-5 pb-2 pt-5"><h2 class="display text-2xl">Qué puede hacer cada rol</h2></div>
+<section class="mt-10" aria-label="Qué puede hacer cada rol">
+  <div class="pb-2"><h2 class="display text-2xl">Qué puede hacer cada rol</h2></div>
   <div class="relative overflow-x-auto">
-    <table class="w-full min-w-[34rem] text-sm">
+    <table class="w-full min-w-[34rem] text-[15px]">
       <thead>
         <tr class="border-b border-app-ink/10">
           <th class="th">Acción</th>
           {#each CLINIC_ROLES as r}<th class="th text-center">{ROLES[r].short}</th>{/each}
         </tr>
       </thead>
-      <tbody class="divide-y divide-app-ink/8">
+      <tbody class="divide-y divide-app-ink/12">
         {#each CAPABILITY_ROWS as [label, perm]}
           <tr>
             <td class="td">{label}</td>
             {#each CLINIC_ROLES as r}
               <td class="td text-center">
-                {#if ROLE_PERMISSIONS[r].includes(perm)}<Icon name="check" size={18} stroke={2.4} class="mx-auto text-app-accent" /><span class="sr-only">Sí</span>{:else}<span class="text-app-muted/50" aria-label="No">—</span>{/if}
+                {#if ROLE_PERMISSIONS[r].includes(perm)}<Icon name="check" size={18} stroke={2.4} class="mx-auto text-app-success" /><span class="sr-only">Sí</span>{:else}<span class="text-app-muted/50" aria-label="No">—</span>{/if}
               </td>
             {/each}
           </tr>
@@ -272,7 +272,7 @@
       <div class="grid gap-2">
         {#each rolesOffered as r}
           <label class="flex cursor-pointer items-start gap-3 rounded-xl border p-3 transition {form.role === r ? 'border-app-primary bg-app-primary/8' : 'border-app-ink/10 hover:border-app-ink/25'}">
-            <input type="radio" name="role" class="mt-1 accent-[rgb(var(--app-primary))]" value={r} bind:group={form.role} />
+            <input type="radio" name="role" class="mt-1" value={r} bind:group={form.role} />
             <span>
               <span class="block text-sm font-semibold">{ROLES[r].label}</span>
               <span class="block text-xs text-app-muted">{ROLES[r].about}</span>
