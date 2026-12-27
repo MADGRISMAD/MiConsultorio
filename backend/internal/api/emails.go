@@ -56,7 +56,7 @@ func layout(title, bodyHTML string) string {
 	return `<!doctype html><html lang="es"><body style="margin:0;background:#f4f8fb;font-family:Segoe UI,Helvetica,Arial,sans-serif;color:#0b2540">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f8fb;padding:24px 12px"><tr><td align="center">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#ffffff;border-radius:16px;padding:32px">
-<tr><td style="font-size:20px;font-weight:700;letter-spacing:-0.01em;color:#1673d1;padding-bottom:18px">Caresia</td></tr>
+<tr><td style="font-size:20px;font-weight:700;letter-spacing:-0.01em;color:#184e8c;padding-bottom:18px">Caresia</td></tr>
 <tr><td style="font-size:22px;font-weight:600;padding-bottom:12px">` + esc(title) + `</td></tr>
 <tr><td style="font-size:15px;line-height:1.55;color:#33475b">` + bodyHTML + `</td></tr>
 </table>

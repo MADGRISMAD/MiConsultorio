@@ -200,7 +200,7 @@ const patientGreetingSQL = `CASE WHEN p.subject = 'animal' THEN coalesce(nullif(
 		       CASE WHEN p.subject = 'animal' THEN ap.names ELSE '' END`
 
 func smallLink(href, label string) string {
-	return `<a href="` + esc(href) + `" style="color:#1673d1;text-decoration:underline">` + esc(label) + `</a>`
+	return `<a href="` + esc(href) + `" style="color:#184e8c;text-decoration:underline">` + esc(label) + `</a>`
 }
 
 // attendRow asks the patient the one question of the reminder: will you come? Not answering changes nothing.
