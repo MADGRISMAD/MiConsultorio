@@ -36,10 +36,10 @@
   {:else if items.length === 0}
     <EmptyState icon="activity" title="Sin actividad todavía" text="Aquí aparecerán los cambios de planes, pagos, cuentas y equipo." />
   {:else}
-    <ul class="divide-y divide-app-ink/8">
+    <ul class="divide-y divide-app-ink/12">
       {#each items as a (a.id)}
         <li class="flex items-start gap-3 px-5 py-3.5">
-          <span class="mt-0.5 grid h-9 w-9 flex-none place-items-center rounded-full bg-app-primary/10 text-app-primary"><Icon name={iconFor(a.type)} size={17} /></span>
+          <span class="mt-0.5 flex-none text-app-primary"><Icon name={iconFor(a.type)} size={20} /></span>
           <div class="min-w-0 flex-1">
             <p class="text-sm">{a.message}</p>
             <p class="mt-0.5 text-xs text-app-muted">
