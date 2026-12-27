@@ -1,6 +1,7 @@
 <script lang="ts">
   import Segmented from '$lib/components/ui/Segmented.svelte';
   import Alert from '$lib/components/ui/Alert.svelte';
+  import Avatar from '$lib/components/ui/Avatar.svelte';
   import { onMount } from 'svelte';
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
@@ -163,10 +164,10 @@
   {/snippet}
 </PageHeader>
 
-<div class="mb-4 flex flex-wrap items-center gap-3">
-  <div class="relative w-full max-w-md" role="search">
+<div class="mb-5 flex flex-wrap items-center gap-3">
+  <div class="relative w-full min-w-0 lg:w-auto lg:flex-1" role="search">
     <Icon name="search" size={18} class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-app-muted" />
-    <input type="search" class="field pl-10" placeholder="Buscar por nombre, CURP, teléfono o número…" aria-label="Buscar pacientes" autocomplete="off" bind:value={search} />
+    <input type="search" class="field min-h-12 pl-10" placeholder="Buscar por nombre, CURP, teléfono o número…" aria-label="Buscar pacientes" autocomplete="off" bind:value={search} />
   </div>
   {#if animals && tab !== 'pendientes'}
     <Segmented label="Cómo ver la lista" value={view} options={[{ value: 'owner', label: 'Por propietario' }, { value: 'patient', label: 'Por mascota' }]} onselect={setView} />
@@ -174,7 +175,7 @@
   <Segmented label="Filtrar expedientes" value={tab} options={TABS.map((t) => ({ value: t.id, label: t.label }))} onselect={(id) => setTab(TABS.find((t) => t.id === id)!.param)} />
 </div>
 
-<div class="card overflow-hidden" aria-busy={loading}>
+<div class="border-t border-app-ink/14" aria-busy={loading}>
   {#if loading && items.length === 0 && groups.length === 0}
     <LoadingRows />
   {:else if loadError}
@@ -185,29 +186,29 @@
     </EmptyState>
   {:else}
     {#if byOwner && (groups.length > 0 || orphans.length > 0)}
-      <ul class="divide-y divide-app-ink/8 {loading ? 'opacity-60' : ''}" aria-label="Propietarios y sus mascotas">
+      <ul class="divide-y divide-app-ink/12 {loading ? 'opacity-60' : ''}" aria-label="Propietarios y sus mascotas">
         {#each groups as g (g.owner.id)}
-          <li class="px-4 py-4">
-            <div class="flex flex-wrap items-start justify-between gap-2">
+          <li class="grid gap-x-10 gap-y-3 py-5 lg:grid-cols-[19rem_minmax(0,1fr)]">
+            <div>
               <div class="min-w-0">
-                <p class="flex items-center gap-2 font-semibold"><Icon name="user" size={17} class="flex-none text-app-primary" /><span class="truncate">{g.owner.name}</span></p>
+                <p class="truncate text-lg font-semibold leading-snug">{g.owner.name}</p>
                 <p class="mt-0.5 text-sm text-app-muted">{[g.owner.phone, g.owner.email].filter(Boolean).join(' · ') || 'Sin datos de contacto'} · {g.pets.length === 1 ? '1 mascota' : `${g.pets.length} mascotas`}</p>
               </div>
               {#if canEditOwner && tab === 'activos'}
-                <div class="flex gap-1.5">
-                  <button type="button" class="btn-ghost !min-h-9 px-3 text-sm" onclick={() => (editingOwner = g.owner)}><Icon name="edit" size={15} />Datos del propietario</button>
-                  {#if canCreate}<a href="/pacientes/nuevo?propietario={encodeURIComponent(g.owner.id)}" class="btn-secondary !min-h-9 px-3 text-sm"><Icon name="plus" size={15} stroke={2.2} />Mascota</a>{/if}
+                <div class="mt-2 flex flex-wrap gap-1.5">
+                  <button type="button" class="btn-ghost -ml-3 !px-3" onclick={() => (editingOwner = g.owner)}><Icon name="edit" size={15} />Datos del propietario</button>
+                  {#if canCreate}<a href="/pacientes/nuevo?propietario={encodeURIComponent(g.owner.id)}" class="btn-secondary !px-3"><Icon name="plus" size={15} stroke={2.2} />Mascota</a>{/if}
                 </div>
               {/if}
             </div>
-            <ul class="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+            <ul class="grid content-start gap-x-8 sm:grid-cols-2">
               {#each g.pets as pet (pet.id)}
                 <li class="relative">
-                  <a href={petHref(pet.id)} class="flex items-center gap-3 rounded-xl border py-2.5 pl-3 {canArchive ? 'pr-11' : 'pr-3'} transition hover:bg-app-ink/[0.04] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-app-primary/20 {search.trim() && !pet.matched ? 'border-app-ink/8 opacity-60' : 'border-app-ink/12'}">
-                    <span class="grid h-9 w-9 flex-none place-items-center rounded-full bg-app-primary/12 text-app-primary"><Icon name="paw" size={17} /></span>
+                  <a href={petHref(pet.id)} class="flex items-center gap-3 rounded-md py-2 {canArchive ? 'pr-11' : ''} transition-colors hover:text-app-primary {search.trim() && !pet.matched ? 'opacity-60' : ''}">
+                    <Icon name="paw" size={20} class="flex-none text-app-primary" />
                     <span class="min-w-0">
                       <span class="flex items-center gap-2"><span class="truncate font-semibold">{pet.names}</span>{#if pet.species}<span class="pill pill-info flex-none">{pet.species}</span>{/if}</span>
-                      <span class="block truncate text-xs text-app-muted"><span class="font-mono">#{pet.file_number}</span> · {pet.last_visit ? `visita ${ago(pet.last_visit)}` : 'Sin consultas'}</span>
+                      <span class="block truncate text-sm text-app-muted">No. {pet.file_number} · {pet.last_visit ? `visita ${ago(pet.last_visit)}` : 'Sin consultas'}</span>
                     </span>
                   </a>
                   {#if canArchive}<span class="absolute right-1.5 top-1/2 -translate-y-1/2">{@render archiveBtn(pet.id, pet.names)}</span>{/if}
@@ -217,18 +218,18 @@
           </li>
         {/each}
         {#if orphans.length > 0}
-          <li class="px-4 py-4">
-            <p class="font-semibold">Mascotas sin propietario registrado</p>
+          <li class="py-5">
+            <p class="text-lg font-semibold">Mascotas sin propietario registrado</p>
             <ul class="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
               {#each orphans as pet (pet.id)}
-                <li class="relative"><a href={petHref(pet.id)} class="flex items-center gap-3 rounded-xl border border-app-ink/12 py-2.5 pl-3 hover:bg-app-ink/[0.04] {canArchive ? 'pr-11' : 'pr-3'}"><Icon name="paw" size={17} class="text-app-primary" /><span class="font-semibold">{pet.names}</span> <span class="font-mono text-xs text-app-muted">#{pet.file_number}</span></a>{#if canArchive}<span class="absolute right-1.5 top-1/2 -translate-y-1/2">{@render archiveBtn(pet.id, pet.names)}</span>{/if}</li>
+                <li class="relative"><a href={petHref(pet.id)} class="flex items-center gap-3 py-2 hover:text-app-primary {canArchive ? 'pr-11' : 'pr-3'}"><Icon name="paw" size={17} class="text-app-primary" /><span class="font-semibold">{pet.names}</span> <span class="font-mono text-xs text-app-muted">#{pet.file_number}</span></a>{#if canArchive}<span class="absolute right-1.5 top-1/2 -translate-y-1/2">{@render archiveBtn(pet.id, pet.names)}</span>{/if}</li>
               {/each}
             </ul>
           </li>
         {/if}
       </ul>
     {/if}
-    {#if rows.length > 0 && byOwner && (groups.length > 0 || orphans.length > 0)}<p class="section-title border-t border-app-ink/10 px-4 pb-1 pt-4">Personas</p>{/if}
+    {#if rows.length > 0 && byOwner && (groups.length > 0 || orphans.length > 0)}<p class="display border-t border-app-ink/14 pb-3 pt-7 text-2xl">Personas</p>{/if}
     {#if rows.length > 0}
     <!-- tablet and desktop -->
     <div class="hidden overflow-x-auto md:block {loading ? 'opacity-60' : ''}">
@@ -236,7 +237,7 @@
         <caption class="sr-only">Lista de pacientes</caption>
         <thead class="border-b border-app-ink/10 bg-app-surface">
           <tr>
-            <th class="th w-16">#</th>
+            <th class="th w-20">No.</th>
             <th class="th">Paciente</th>
             <th class="th">Edad</th>
             <th class="th">Teléfono</th>
@@ -244,16 +245,16 @@
             {#if canArchive}<th class="th w-12"><span class="sr-only">Acciones</span></th>{/if}
           </tr>
         </thead>
-        <tbody class="divide-y divide-app-ink/8">
+        <tbody class="divide-y divide-app-ink/12 border-b border-app-ink/12">
           {#each rows as p (p.id)}
             <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions -->
             <tr class="cursor-pointer transition hover:bg-app-ink/[0.03]" onclick={(e) => openRow(e, p)}>
-              <td class="td font-mono text-xs text-app-muted">{p.file_number}</td>
+              <td class="td tabular-nums text-app-muted">{p.file_number}</td>
               <td class="td">
-                <a href={href(p)} class="flex items-center gap-3 rounded-lg outline-none focus-visible:ring-4 focus-visible:ring-app-primary/20">
-                  <span class="grid h-9 w-9 flex-none place-items-center rounded-full bg-app-primary/12 text-app-primary"><Icon name={p.subject === 'animal' ? 'paw' : 'user'} size={17} /></span>
+                <a href={href(p)} class="flex items-center gap-3 rounded-md">
+                  {#if p.subject === 'animal'}<span class="grid h-9 w-9 flex-none place-items-center text-app-primary"><Icon name="paw" size={20} /></span>{:else}<Avatar name={fullName(p)} size={36} />{/if}
                   <span class="min-w-0">
-                    <span class="flex items-center gap-2"><span class="font-semibold">{fullName(p)}</span>{#if p.subject === 'animal' && p.species}<span class="pill pill-info flex-none">{p.species}</span>{/if}</span>
+                    <span class="flex items-center gap-2"><span class="text-[15px] font-semibold">{fullName(p)}</span>{#if p.subject === 'animal' && p.species}<span class="pill pill-info flex-none">{p.species}</span>{/if}</span>
                     {#if p.subject === 'animal'}<span class="block text-xs text-app-muted">{[p.guardian_name ? `dueño: ${p.guardian_name}` : '', p.guardian_phone].filter(Boolean).join(' · ')}</span>{/if}
                     {#if p.incomplete || p.no_privacy_notice || p.archived_at}<span class="mt-1 flex flex-wrap gap-1.5">{@render pills(p)}</span>{/if}
                   </span>
@@ -270,15 +271,15 @@
     </div>
 
     <!-- phones -->
-    <ul class="divide-y divide-app-ink/8 md:hidden {loading ? 'opacity-60' : ''}">
+    <ul class="divide-y divide-app-ink/12 md:hidden {loading ? 'opacity-60' : ''}">
       {#each rows as p (p.id)}
         <li class="flex items-center">
-          <a href={href(p)} class="flex min-w-0 flex-1 items-start gap-3 px-4 py-3.5 transition hover:bg-app-ink/[0.03] focus-visible:bg-app-ink/[0.04] focus-visible:outline-none">
-            <span class="grid h-10 w-10 flex-none place-items-center rounded-full bg-app-primary/12 text-app-primary"><Icon name={p.subject === 'animal' ? 'paw' : 'user'} size={18} /></span>
+          <a href={href(p)} class="flex min-w-0 flex-1 items-start gap-3 py-3.5 transition-colors hover:bg-app-ink/[0.03] ">
+            {#if p.subject === 'animal'}<span class="grid h-10 w-10 flex-none place-items-center text-app-primary"><Icon name="paw" size={22} /></span>{:else}<Avatar name={fullName(p)} size={40} />{/if}
             <span class="min-w-0 flex-1">
-              <span class="flex flex-wrap items-center gap-x-2 gap-y-1 font-semibold">{fullName(p)} <span class="font-mono text-xs font-normal text-app-muted">#{p.file_number}</span>{#if p.subject === 'animal' && p.species}<span class="pill pill-info">{p.species}</span>{/if}</span>
+              <span class="flex flex-wrap items-center gap-x-2 gap-y-1 font-semibold">{fullName(p)} <span class="text-sm font-normal tabular-nums text-app-muted">No. {p.file_number}</span>{#if p.subject === 'animal' && p.species}<span class="pill pill-info">{p.species}</span>{/if}</span>
               <span class="block text-sm text-app-muted">{subtitle(p, false) || 'Sin edad registrada'}</span>
-              <span class="mt-0.5 block text-xs text-app-muted">{p.phone || 'Sin teléfono'} · {lastVisit(p)}</span>
+              <span class="block text-sm text-app-muted">{p.phone || 'Sin teléfono'} · {lastVisit(p)}</span>
               {#if p.incomplete || p.no_privacy_notice || p.archived_at}<span class="mt-1.5 flex flex-wrap gap-1.5">{@render pills(p)}</span>{/if}
             </span>
             <Icon name="arrow-right" size={18} class="mt-2.5 flex-none text-app-muted" />
@@ -311,4 +312,4 @@
 
 <OwnerEditModal owner={editingOwner} onclose={() => (editingOwner = null)} onchanged={() => reloadKey++} />
 
-<p class="mt-4 text-xs text-app-muted">Los expedientes no se borran: se archivan y se conservan al menos 5 años (NOM-004-SSA3-2012).</p>
+<p class="mt-5 text-[13px] text-app-muted">Los expedientes no se borran: se archivan y se conservan al menos 5 años (NOM-004-SSA3-2012).</p>
