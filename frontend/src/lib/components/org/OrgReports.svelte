@@ -90,12 +90,12 @@
 {#if error}<Alert class="mb-4">{error}</Alert>{/if}
 
 {#if loading && !report}
-  <div class="card"><LoadingRows /></div>
+  <div><LoadingRows /></div>
 {:else if report && selected}
   <div class="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-4 transition-opacity {loading ? 'opacity-60' : ''}" aria-busy={loading}>
-    <div class="grid grid-cols-2 gap-3 lg:grid-cols-3 xl:grid-cols-6">
+    <div class="cifras">
       {#each cards as k}
-        <div class="card p-4">
+        <div>
           <p class="section-title">{k.label}</p>
           <p class="display mt-1.5 text-[1.5rem] leading-tight">{k.value}</p>
           <p class="mt-0.5 text-xs text-app-muted">{k.sub}</p>
@@ -108,8 +108,8 @@
     {/if}
 
     {#if shown.length > 1 || !branch}
-      <section class="card p-5">
-        <h2 class="display text-2xl">Comparativo entre sucursales</h2>
+      <section>
+        <h2 class="display border-b border-app-ink/14 pb-2.5 text-2xl">Comparativo entre sucursales</h2>
         <div class="mt-4 grid gap-8 md:grid-cols-2">
           {#if salesOn}
             <div>
@@ -142,8 +142,8 @@
     {/if}
 
     <div class="grid gap-4 lg:grid-cols-2">
-      <section class="card p-5">
-        <h2 class="display text-2xl">{salesOn ? 'Ventas por día' : 'Citas por día'}</h2>
+      <section>
+        <h2 class="display border-b border-app-ink/14 pb-2.5 text-2xl">{salesOn ? 'Ventas por día' : 'Citas por día'}</h2>
         <p class="text-xs text-app-muted">Toda la organización</p>
         <div class="mt-3">
           {#if report.daily.length > 1}
@@ -156,8 +156,8 @@
           {/if}
         </div>
       </section>
-      <section class="card p-5">
-        <h2 class="display text-2xl">Citas por estado</h2>
+      <section>
+        <h2 class="display border-b border-app-ink/14 pb-2.5 text-2xl">Citas por estado</h2>
         <p class="text-xs text-app-muted">{branch ? selected.name : 'Todas las sucursales'}</p>
         <div class="mt-3">
           {#if slices.length}<Donut {slices} ariaLabel="Citas por estado" />{:else}<p class="text-sm text-app-muted">Sin citas en este periodo.</p>{/if}
@@ -206,5 +206,5 @@
     </section>
   </div>
 {:else if !loading}
-  <div class="card"><EmptyState icon="chart" title="Sin datos" text="No hay datos para esta sucursal en el periodo." /></div>
+  <div><EmptyState icon="chart" title="Sin datos" text="No hay datos para esta sucursal en el periodo." /></div>
 {/if}

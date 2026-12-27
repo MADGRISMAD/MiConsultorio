@@ -69,9 +69,9 @@
   {#if load.error}
     <Alert>{load.error}</Alert>
   {:else if !ov}
-    <div class="card"><LoadingRows /></div>
+    <div><LoadingRows /></div>
   {:else if !ov.organization}
-    <div class="card mx-auto max-w-xl">
+    <div class="mx-auto max-w-xl">
       {#if ov.can_create}
         <EmptyState icon="building" title="Aún solo tienes un consultorio" text="Crea una sucursal para manejar varios consultorios con el mismo usuario y ver sus reportes consolidados. Tu plan {ov.plan_name} permite {ov.branch_limit} {ov.branch_limit === 1 ? 'sucursal' : 'sucursales'}, contando la matriz.">
           {#if ov.branch_limit > 1}
@@ -90,13 +90,13 @@
       <p class="text-sm text-app-muted" role="status">{ov.active_branches} de {ov.branch_limit} sucursales en servicio · plan {ov.plan_name}</p>
     </div>
     <OpError op={act} class="mb-3" />
-    <ul class="mb-8 grid gap-3 sm:grid-cols-2 xl:grid-cols-3" aria-label="Sucursales">
+    <ul class="mb-12 border-t border-app-ink/14" aria-label="Sucursales">
       {#each ov.branches as b (b.id)}
-        <li class="card flex flex-col gap-3 p-4 {b.suspended ? 'opacity-70' : ''}">
-          <div class="flex items-start justify-between gap-2">
+        <li class="flex flex-wrap items-center gap-x-8 gap-y-3 border-b border-app-ink/14 py-5 {b.suspended ? 'opacity-70' : ''}">
+          <div class="flex min-w-0 flex-1 basis-72 items-start gap-4">
             <div class="min-w-0">
-              <p class="truncate font-semibold">{b.name}</p>
-              <p class="text-xs text-app-muted">{CLINIC_KINDS[b.kind as keyof typeof CLINIC_KINDS]?.label ?? b.kind}{b.address ? ` · ${b.address}` : ''}</p>
+              <p class="truncate text-lg font-semibold leading-snug">{b.name}</p>
+              <p class="text-sm text-app-muted">{CLINIC_KINDS[b.kind as keyof typeof CLINIC_KINDS]?.label ?? b.kind}{b.address ? ` · ${b.address}` : ''}</p>
             </div>
             <div class="flex flex-none flex-wrap justify-end gap-1">
               {#if b.is_matrix}<Pill tone="info">Matriz</Pill>{/if}
@@ -104,14 +104,14 @@
               {#if b.suspended}<Pill tone="bad">{b.suspended_by === 'license' ? 'Sin licencia' : 'De baja'}</Pill>{/if}
             </div>
           </div>
-          <p class="text-xs text-app-muted">{b.people} {b.people === 1 ? 'persona' : 'personas'} en el equipo</p>
-          <div class="mt-auto flex flex-wrap gap-2">
+          <p class="text-sm text-app-muted">{b.people} {b.people === 1 ? 'persona' : 'personas'} en el equipo</p>
+          <div class="flex flex-wrap items-center gap-2">
             {#if !b.suspended && !b.current}
               <button type="button" class="btn-primary" disabled={act.phase === 'loading'} onclick={() => enter(b)}><Icon name="arrow-right" size={18} />Entrar</button>
             {/if}
             {#if !b.is_matrix && !b.current}
               {#if b.suspended_by === 'license'}
-                <p class="text-xs text-app-muted">Tu plan ya no incluye sucursales. Se reactivará sola al contratar un plan con sucursales.</p>
+                <p class="text-sm text-app-muted">Tu plan ya no incluye sucursales. Se reactivará sola al contratar un plan con sucursales.</p>
               {:else if b.suspended}
                 <button type="button" class="btn-secondary" onclick={() => (toggle = { b, off: false })}><Icon name="refresh" size={18} />Reactivar</button>
               {:else}
@@ -124,7 +124,7 @@
     </ul>
 
     <div class="mb-5 flex flex-wrap items-end justify-between gap-3">
-      <h2 class="display text-3xl">Reportes consolidados</h2>
+      <h2 class="display text-2xl">Reportes consolidados</h2>
       <div>
         <label class="label" for="org-branch">Sucursal</label>
         <select id="org-branch" class="field w-auto min-w-[14rem]" bind:value={branch}>
