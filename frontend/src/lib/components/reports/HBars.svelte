@@ -18,7 +18,7 @@
   {#each rows as r, i (i)}
     <li>
       <div class="flex justify-between gap-3 text-sm"><span class="min-w-0 truncate">{r.label}{#if r.sub} <span class="text-app-muted">· {r.sub}</span>{/if}</span><span class="shrink-0 font-medium">{r.text ?? r.value}</span></div>
-      <div class="mt-1.5 h-2 overflow-hidden rounded-full bg-app-ink/8"><div class="h-full rounded-full {tone === 'warning' ? 'bg-app-warning' : 'bg-app-accent'}" style="width: {(r.value / max) * 100}%"></div></div>
+      <div class="mt-1.5 h-2 overflow-hidden rounded-full bg-app-ink/8"><div class="h-full rounded-full {tone === 'warning' ? 'bg-app-warning' : 'bg-app-primary'}" style="width: {(r.value / max) * 100}%"></div></div>
     </li>
   {/each}
 </ul>

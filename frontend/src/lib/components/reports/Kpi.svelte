@@ -23,9 +23,9 @@
   const arrow = $derived(!delta || Math.abs(delta.diff) < 0.05 ? '→' : delta.diff > 0 ? '↑' : '↓');
 </script>
 
-<div class="card p-4">
-  <p class="text-xs text-app-muted">{label}</p>
-  <p class="display mt-1 text-3xl">{value}</p>
-  {#if delta}<p class="mt-1 text-xs {tone}"><span aria-hidden="true">{arrow}</span> {delta.text} <span class="text-app-muted">vs. periodo anterior</span></p>{/if}
-  {#if hint}<p class="mt-1 text-xs text-app-muted">{hint}</p>{/if}
+<div>
+  <p class="section-title">{label}</p>
+  <p class="cifra mt-1 text-2xl">{value}</p>
+  {#if delta}<p class="mt-0.5 text-[13px] {tone}"><span aria-hidden="true">{arrow}</span> {delta.text} <span class="sr-only">vs. periodo anterior</span></p>{/if}
+  {#if hint}<p class="mt-0.5 text-[13px] text-app-muted">{hint}</p>{/if}
 </div>

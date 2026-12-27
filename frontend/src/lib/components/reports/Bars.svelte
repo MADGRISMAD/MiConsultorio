@@ -22,12 +22,12 @@
   <ul class="flex items-end gap-1.5 text-app-primary" style="height: {height}px; min-width: {minW}px" aria-label={ariaLabel}>
     {#each items as it, i (i)}
       <li class="group relative flex h-full min-w-[18px] max-w-[72px] flex-1 flex-col justify-end" title="{it.label}: {it.text ?? it.value}">
-        <span class="rounded-t-md bg-current opacity-80 transition group-hover:opacity-100" style="height: {it.value > 0 ? Math.max(3, (it.value / max) * 100) : 0}%"></span>
+        <span class="rounded-t bg-current" style="height: {it.value > 0 ? Math.max(3, (it.value / max) * 100) : 0}%"></span>
         <span class="sr-only">{it.label}: {it.text ?? it.value}</span>
       </li>
     {/each}
   </ul>
-  <ul class="mt-1.5 flex gap-1.5 text-[11px] text-app-muted" style="min-width: {minW}px" aria-hidden="true">
+  <ul class="mt-1.5 flex gap-1.5 text-xs text-app-muted" style="min-width: {minW}px" aria-hidden="true">
     {#each items as it, i (i)}
       <li class="min-w-[18px] max-w-[72px] flex-1 truncate text-center">{i % labelEvery === 0 ? it.label : ''}</li>
     {/each}

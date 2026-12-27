@@ -24,9 +24,9 @@
   </PageHeader>
 
   {#if session.has('adminUsers')}
-    <div class="mb-6 flex gap-1 overflow-x-auto rounded-full bg-app-ink/5 p-1 sm:inline-flex" role="tablist" aria-label="Tipo de reporte">
-      <button type="button" role="tab" id="tab-ops" aria-selected={tab === 'ops'} aria-controls="panel-reports" class="whitespace-nowrap rounded-full px-4 py-1.5 text-sm font-medium transition {tab === 'ops' ? 'bg-app-panel text-app-ink shadow-sm' : 'text-app-muted hover:text-app-ink'}" onclick={() => (tab = 'ops')}>Operación</button>
-      <button type="button" role="tab" id="tab-patients" aria-selected={tab === 'patients'} aria-controls="panel-reports" class="whitespace-nowrap rounded-full px-4 py-1.5 text-sm font-medium transition {tab === 'patients' ? 'bg-app-panel text-app-ink shadow-sm' : 'text-app-muted hover:text-app-ink'}" onclick={() => (tab = 'patients')}>Pacientes</button>
+    <div class="mb-6 flex overflow-x-auto rounded-xl bg-app-ink/6 p-0.5 sm:inline-flex" role="tablist" aria-label="Tipo de reporte">
+      <button type="button" role="tab" id="tab-ops" aria-selected={tab === 'ops'} aria-controls="panel-reports" class="min-h-9 whitespace-nowrap rounded-[6px] px-4 text-sm font-medium transition-colors {tab === 'ops' ? 'bg-app-panel text-app-ink ring-1 ring-app-ink/14' : 'text-app-muted hover:text-app-ink'}" onclick={() => (tab = 'ops')}>Operación</button>
+      <button type="button" role="tab" id="tab-patients" aria-selected={tab === 'patients'} aria-controls="panel-reports" class="min-h-9 whitespace-nowrap rounded-[6px] px-4 text-sm font-medium transition-colors {tab === 'patients' ? 'bg-app-panel text-app-ink ring-1 ring-app-ink/14' : 'text-app-muted hover:text-app-ink'}" onclick={() => (tab = 'patients')}>Pacientes</button>
     </div>
   {/if}
 

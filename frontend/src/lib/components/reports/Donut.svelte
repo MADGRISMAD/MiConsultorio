@@ -9,7 +9,7 @@
     ariaLabel: string;
   }
   let { slices, ariaLabel }: Props = $props();
-  const COLORS = ['rgb(var(--app-primary))', 'rgb(var(--app-accent))', 'rgb(var(--app-warning))', 'rgb(var(--app-danger))', 'rgb(var(--app-muted))', 'rgb(var(--app-ink) / 0.45)', 'rgb(var(--app-ink) / 0.2)'];
+  const COLORS = ['rgb(var(--app-ink))', 'rgb(var(--app-primary))', 'rgb(var(--app-primary) / 0.55)', 'rgb(var(--app-primary) / 0.28)', 'rgb(var(--app-muted))', 'rgb(var(--app-warning))', 'rgb(var(--app-danger))'];
   const total = $derived(slices.reduce((a, s) => a + s.value, 0));
   const R = 40;
   const C = 2 * Math.PI * R;

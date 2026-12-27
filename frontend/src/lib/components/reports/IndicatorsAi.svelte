@@ -28,8 +28,8 @@
 </script>
 
 {#if session.magic}
-  <section class="card mt-6 p-5 sm:p-6" aria-labelledby="ind-ai-h">
-    <h2 id="ind-ai-h" class="display text-2xl">Resumen con IA</h2>
+  <section class="mt-10" aria-labelledby="ind-ai-h">
+    <h2 id="ind-ai-h" class="display border-b border-app-ink/14 pb-2.5 text-2xl">Resumen con IA</h2>
     <p class="mt-1 max-w-xl text-sm text-app-muted">La IA lee las cifras de tu consultorio (no ve nombres de pacientes) y te dice qué va bien y qué revisar. Es una sugerencia: tú decides. Cada resumen usa 1 uso de magia.</p>
     <div class="mt-3 flex flex-wrap items-end gap-3">
       <label class="block"><span class="label">Periodo</span>
@@ -47,8 +47,8 @@
     {#if summary}<div class="mt-4"><AiResultView result={summary} /></div>{/if}
   </section>
 
-  <section class="card mt-6 p-5 sm:p-6" aria-labelledby="ind-risk-h">
-    <h2 id="ind-risk-h" class="display text-2xl">Pacientes que dejaron de venir</h2>
+  <section class="mt-10" aria-labelledby="ind-risk-h">
+    <h2 id="ind-risk-h" class="display border-b border-app-ink/14 pb-2.5 text-2xl">Pacientes que dejaron de venir</h2>
     <p class="mt-1 max-w-xl text-sm text-app-muted">Quienes llevan más de 3 meses sin consulta y no tienen cita próxima. La IA propone mensajes para retomar el contacto, sin datos clínicos. Usa 1 uso de magia.</p>
     <button type="button" class="btn-secondary mt-3" disabled={riskOp.phase === 'loading'} onclick={runRisk}>
       {#if riskOp.phase === 'loading'}<span class="spin"></span>Buscando…{:else}<Icon name="sparkles" size={18} />{risk ? 'Actualizar' : 'Buscar y proponer mensajes'}{/if}
@@ -59,7 +59,7 @@
         <AiResultView result={risk} />
         <div>
           <p class="section-title mb-1">Pacientes ({riskList.length})</p>
-          <ul class="divide-y divide-app-ink/8 rounded-xl border border-app-ink/12 text-sm">
+          <ul class="divide-y divide-app-ink/12 border-y border-app-ink/14 text-[15px]">
             {#each riskList as x (x.id)}
               <li class="flex flex-wrap items-center justify-between gap-2 px-3 py-2">
                 <a class="font-medium underline-offset-2 hover:underline" href="/pacientes/{x.id}">{x.name}</a>

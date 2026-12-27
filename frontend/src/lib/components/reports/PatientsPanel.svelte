@@ -85,27 +85,27 @@
 {/if}
 
 {#if loading && !report}
-  <div class="card"><LoadingRows /></div>
+  <div><LoadingRows /></div>
 {:else if report}
-  <div class="grid grid-cols-1 gap-4 transition-opacity {loading ? 'opacity-60' : ''}" aria-busy={loading}>
-    <div class="grid grid-cols-2 gap-3 lg:grid-cols-4">
+  <div class="grid grid-cols-1 gap-10 transition-opacity {loading ? 'opacity-60' : ''}" aria-busy={loading}>
+    <div class="cifras">
       {#each [
         { label: 'Pacientes atendidos', value: report.visits.patients, sub: 'Con consulta en el periodo' },
         { label: 'Con 2 o más consultas', value: report.visits.repeat, sub: 'Pacientes recurrentes en el periodo' },
         { label: 'Altas nuevas', value: report.signups.total, sub: `${report.signups.person} personas · ${report.signups.animal} animales` },
         { label: `Sin visita en ${report.inactive.days} días`, value: report.inactive.total, sub: 'Para invitarlos a volver' }
       ] as k}
-        <div class="card p-4">
+        <div>
           <p class="section-title">{k.label}</p>
-          <p class="display mt-1.5 text-[1.75rem] leading-tight">{k.value}</p>
+          <p class="cifra mt-1 text-2xl">{k.value}</p>
           <p class="mt-0.5 text-xs text-app-muted">{k.sub}</p>
         </div>
       {/each}
     </div>
 
-    <div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
-      <section class="card p-5">
-        <h2 class="display text-2xl">Nuevos y recurrentes por mes</h2>
+    <div class="grid grid-cols-1 gap-x-12 gap-y-10 lg:grid-cols-2">
+      <section>
+        <h2 class="display border-b border-app-ink/14 pb-2.5 text-2xl">Nuevos y recurrentes por mes</h2>
         <p class="mt-1 text-sm text-app-muted">Nuevo: su primera consulta fue ese mes. Recurrente: ya tenía consultas antes.</p>
         {#if !hasVisits}
           <p class="mt-3 text-sm text-app-muted">Sin consultas en este periodo.</p>
@@ -124,8 +124,8 @@
         {/if}
       </section>
 
-      <section class="card p-5">
-        <h2 class="display text-2xl">Altas por mes</h2>
+      <section>
+        <h2 class="display border-b border-app-ink/14 pb-2.5 text-2xl">Altas por mes</h2>
         {#if !report.signups.by_month.length}
           <p class="mt-3 text-sm text-app-muted">No se registraron pacientes en este periodo.</p>
         {:else}
@@ -136,8 +136,8 @@
       </section>
     </div>
 
-    <section class="card p-5">
-      <h2 class="display text-2xl">Motivos de consulta más frecuentes</h2>
+    <section>
+      <h2 class="display border-b border-app-ink/14 pb-2.5 text-2xl">Motivos de consulta más frecuentes</h2>
       <p class="mt-1 text-sm text-app-muted">Se agrupan sin importar mayúsculas ni acentos. No se incluyen notas privadas.</p>
       {#if !report.reasons.length}
         <p class="mt-3 text-sm text-app-muted">Aún no hay motivos de consulta capturados en este periodo.</p>
@@ -146,10 +146,10 @@
       {/if}
     </section>
 
-    <section class="card p-5">
+    <section>
       <div class="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h2 class="display text-2xl">Pacientes que no han vuelto</h2>
+          <h2 class="display border-b border-app-ink/14 pb-2.5 text-2xl">Pacientes que no han vuelto</h2>
           <p class="mt-1 text-sm text-app-muted">Sin visita desde hace al menos el tiempo elegido (los que nunca han venido cuentan desde su alta). Contacto del tutor o responsable.</p>
         </div>
         <div class="flex items-end gap-2">
@@ -189,8 +189,8 @@
       {/if}
     </section>
 
-    <section class="card p-5">
-      <h2 class="display text-2xl">Vacunas y desparasitaciones pendientes</h2>
+    <section>
+      <h2 class="display border-b border-app-ink/14 pb-2.5 text-2xl">Vacunas y desparasitaciones pendientes</h2>
       <p class="mt-1 text-sm text-app-muted">Próxima dosis vencida o dentro de los próximos 30 días (se toma la última aplicación de cada una).</p>
       {#if !report.vaccines.items.length}
         <p class="mt-3 text-sm text-app-muted">No hay dosis pendientes.</p>
@@ -216,9 +216,9 @@
       {/if}
     </section>
 
-    <div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
-      <section class="card p-5">
-        <h2 class="display text-2xl">Edad y sexo (personas)</h2>
+    <div class="grid grid-cols-1 gap-x-12 gap-y-10 lg:grid-cols-2">
+      <section>
+        <h2 class="display border-b border-app-ink/14 pb-2.5 text-2xl">Edad y sexo (personas)</h2>
         {#if !report.people.total}
           <p class="mt-3 text-sm text-app-muted">Aún no hay pacientes personas activos.</p>
         {:else}
@@ -234,8 +234,8 @@
           </div>
         {/if}
       </section>
-      <section class="card p-5">
-        <h2 class="display text-2xl">Animales por especie</h2>
+      <section>
+        <h2 class="display border-b border-app-ink/14 pb-2.5 text-2xl">Animales por especie</h2>
         {#if !report.animals.total}
           <p class="mt-3 text-sm text-app-muted">Aún no hay pacientes animales activos.</p>
         {:else}

@@ -102,10 +102,10 @@
 {/if}
 
 {#if loading && !report}
-  <div class="card"><LoadingRows /></div>
+  <div><LoadingRows /></div>
 {:else if report}
-  <div class="grid grid-cols-1 gap-4 transition-opacity {loading ? 'opacity-60' : ''}" aria-busy={loading}>
-    <div class="grid grid-cols-2 gap-3 lg:grid-cols-4">
+  <div class="grid grid-cols-1 gap-10 transition-opacity {loading ? 'opacity-60' : ''}" aria-busy={loading}>
+    <div class="cifras">
       {#each [
         { label: 'Consultas', value: String(report.encounters.total), sub: 'Consulta, seguimiento y procedimiento' },
         { label: 'Citas', value: String(report.appointments.total), sub: `${fmtPct(report.appointments.cancellation_rate)} canceladas` },
@@ -114,16 +114,16 @@
         { label: 'Atención promedio', value: fmtMin(report.times.avg_attention_min), sub: report.times.samples ? `${report.times.samples} citas atendidas` : 'Sin citas con hora de inicio y fin' },
         { label: 'Espera promedio', value: fmtMin(report.times.avg_wait_min), sub: 'De llegada a inicio de la consulta' }
       ] as k}
-        <div class="card p-4">
+        <div>
           <p class="section-title">{k.label}</p>
-          <p class="display mt-1.5 text-[1.75rem] leading-tight">{k.value}</p>
+          <p class="cifra mt-1 text-2xl">{k.value}</p>
           <p class="mt-0.5 text-xs text-app-muted">{k.sub}</p>
         </div>
       {/each}
     </div>
 
-    <section class="card p-5">
-      <h2 class="display text-2xl">Consultas {granLabel[report.granularity]}</h2>
+    <section>
+      <h2 class="display border-b border-app-ink/14 pb-2.5 text-2xl">Consultas {granLabel[report.granularity]}</h2>
       {#if !report.encounters.by_period.length}
         <p class="mt-3 text-sm text-app-muted">Sin consultas en este periodo.</p>
       {:else if report.encounters.by_period.length > 3}
@@ -137,8 +137,8 @@
       {/if}
     </section>
 
-    <section class="card p-5">
-      <h2 class="display text-2xl">Por profesional</h2>
+    <section>
+      <h2 class="display border-b border-app-ink/14 pb-2.5 text-2xl">Por profesional</h2>
       {#if !report.professionals.length}
         <p class="mt-3 text-sm text-app-muted">Sin actividad en este periodo.</p>
       {:else}
@@ -155,17 +155,17 @@
       {/if}
     </section>
 
-    <div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
-      <section class="card p-5">
-        <h2 class="display text-2xl">Citas por estado</h2>
+    <div class="grid grid-cols-1 gap-x-12 gap-y-10 lg:grid-cols-2">
+      <section>
+        <h2 class="display border-b border-app-ink/14 pb-2.5 text-2xl">Citas por estado</h2>
         {#if !report.appointments.total}
           <p class="mt-3 text-sm text-app-muted">Sin citas en este periodo.</p>
         {:else}
           <div class="mt-4"><Donut ariaLabel="Citas por estado" slices={report.appointments.by_status.filter((s) => s.count > 0).map((s) => ({ label: s.label, value: s.count }))} /></div>
         {/if}
       </section>
-      <section class="card p-5">
-        <h2 class="display text-2xl">Origen de las citas</h2>
+      <section>
+        <h2 class="display border-b border-app-ink/14 pb-2.5 text-2xl">Origen de las citas</h2>
         {#if !report.appointments.total}
           <p class="mt-3 text-sm text-app-muted">Sin citas en este periodo.</p>
         {:else}
@@ -174,8 +174,8 @@
       </section>
     </div>
 
-    <section class="card p-5">
-      <h2 class="display text-2xl">Ausentismo</h2>
+    <section>
+      <h2 class="display border-b border-app-ink/14 pb-2.5 text-2xl">Ausentismo</h2>
       <p class="mt-1 text-sm text-app-muted">Citas pasadas, sin contar las canceladas, que terminaron en “No asistió”.</p>
       {#if !report.no_show.eligible}
         <p class="mt-3 text-sm text-app-muted">Todavía no hay citas pasadas en este periodo.</p>
@@ -191,8 +191,8 @@
       {/if}
     </section>
 
-    <section class="card p-5">
-      <h2 class="display text-2xl">Horas pico</h2>
+    <section>
+      <h2 class="display border-b border-app-ink/14 pb-2.5 text-2xl">Horas pico</h2>
       {#if !topPeak.length}
         <p class="mt-3 text-sm text-app-muted">Sin citas en este periodo.</p>
       {:else}
@@ -217,8 +217,8 @@
       {/if}
     </section>
 
-    <section class="card p-5">
-      <h2 class="display text-2xl">Ocupación de agenda</h2>
+    <section>
+      <h2 class="display border-b border-app-ink/14 pb-2.5 text-2xl">Ocupación de agenda</h2>
       {#if report.occupancy.available_min === 0}
         <EmptyState icon="calendar" title="Sin horario disponible" text="No hay horarios abiertos en este periodo. Revisa el horario del consultorio y el de cada profesional." />
       {:else}
