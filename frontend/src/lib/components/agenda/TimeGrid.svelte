@@ -140,7 +140,7 @@
     const [lane, n] = lanes.get(a.id) ?? [0, 1];
     const top = (toMin(a.startHour) - lo) * PPM;
     const h = Math.max((toMin(a.endHour) - toMin(a.startHour)) * PPM, 22);
-    return `top:${top}px;height:${h - 2}px;left:calc(${(lane / n) * 100}% + 2px);width:calc(${100 / n}% - 4px);border-left-color:${proColor(pros, a.professional_id)}`;
+    return `top:${top}px;height:${h - 2}px;left:calc(${(lane / n) * 100}% + 2px);width:calc(${100 / n}% - 4px)`;
   };
   const blockStyle = (b: TimeBlock, d: string) => {
     const s = b.startHour && b.date_from <= d ? toMin(b.startHour) : lo;
@@ -160,9 +160,9 @@
     {#each days as d (d)}
       <div class="sticky top-0 z-20 border-b border-l border-app-ink/10 bg-app-panel px-2 py-2 text-center">
         {#if onday}
-          <button type="button" class="rounded-lg px-2 py-0.5 text-sm font-medium hover:bg-app-ink/5 {d === today ? 'text-app-primary' : ''}" onclick={() => onday(d)}>{fmtShort(d)}</button>
+          <button type="button" class="min-h-8 rounded-md px-2.5 text-sm font-medium {d === today ? 'bg-app-ink text-app-panel' : 'hover:bg-app-ink/6'}" onclick={() => onday(d)}>{fmtShort(d)}</button>
         {:else}
-          <span class="text-sm font-medium {d === today ? 'text-app-primary' : ''}">{fmtShort(d)}</span>
+          <span class="inline-block rounded-md px-2.5 py-1.5 text-sm font-medium {d === today ? 'bg-app-ink text-app-panel' : ''}">{fmtShort(d)}</span>
         {/if}
       </div>
     {/each}
@@ -171,8 +171,11 @@
     <div class="sticky left-0 z-10 border-app-ink/10 bg-app-panel" style="height:{height}px">
       <div class="relative h-full">
         {#each hours as h (h)}
-          <span class="absolute right-1.5 -translate-y-1/2 font-mono text-[10.5px] text-app-muted tabular-nums" style="top:{(h - lo) * PPM}px;{h === lo ? 'transform:none' : ''}">{fromMin(h)}</span>
+          <span class="absolute right-2 -translate-y-1/2 text-xs text-app-muted tabular-nums" style="top:{(h - lo) * PPM}px;{h === lo ? 'transform:none' : ''}">{fromMin(h)}</span>
         {/each}
+        {#if days.includes(today) && nowMin >= lo && nowMin <= hi}
+          <span class="absolute right-1 -translate-y-1/2 rounded bg-app-danger px-1 py-px text-xs font-semibold tabular-nums text-app-panel" style="top:{(nowMin - lo) * PPM}px" aria-hidden="true">{fromMin(nowMin)}</span>
+        {/if}
       </div>
     </div>
 
@@ -188,11 +191,11 @@
       >
         {#each blocksOf(d) as b (b.id)}
           {#if canEdit || onbusy}
-            <button type="button" class="block-stripes absolute inset-x-0 z-[1] overflow-hidden px-1.5 py-1 text-left text-[11px] font-medium text-app-muted" style={blockStyle(b, d)} onclick={() => onblock(b)} title="Bloqueo: {b.reason || 'sin motivo'}">
+            <button type="button" class="block-stripes absolute inset-x-0 z-[1] overflow-hidden px-1.5 py-1 text-left text-xs font-medium text-app-muted" style={blockStyle(b, d)} onclick={() => onblock(b)} title="Bloqueo: {b.reason || 'sin motivo'}">
               {b.reason || 'Bloqueado'}
             </button>
           {:else}
-            <div class="block-stripes absolute inset-x-0 z-[1] overflow-hidden px-1.5 py-1 text-[11px] font-medium text-app-muted" style={blockStyle(b, d)} title="Bloqueo: {b.reason || 'sin motivo'}">{b.reason || 'Bloqueado'}</div>
+            <div class="block-stripes absolute inset-x-0 z-[1] overflow-hidden px-1.5 py-1 text-xs font-medium text-app-muted" style={blockStyle(b, d)} title="Bloqueo: {b.reason || 'sin motivo'}">{b.reason || 'Bloqueado'}</div>
           {/if}
         {/each}
 
@@ -200,13 +203,13 @@
           {@const faded = !isActive(a)}
           <button
             type="button"
-            class="absolute z-[2] overflow-hidden rounded-lg border-l-4 px-1.5 py-1 text-left text-[11.5px] leading-tight shadow-sm transition hover:brightness-95 focus-visible:z-10 {STATUS_META[a.status].card} {faded ? 'opacity-70' : ''} {movable(a) ? 'select-none' : ''} {drag?.active && drag.appt.id === a.id ? 'opacity-40' : ''}"
+            class="absolute z-[2] overflow-hidden rounded-md border px-2 py-1 text-left text-xs leading-tight transition-[border-color] hover:border-app-ink focus-visible:z-10 {STATUS_META[a.status].card} {faded ? 'opacity-70' : ''} {movable(a) ? 'select-none' : ''} {drag?.active && drag.appt.id === a.id ? 'opacity-40' : ''}"
             style={style(a)}
             onpointerdown={(e) => down(e, a)}
             onclick={() => click(a)}
             aria-label="{a.startHour} {fullName(a)}, {STATUS_META[a.status].label}"
           >
-            <span class="block truncate font-semibold tabular-nums">{a.startHour} {fullName(a)}</span>
+            <span class="flex items-center gap-1.5 font-semibold tabular-nums"><span class="h-2 w-2 flex-none rounded-full" style="background:{proColor(pros, a.professional_id)}" aria-hidden="true"></span><span class="truncate">{a.startHour} {fullName(a)}</span></span>
             {#if toMin(a.endHour) - toMin(a.startHour) >= 40}
               <span class="block truncate text-app-muted">{a.service_name || a.details || STATUS_META[a.status].label}</span>
             {/if}
@@ -218,15 +221,13 @@
 
         {#if drag?.active && drag.date === d}
           {@const dur = toMin(drag.appt.endHour) - toMin(drag.appt.startHour)}
-          <div class="pointer-events-none absolute inset-x-1 z-20 rounded-lg border-2 border-dashed border-app-primary bg-app-primary/20 px-1.5 py-1 text-[11.5px] font-semibold text-app-primary" style="top:{(drag.start - lo) * PPM}px;height:{dur * PPM - 2}px">
+          <div class="pointer-events-none absolute inset-x-1 z-20 rounded-md border-2 border-dashed border-app-primary bg-app-panel px-2 py-1 text-xs font-semibold text-app-primary" style="top:{(drag.start - lo) * PPM}px;height:{dur * PPM - 2}px">
             {fromMin(drag.start)} – {fromMin(drag.start + dur)}
           </div>
         {/if}
 
         {#if d === today && nowMin >= lo && nowMin <= hi}
-          <div class="pointer-events-none absolute inset-x-0 z-[5] flex items-center" style="top:{(nowMin - lo) * PPM}px" aria-hidden="true">
-            <span class="-ml-1 h-2 w-2 rounded-full bg-app-danger"></span>
-            <span class="h-px flex-1 bg-app-danger"></span>
+          <div class="pointer-events-none absolute inset-x-0 z-[1] h-px bg-app-danger" style="top:{(nowMin - lo) * PPM}px" aria-hidden="true">
           </div>
         {/if}
       </div>

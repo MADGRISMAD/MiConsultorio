@@ -163,17 +163,18 @@ export interface ApptFilters {
 
 /** Label and colour classes (Tailwind, theme tokens) of each status. */
 export const STATUS_META: Record<ApptStatus, { label: string; tone: 'info' | 'ok' | 'warn' | 'bad' | 'muted'; card: string }> = {
-  pending_payment: { label: 'Pendiente de pago', tone: 'warn', card: 'bg-app-warning/10 text-app-ink border-app-warning border-dashed' },
-  scheduled: { label: 'Por confirmar', tone: 'info', card: 'bg-app-primary/14 text-app-ink border-app-primary' },
-  confirmed: { label: 'Confirmada', tone: 'ok', card: 'bg-app-accent/16 text-app-ink border-app-accent' },
-  arrived: { label: 'Llegó', tone: 'warn', card: 'bg-app-warning/16 text-app-ink border-app-warning' },
-  in_progress: { label: 'En consulta', tone: 'info', card: 'bg-app-primary/30 text-app-ink border-app-primary' },
-  completed: { label: 'Completada', tone: 'muted', card: 'bg-app-ink/8 text-app-muted border-app-ink/30' },
-  no_show: { label: 'No asistió', tone: 'bad', card: 'bg-app-danger/10 text-app-muted border-app-danger/60' },
-  cancelled: { label: 'Cancelada', tone: 'bad', card: 'bg-app-danger/8 text-app-muted border-app-danger/40 line-through decoration-app-danger/50' }
+  pending_payment: { label: 'Pendiente de pago', tone: 'warn', card: 'bg-app-panel text-app-ink border-app-warning border-dashed' },
+  scheduled: { label: 'Por confirmar', tone: 'info', card: 'bg-app-panel text-app-ink border-app-primary/60' },
+  confirmed: { label: 'Confirmada', tone: 'ok', card: 'bg-[color-mix(in_srgb,rgb(var(--app-success))_13%,rgb(var(--app-panel)))] text-app-ink border-app-success/50' },
+  arrived: { label: 'Llegó', tone: 'warn', card: 'bg-[color-mix(in_srgb,rgb(var(--app-warning))_18%,rgb(var(--app-panel)))] text-app-ink border-app-warning' },
+  in_progress: { label: 'En consulta', tone: 'info', card: 'tinta bg-app-panel border-app-primary/60' },
+  completed: { label: 'Completada', tone: 'muted', card: 'bg-[color-mix(in_srgb,rgb(var(--app-ink))_7%,rgb(var(--app-panel)))] text-app-muted border-app-ink/14' },
+  no_show: { label: 'No asistió', tone: 'bad', card: 'bg-[color-mix(in_srgb,rgb(var(--app-danger))_8%,rgb(var(--app-panel)))] text-app-muted border-app-danger/50' },
+  cancelled: { label: 'Cancelada', tone: 'bad', card: 'bg-app-panel text-app-muted border-app-danger/40 line-through decoration-app-danger/50' }
 };
 
 /** Appointments that still hold their slot. */
 export const isActive = (a: Appt) => a.status !== 'cancelled' && a.status !== 'no_show';
 
-export const PRO_COLORS = ['#1673d1', '#0f9e8e', '#c2410c', '#7c3aed', '#be185d', '#4d7c0f', '#0e7490', '#a16207'];
+/** Tintas de imprenta: se distinguen entre sí y ninguna brilla más que la agenda. */
+export const PRO_COLORS = ['#2f74b8', '#b5533c', '#4a8a5b', '#8160a8', '#a9762a', '#4c8494', '#b04f78', '#75822f'];

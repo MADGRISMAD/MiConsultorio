@@ -279,6 +279,7 @@ html.lenis body {
   --r-3xl: 0.75rem;
   --font-mono: 'Instrument Sans Variable';
   color-scheme: light;
+  accent-color: rgb(var(--app-primary)); /* casillas y radios nativos */
 }
 .app[data-theme='dark'] {
   --app-primary: 150 200 245;

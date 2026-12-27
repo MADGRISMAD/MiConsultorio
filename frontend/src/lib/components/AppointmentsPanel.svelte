@@ -25,6 +25,7 @@
   import Icon from './ui/Icon.svelte';
   import LoadingRows from './ui/LoadingRows.svelte';
   import PageHeader from './ui/PageHeader.svelte';
+  import Segmented from './ui/Segmented.svelte';
   import Pill from './ui/Pill.svelte';
 
   let { admin = false }: { admin?: boolean } = $props();
@@ -277,45 +278,35 @@
   {/snippet}
 </PageHeader>
 
-<div class="mb-3 flex flex-wrap items-center gap-2">
+<div class="mb-4 flex flex-wrap items-center gap-x-3 gap-y-3">
   <div class="flex items-center gap-1">
-    <button type="button" class="btn-secondary !min-h-9 !px-3.5" onclick={() => (cursor = todayStr())}>Hoy</button>
+    <button type="button" class="btn-secondary !px-3.5" onclick={() => (cursor = todayStr())}>Hoy</button>
     <button type="button" class="icon-btn" aria-label="Anterior" onclick={() => step(-1)}><Icon name="arrow-left" size={19} /></button>
     <button type="button" class="icon-btn" aria-label="Siguiente" onclick={() => step(1)}><Icon name="arrow-right" size={19} /></button>
   </div>
-  <h2 class="min-w-0 flex-1 leading-snug text-base font-semibold sm:text-lg" aria-live="polite">{rangeTitle(view === 'list' ? 'month' : view, cursor)}</h2>
-  <div class="inline-flex rounded-full bg-app-ink/6 p-0.5" role="group" aria-label="Vista de la agenda">
-    {#each VIEWS as [k, label]}
-      <button type="button" aria-pressed={view === k} class="rounded-full px-3.5 py-1.5 text-sm font-medium transition {view === k ? 'bg-app-ink text-app-surface' : 'text-app-muted hover:text-app-ink'}" onclick={() => setView(k)}>{label}</button>
-    {/each}
-  </div>
-</div>
-
-<div class="mb-4 flex flex-wrap items-center gap-2">
+  <h2 class="min-w-0 flex-1 text-lg font-semibold leading-snug" aria-live="polite">{rangeTitle(view === 'list' ? 'month' : view, cursor)}</h2>
+  <div class="flex flex-wrap items-center gap-2 max-md:w-full">
   <label class="flex items-center gap-2 text-sm">
     <span class="sr-only">Profesional</span>
-    <select class="field !min-h-9 !w-auto !py-1" bind:value={proFilter} aria-label="Filtrar por profesional">
+    <select class="field !min-h-10 !w-auto max-w-[15rem] !py-1 text-sm" bind:value={proFilter} aria-label="Filtrar por profesional">
       <option value="">Todos los profesionales</option>
       {#each pros as p (p.id)}<option value={p.id}>{p.name}</option>{/each}
     </select>
   </label>
   {#if rooms.length}
-    <select class="field !min-h-9 !w-auto !py-1" bind:value={roomFilter} aria-label="Filtrar por sala">
+    <select class="field !min-h-10 !w-auto max-w-[15rem] !py-1 text-sm" bind:value={roomFilter} aria-label="Filtrar por sala">
       <option value="">Todas las salas</option>
       {#each rooms as r}<option value={r}>{r}</option>{/each}
     </select>
   {/if}
   {#if view === 'list'}
-    <select class="field !min-h-9 !w-auto !py-1" bind:value={statusFilter} aria-label="Filtrar por estado">
+    <select class="field !min-h-10 !w-auto max-w-[15rem] !py-1 text-sm" bind:value={statusFilter} aria-label="Filtrar por estado">
       <option value="">Todos los estados</option>
       {#each Object.entries(STATUS_META) as [k, m]}<option value={k}>{m.label}</option>{/each}
     </select>
   {/if}
-  <ul class="ml-auto flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-app-muted" aria-label="Profesionales">
-    {#each pros as p (p.id)}
-      <li class="flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full" style="background:{proColor(pros, p.id)}"></span>{p.name}</li>
-    {/each}
-  </ul>
+  <Segmented options={VIEWS.map(([value, label]) => ({ value, label }))} value={view} label="Vista de la agenda" onselect={setView} />
+  </div>
 </div>
 
 <div class="card overflow-hidden">
@@ -348,7 +339,7 @@
             <th class="th"><span class="sr-only">Acciones</span></th>
           </tr>
         </thead>
-        <tbody class="divide-y divide-app-ink/8">
+        <tbody class="divide-y divide-app-ink/10">
           {#each listSorted as a (a.id)}
             <tr class="transition hover:bg-app-ink/[0.03]">
               <td class="td">
@@ -378,12 +369,21 @@
   {/if}
 </div>
 
-<ul class="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-app-muted" aria-label="Colores por estado">
+<div class="mt-4 flex flex-wrap justify-between gap-x-10 gap-y-3">
+<ul class="flex flex-wrap gap-x-4 gap-y-1.5 text-[13px] text-app-muted" aria-label="Colores por estado">
   {#each Object.entries(STATUS_META).filter(([k]) => k !== 'no_show') as [k, m]}
-    <li class="flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-sm border {m.card.split(' ').filter((c) => c.startsWith('bg-') || c.startsWith('border-')).join(' ')}"></span>{m.label}</li>
+    <li class="flex items-center gap-1.5"><span class="h-3 w-3 rounded-sm border {m.card.split(' ').filter((c) => c.startsWith('bg-') || c.startsWith('border-') || c === 'tinta').join(' ')}"></span>{m.label}</li>
   {/each}
-  <li class="flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-sm bg-app-ink/20"></span>Bloqueado</li>
+  <li class="flex items-center gap-1.5"><span class="h-3 w-3 rounded-sm bg-app-ink/20"></span>Bloqueado</li>
 </ul>
+{#if pros.length > 1}
+  <ul class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[13px] text-app-muted" aria-label="Profesionales">
+    {#each pros as p (p.id)}
+      <li class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-full" style="background:{proColor(pros, p.id)}"></span>{p.name}</li>
+    {/each}
+  </ul>
+{/if}
+</div>
 
 <AppointmentDetail appt={viewing} {canEdit} onclose={() => (viewing = null)} onchanged={onChanged} onedit={openEdit} ondelete={(a) => { deleteOp.reset(); deleting = a; }} />
 

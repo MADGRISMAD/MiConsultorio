@@ -124,7 +124,7 @@
       <Pill tone={STATUS_META[appt.status].tone}>{STATUS_META[appt.status].label}</Pill>
       {#if appt.source !== 'staff'}<span class="badge">Reservada en línea</span>{/if}
     </div>
-    <dl class="grid gap-4 rounded-xl bg-app-elevated p-4 text-left sm:grid-cols-3">
+    <dl class="grid gap-x-6 gap-y-5 border-y border-app-ink/14 py-5 text-left sm:grid-cols-3">
       <div class="sm:col-span-2"><dt class="section-title">Paciente</dt><dd class="mt-1 font-semibold">{fullName(appt)}</dd></div>
       <div><dt class="section-title">Profesional</dt><dd class="mt-1 font-semibold">{appt.professional_name || 'Sin asignar'}</dd></div>
       <div class="sm:col-span-2"><dt class="section-title">Fecha</dt><dd class="mt-1 font-semibold">{fmtLong(appt.date)}</dd></div>

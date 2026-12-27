@@ -194,7 +194,7 @@
       <p class="label">Horarios libres</p>
       <div class="flex max-h-28 flex-wrap gap-1.5 overflow-y-auto" role="group" aria-label="Horarios libres">
         {#each slots as s (s.start)}
-          <button type="button" aria-pressed={data.startHour === s.start} class="rounded-full px-3 py-1 text-sm ring-1 ring-inset ring-app-ink/15 hover:bg-app-elevated {data.startHour === s.start ? 'bg-app-primary/10 ring-app-primary' : ''}" onclick={() => pickSlot(s)}>{s.start}</button>
+          <button type="button" aria-pressed={data.startHour === s.start} class="min-h-9 rounded-xl px-3 text-sm ring-1 ring-inset ring-app-ink/15 hover:bg-app-elevated {data.startHour === s.start ? 'bg-app-primary/10 ring-app-primary' : ''}" onclick={() => pickSlot(s)}>{s.start}</button>
         {/each}
       </div>
     {/if}
