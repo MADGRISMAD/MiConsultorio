@@ -14,16 +14,16 @@
   <div class="cifras">
     <div>
       <p class="section-title">Fondo inicial</p>
-      <p class="display mt-1 text-2xl tabular-nums sm:text-3xl">{moneyCents(session.opening_cents)}</p>
+      <p class="cifra mt-1 text-2xl sm:text-3xl">{moneyCents(session.opening_cents)}</p>
     </div>
     <div>
       <p class="section-title">Ventas del turno</p>
-      <p class="display mt-1 text-2xl tabular-nums sm:text-3xl">{moneyCents(session.sales_cents)}</p>
+      <p class="cifra mt-1 text-2xl sm:text-3xl">{moneyCents(session.sales_cents)}</p>
       <p class="text-xs text-app-muted">{session.sales} {session.sales === 1 ? 'venta' : 'ventas'}</p>
     </div>
     <div>
       <p class="section-title">Efectivo esperado</p>
-      <p class="display mt-1 text-2xl tabular-nums sm:text-3xl">{moneyCents(session.expected_cents)}</p>
+      <p class="cifra mt-1 text-2xl sm:text-3xl">{moneyCents(session.expected_cents)}</p>
       <p class="text-xs text-app-muted">Fondo + efectivo + entradas − salidas</p>
     </div>
     <div>
@@ -37,11 +37,11 @@
     <div class="cifras">
       <div>
         <p class="section-title">Efectivo contado</p>
-        <p class="display mt-1 text-2xl tabular-nums sm:text-3xl">{moneyCents(session.counted_cents ?? 0)}</p>
+        <p class="cifra mt-1 text-2xl sm:text-3xl">{moneyCents(session.counted_cents ?? 0)}</p>
       </div>
       <div class="{diff === 0 ? 'text-app-success' : diff > 0 ? 'text-app-warning' : 'text-app-danger'}">
         <p class="section-title text-current">{diff === 0 ? 'Caja cuadrada' : diff > 0 ? 'Sobrante' : 'Faltante'}</p>
-        <p class="display mt-1 text-2xl tabular-nums sm:text-3xl">{moneyCents(Math.abs(diff))}</p>
+        <p class="cifra mt-1 text-2xl sm:text-3xl">{moneyCents(Math.abs(diff))}</p>
       </div>
     </div>
     {#if session.note}<p class="text-[15px]"><span class="text-app-muted">Nota:</span> {session.note}</p>{/if}

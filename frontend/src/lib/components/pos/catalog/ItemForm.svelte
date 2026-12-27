@@ -218,7 +218,7 @@
         <span class="label" id="{uid}-tax-l">IVA</span>
         <div class="flex flex-wrap items-center gap-2" role="group" aria-labelledby="{uid}-tax-l">
           {#each taxChips as t}
-            <button type="button" class="rounded-full px-3.5 py-2 text-sm font-medium ring-1 ring-inset transition {tax === t ? 'bg-app-ink text-app-surface ring-app-ink' : 'ring-app-ink/15 hover:bg-app-ink/5'}" aria-pressed={tax === t} onclick={() => (tax = t)}>{t} %</button>
+            <button type="button" class="rounded-xl px-3.5 py-2 text-sm font-medium ring-1 ring-inset transition {tax === t ? 'bg-app-ink text-app-surface ring-app-ink' : 'ring-app-ink/15 hover:bg-app-ink/5'}" aria-pressed={tax === t} onclick={() => (tax = t)}>{t} %</button>
           {/each}
           <label class="flex items-center gap-1.5 text-sm text-app-muted">
             <span class="sr-only">IVA personalizado</span>

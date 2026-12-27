@@ -276,19 +276,19 @@
           <tr>
             {#each [['name', 'Nombre', ''], ['category', 'Categoría', ''], ['price', 'Precio', 'text-right']] as [k, label, cls]}
               <th class="th {cls}" aria-sort={ariaSort(k as typeof sortKey)}>
-                <button type="button" class="inline-flex items-center gap-1 uppercase tracking-[0.12em] hover:text-app-ink" onclick={() => sortBy(k as typeof sortKey)}>{label}{#if sortKey === k}<span aria-hidden="true">{sortDir === 1 ? '↑' : '↓'}</span>{/if}</button>
+                <button type="button" class="inline-flex items-center gap-1 hover:text-app-ink" onclick={() => sortBy(k as typeof sortKey)}>{label}{#if sortKey === k}<span aria-hidden="true">{sortDir === 1 ? '↑' : '↓'}</span>{/if}</button>
               </th>
             {/each}
             {#if canManage}<th class="th text-right">Costo</th><th class="th text-right">Margen</th>{/if}
             <th class="th text-right">IVA</th>
             <th class="th text-right" aria-sort={ariaSort('stock')}>
-              <button type="button" class="inline-flex items-center gap-1 uppercase tracking-[0.12em] hover:text-app-ink" onclick={() => sortBy('stock')}>Existencia{#if sortKey === 'stock'}<span aria-hidden="true">{sortDir === 1 ? '↑' : '↓'}</span>{/if}</button>
+              <button type="button" class="inline-flex items-center gap-1 hover:text-app-ink" onclick={() => sortBy('stock')}>Existencia{#if sortKey === 'stock'}<span aria-hidden="true">{sortDir === 1 ? '↑' : '↓'}</span>{/if}</button>
             </th>
             <th class="th">Estado</th>
             {#if canManage}<th class="th"><span class="sr-only">Acciones</span></th>{/if}
           </tr>
         </thead>
-        <tbody class="divide-y divide-app-ink/8">
+        <tbody class="divide-y divide-app-ink/12">
           {#each visible as i (i.id)}
             {@const m = marginPct(i.price_cents, i.cost_cents)}
             <tr class="hover:bg-app-ink/[0.025] {i.active ? '' : 'opacity-60'}">
@@ -313,7 +313,7 @@
     </div>
 
     <!-- cards (phones) -->
-    <ul class="divide-y divide-app-ink/8 md:hidden">
+    <ul class="divide-y divide-app-ink/12 md:hidden">
       {#each visible as i (i.id)}
         {@const m = marginPct(i.price_cents, i.cost_cents)}
         <li class="space-y-2 py-4 {i.active ? '' : 'opacity-60'}">

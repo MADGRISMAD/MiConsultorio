@@ -93,7 +93,7 @@
                 <th class="th text-right">Precio</th><th class="th text-right">Costo</th><th class="th text-right">Exist.</th><th class="th">Revisión</th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-app-ink/8">
+            <tbody class="divide-y divide-app-ink/12">
               {#each rows.slice(0, 200) as r}
                 <tr class={r.errors.length ? 'bg-app-danger/6' : ''}>
                   <td class="td text-app-muted">{r.line}</td>

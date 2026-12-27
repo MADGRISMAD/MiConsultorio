@@ -95,12 +95,12 @@
     <div class="cifras mb-8">
       <div>
         <p class="section-title">Total por cobrar</p>
-        <p class="display mt-1 text-2xl tabular-nums" data-testid="receivables-total">{moneyCents(data.total_cents)}</p>
+        <p class="cifra mt-1 text-2xl" data-testid="receivables-total">{moneyCents(data.total_cents)}</p>
       </div>
       {#each AGING as [k, label]}
         <div>
           <p class="section-title">{label}</p>
-          <p class="display mt-1 text-2xl tabular-nums {k === 'over_90' && data.aging[k] ? 'text-app-danger' : ''}">{moneyCents(data.aging[k])}</p>
+          <p class="cifra mt-1 text-2xl {k === 'over_90' && data.aging[k] ? 'text-app-danger' : ''}">{moneyCents(data.aging[k])}</p>
         </div>
       {/each}
     </div>
@@ -119,7 +119,7 @@
               <span class="text-sm text-app-muted">{c.sales.length} {c.sales.length === 1 ? 'venta' : 'ventas'} · la más antigua, {ageText(c.oldest_days)}</span>
             </span>
             <span class="flex items-center gap-3">
-              <span class="display text-2xl tabular-nums">{moneyCents(c.balance_cents)}</span>
+              <span class="cifra text-2xl">{moneyCents(c.balance_cents)}</span>
               <Icon name="chevron-down" size={18} class="transition {open[c.key] ? 'rotate-180' : ''}" />
             </span>
           </button>

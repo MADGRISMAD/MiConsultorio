@@ -92,7 +92,7 @@
                 <td class="td">
                   {#if p.complement_id}
                     <Pill tone={p.state === 'stamped' ? 'ok' : 'warn'}>{p.state === 'stamped' ? 'Timbrado' : 'Timbrando…'}</Pill>
-                    {#if p.complement_uuid}<span class="mt-1 block break-all font-mono text-[11px] text-app-muted">{p.complement_uuid}</span>{/if}
+                    {#if p.complement_uuid}<span class="mt-1 block break-all font-mono text-xs text-app-muted">{p.complement_uuid}</span>{/if}
                   {:else if p.problem}
                     <span class="text-xs text-app-muted">{p.problem}</span>
                   {:else}

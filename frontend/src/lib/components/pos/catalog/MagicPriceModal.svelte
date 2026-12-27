@@ -124,7 +124,7 @@
                 <th class="th">Artículo</th><th class="th text-right">Costo</th><th class="th text-right">Precio actual</th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-app-ink/8">
+            <tbody class="divide-y divide-app-ink/12">
               {#each candidates as c (c.id)}
                 <tr>
                   <td class="td"><input type="checkbox" class="h-4 w-4 accent-[rgb(var(--app-primary))]" checked={selected.has(c.id)} onchange={() => toggle(c.id)} aria-label="Seleccionar {c.name}" /></td>
@@ -151,7 +151,7 @@
           <thead class="border-b border-app-ink/10 bg-app-surface">
             <tr><th class="th w-10"><span class="sr-only">Aplicar</span></th><th class="th">Artículo</th><th class="th text-right">Actual</th><th class="th">Sugerido (MXN)</th><th class="th">Nota</th></tr>
           </thead>
-          <tbody class="divide-y divide-app-ink/8">
+          <tbody class="divide-y divide-app-ink/12">
             {#each sugs as s (s.item.id)}
               <tr>
                 <td class="td"><input type="checkbox" class="h-4 w-4 accent-[rgb(var(--app-primary))]" bind:checked={s.accept} aria-label="Aplicar a {s.item.name}" /></td>

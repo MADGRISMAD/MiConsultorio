@@ -73,7 +73,7 @@
     <form id="cash-close" onsubmit={submit} class="space-y-4">
       <div class="tinta rounded-xl p-5">
         <p class="section-title">Efectivo esperado en caja</p>
-        <p class="display text-4xl tabular-nums">{moneyCents(session.expected_cents)}</p>
+        <p class="cifra text-4xl">{moneyCents(session.expected_cents)}</p>
       </div>
       <MoneyInput id="close-counted" label="Efectivo contado" bind:cents={counted} autofocus />
       <div
@@ -81,7 +81,7 @@
         aria-live="polite"
       >
         <span class="text-sm font-medium">{diff == null ? 'Diferencia' : diff === 0 ? 'La caja cuadra' : diff > 0 ? 'Sobrante' : 'Faltante'}</span>
-        <span class="display text-3xl tabular-nums">{diff == null ? '—' : moneyCents(Math.abs(diff))}</span>
+        <span class="cifra text-3xl">{diff == null ? '—' : moneyCents(Math.abs(diff))}</span>
       </div>
       <div>
         <label class="label" for="close-note">Nota (opcional)</label>
