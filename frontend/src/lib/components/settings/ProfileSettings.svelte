@@ -173,7 +173,7 @@
       <p class="text-sm text-app-muted">
         Una página para que tus pacientes te encuentren: qué ofreces, tu equipo, dónde estás y la opinión de quienes ya se atendieron. Comparte el enlace en Instagram, WhatsApp o Google.
       </p>
-      <label class="flex cursor-pointer items-start gap-3 rounded-2xl p-4 ring-1 ring-app-ink/12 {p.enabled ? 'bg-app-accent/8' : ''}">
+      <label class="flex cursor-pointer items-start gap-3 rounded-xl p-4 ring-1 {p.enabled ? 'ring-app-primary bg-app-primary/5' : 'ring-app-ink/20'}">
         <input type="checkbox" class="mt-0.5 h-4 w-4 accent-[rgb(var(--app-primary))]" bind:checked={p.enabled} disabled={!mySlug} />
         <span>
           <span class="font-medium">Publicar la página del consultorio</span>
@@ -231,7 +231,7 @@
         </div>
       </div>
 
-      <div class="rounded-2xl p-4 ring-1 ring-app-ink/12">
+      <div class="border-t border-app-ink/14 pt-6">
         <div class="flex flex-wrap items-start justify-between gap-2">
           <div>
             <p class="font-medium">Por qué elegirnos</p>
@@ -251,7 +251,7 @@
         <p class="hint mt-2">Revisa que cada frase sea cierta para tu consultorio antes de guardar.</p>
       </div>
 
-      <div class="rounded-2xl p-4 ring-1 ring-app-ink/12">
+      <div class="border-t border-app-ink/14 pt-6">
         <p class="font-medium">Servicios destacados</p>
         <p class="text-sm text-app-muted">Hasta 4 servicios con descripción, que aparecen primero en «Empieza por aquí». Los destacados salen con su precio del catálogo.</p>
         {#if services.length}
@@ -273,7 +273,7 @@
         {/if}
       </div>
 
-      <div class="rounded-2xl p-4 ring-1 ring-app-ink/12">
+      <div class="border-t border-app-ink/14 pt-6">
         <div class="flex flex-wrap items-start justify-between gap-2">
           <div>
             <p class="font-medium">Preguntas frecuentes</p>
@@ -318,7 +318,7 @@
             </ul>
             <p class="hint mt-2">Se actualiza al guardar. Lo que llenes en otras pestañas (fotos, servicios, reservas) también cuenta.</p>
           {:else}
-            <p class="mt-3 text-sm font-medium text-app-accent">Perfil completo: apareces entre los primeros.</p>
+            <p class="mt-3 text-sm font-medium text-app-success">Perfil completo: apareces entre los primeros.</p>
           {/if}
         </div>
 

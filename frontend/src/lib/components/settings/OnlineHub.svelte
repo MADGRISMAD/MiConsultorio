@@ -65,14 +65,14 @@
         id="on-tab-{t.id}"
         aria-selected={tab === t.id}
         aria-controls="on-panel"
-        class="flex min-w-[8.5rem] flex-none flex-col items-start gap-1 rounded-2xl px-3.5 py-3 text-left transition md:min-w-0 {tab === t.id ? 'bg-app-ink text-app-surface' : 'bg-app-panel ring-1 ring-app-ink/12 hover:ring-app-ink/30'}"
+        class="flex min-w-[8.5rem] flex-none flex-col items-start gap-1 rounded-2xl px-3.5 py-3 text-left transition md:min-w-0 {tab === t.id ? 'bg-app-primary/10 text-app-primary ring-2 ring-inset ring-app-primary' : 'bg-app-panel ring-1 ring-app-ink/12 hover:ring-app-ink/30'}"
         onclick={() => go(t.id)}
       >
         <span class="flex w-full items-baseline gap-2">
-          <span class="font-mono text-[11px] {tab === t.id ? 'opacity-70' : 'text-app-muted'}">0{i + 1}</span>
+          <span class="font-mono text-xs {tab === t.id ? 'opacity-70' : 'text-app-muted'}">0{i + 1}</span>
           <span class="text-[15px] font-medium">{t.title}</span>
         </span>
-        <span class="flex items-center gap-1.5 text-xs font-medium {tab === t.id ? 'opacity-90' : st.on ? 'text-app-accent' : 'text-app-muted'}">
+        <span class="flex items-center gap-1.5 text-xs font-medium {tab === t.id ? 'opacity-90' : st.on ? 'text-app-success' : 'text-app-muted'}">
           <i class="h-2 w-2 flex-none rounded-full {st.on === null ? 'bg-app-ink/20' : st.on ? 'bg-app-accent' : 'bg-app-ink/30'}"></i>{st.on === null ? '…' : st.text}
         </span>
       </button>

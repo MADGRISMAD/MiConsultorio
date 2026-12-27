@@ -54,7 +54,7 @@
       <p class="text-sm text-app-muted">
         Tus pacientes (o sus tutores) entran con un código que les llega al correo registrado en su expediente y ven sus citas, recetas y carnet de vacunación. No ven notas clínicas.
       </p>
-      <label class="flex cursor-pointer items-start gap-3 rounded-2xl p-4 ring-1 ring-app-ink/12 {s.enabled ? 'bg-app-accent/8' : ''}">
+      <label class="flex cursor-pointer items-start gap-3 rounded-xl p-4 ring-1 {s.enabled ? 'ring-app-primary bg-app-primary/5' : 'ring-app-ink/20'}">
         <input type="checkbox" class="mt-0.5 h-4 w-4 accent-[rgb(var(--app-primary))]" bind:checked={s.enabled} disabled={!mySlug} />
         <span>
           <span class="font-medium">Activar el portal del paciente</span>
