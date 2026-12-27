@@ -40,6 +40,12 @@ El color marca acción, selección o estado; si no hace eso, va en tinta. Sin de
 - Una fila de lista: hora o fecha a la izquierda (`cifra text-lg w-14`), nombre `font-semibold truncate`, detalle `text-sm text-app-muted`, estado en `Pill` a la derecha, separadores `divide-y divide-app-ink/10`.
 - Cabecera de tarjeta: titular a la izquierda, enlace `text-sm font-semibold text-app-primary hover:underline` a la derecha.
 
+- **Secciones abiertas:** el contenido va sobre la hoja y se separa con líneas (`border-t border-app-ink/14`), no con tarjetas. Listas en renglones; formularios con título a la izquierda y campos a la derecha. `card` queda para lo que de verdad es una pieza aparte.
+- **Resumen de cifras:** clase `.cifras` (franja entre dos líneas) con `section-title` + `cifra`.
+- **Atención:** siempre en contorno (`pill-warn` o `border border-app-warning/50`); el fondo ocre se ve beige.
+- **Bloque en tinta (`.tinta`):** uno por pantalla, para lo que manda (cita en curso, total a cobrar, plan actual).
+- **Páginas del paciente** (reserva, portal, ARCO, cita): hoja blanca sobre `app-surface`, sin degradado. Sin portada propia, la página del consultorio usa la lámina de su giro (`frontend/src/lib/laminas.ts`).
+
 ## 5. Movimiento
 Sobrio. `transition-colors` de 150 ms en controles; `page-in`/`page-fade` al entrar. La lámina «se imprime» una sola vez en acceso y bienvenida. Siempre respeta `prefers-reduced-motion`. Sin animaciones decorativas en pantallas de trabajo.
 
