@@ -219,7 +219,7 @@
       <p class="flex items-start gap-2 rounded-xl bg-app-primary/10 px-3.5 py-2.5 text-sm" role="status"><Icon name="sparkles" size={18} class="mt-0.5 shrink-0 text-app-primary" /><span>La IA leyó {seed.results.length} resultados del reporte. <strong>Revisa cada valor contra el documento</strong>, corrige lo que haga falta y guarda.</span></p>
     {/if}
     {#if catalog}
-      <p class="rounded-xl bg-app-warning/10 px-3.5 py-2.5 text-xs text-app-ink">{catalog.notice} Si tu laboratorio imprime su propio rango, escríbelo en la fila: ese rango siempre prevalece.</p>
+      <p class="rounded-xl border border-app-warning/50 px-3.5 py-2.5 text-xs text-app-ink">{catalog.notice} Si tu laboratorio imprime su propio rango, escríbelo en la fila: ese rango siempre prevalece.</p>
     {/if}
 
     {#if !order}
@@ -271,7 +271,7 @@
     {#each groups as [name, list] (name)}
       <fieldset class="m-0 min-w-0 rounded-2xl border border-app-ink/10 p-3">
         <legend class="section-title px-1">{name}</legend>
-        <div class="hidden gap-2 px-1 pb-1 text-[11px] text-app-muted sm:grid sm:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_5rem_5rem_5rem_6rem_2rem]">
+        <div class="hidden gap-2 px-1 pb-1 text-xs text-app-muted sm:grid sm:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_5rem_5rem_5rem_6rem_2rem]">
           <span>Análisis</span><span>Valor</span><span>Unidad</span><span>Ref. mínima</span><span>Ref. máxima</span><span>Bandera</span><span></span>
         </div>
         {#each list as r (r.key)}

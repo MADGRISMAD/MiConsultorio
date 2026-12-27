@@ -85,7 +85,7 @@
       <span class="text-xs text-app-muted">JPG, PNG, WebP o PDF · en el celular puedes tomar la foto al momento</span>
       <input bind:this={input} type="file" accept="image/*,application/pdf" class="sr-only" onchange={(e) => { file = e.currentTarget.files?.[0] ?? null; op.reset(); }} />
     </label>
-    <p class="rounded-xl bg-app-warning/10 px-3.5 py-2.5 text-xs text-app-ink">
+    <p class="rounded-xl border border-app-warning/50 px-3.5 py-2.5 text-xs text-app-ink">
       Revisa siempre cada valor contra el documento antes de guardar: la IA puede equivocarse. El archivo se envía al servicio de IA para leerlo (sin el nombre del paciente) y, al guardar los resultados, se conserva en los Archivos del paciente como documento externo. Cuenta como un uso de magia de tu plan.
     </p>
     <OpError {op} />

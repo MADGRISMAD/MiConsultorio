@@ -103,9 +103,9 @@
               <button type="button" class="icon-btn danger -mr-1 -mt-1" aria-label="Quitar {a.name}" onclick={() => remove(a.name)}><Icon name="x" size={16} /></button>
             </div>
             {#if a.includes.length}
-              <p class="mt-1 text-xs font-medium uppercase tracking-wide text-app-muted">Incluye {a.includes.length} análisis</p>
+              <p class="mt-1 text-xs font-medium text-app-muted">Incluye {a.includes.length} análisis</p>
               <ul class="mt-1.5 flex flex-wrap gap-1.5">
-                {#each a.includes as x}<li class="rounded-full bg-app-ink/6 px-2.5 py-0.5 text-xs">{x}</li>{/each}
+                {#each a.includes as x}<li class="rounded-md bg-app-ink/6 px-2.5 py-0.5 text-xs">{x}</li>{/each}
               </ul>
             {/if}
           </li>

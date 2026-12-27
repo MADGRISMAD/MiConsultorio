@@ -62,7 +62,7 @@
       {#if unit}<text x={W - pad.r} y="11" font-size="11" text-anchor="end" class="fill-app-muted">{unit}</text>{/if}
     </svg>
     {#if geo.band}
-      <p class="mt-1 flex items-center gap-2 text-xs text-app-muted"><span class="inline-block h-3 w-5 rounded-sm bg-app-accent/25"></span>Rango de referencia del último resultado: {rangeText(last.ref_low, last.ref_high)} {unit}</p>
+      <p class="mt-1 flex items-center gap-2 text-xs text-app-muted"><span class="inline-block h-3 w-5 rounded-sm bg-app-primary/20"></span>Rango de referencia del último resultado: {rangeText(last.ref_low, last.ref_high)} {unit}</p>
     {:else}
       <p class="mt-1 text-xs text-app-muted">Estos resultados no traen rango de referencia.</p>
     {/if}
