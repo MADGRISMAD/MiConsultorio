@@ -26,7 +26,7 @@
   {#if ld.error}
     <Alert class="mt-4">{ld.error}</Alert>
   {:else if !post}
-    <section class="card mt-4"><LoadingRows /></section>
+    <section><LoadingRows /></section>
   {:else}
     <div class="card mt-4 p-5 text-sm">
       <p class="flex flex-wrap items-center gap-2">
@@ -37,8 +37,8 @@
       <p class="mt-1 text-app-muted">Dirección: <span class="text-app-ink">/blog/{post.slug}</span></p>
     </div>
     <!-- con los colores del sitio público, en claro -->
-    <div class="landing mt-4 rounded-[24px] bg-paper px-5 py-10 font-body text-ink sm:px-10" data-theme="light">
-      <p class="font-mono text-[11px] uppercase tracking-[0.16em] text-signal">{post.category}</p>
+    <div class="landing mt-4 rounded-2xl bg-paper px-5 py-10 font-body text-ink sm:px-10" data-theme="light">
+      <p class="font-mono text-xs text-signal">{post.category}</p>
       <h1 class="mt-4 font-display text-[clamp(2.2rem,5vw,4rem)] font-normal leading-[0.95] tracking-[-0.03em]">{post.title}</h1>
       <p class="mt-5 max-w-2xl text-lg leading-relaxed text-ink-soft">{post.excerpt}</p>
       <div class="mt-10 max-w-[44rem] border-t border-ink/10 pt-10">

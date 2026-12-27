@@ -67,10 +67,10 @@
 {#if ld.error}
   <Alert>{ld.error}</Alert>
 {:else if !data}
-  <section class="card"><LoadingRows /></section>
+  <section><LoadingRows /></section>
 {:else}
   <div class="grid gap-4 lg:grid-cols-[minmax(0,1fr)_22rem]">
-    <section class="card p-5">
+    <section class="border-t border-app-ink/14 pb-3 pt-6">
       <h2 class="font-semibold">Escritura automática</h2>
       {#if !data.ai_ready}
         <Alert class="mt-3">La IA no está configurada en el servidor (falta GEMINI_API_KEY). Sin ella no se escriben artículos.</Alert>
@@ -102,7 +102,7 @@
     </section>
 
     {#if isAdmin && data.ai_ready}
-      <form class="card p-5" onsubmit={generate}>
+      <form class="border-t border-app-ink/14 pb-3 pt-6" onsubmit={generate}>
         <h2 class="font-semibold">Escribir uno ahora</h2>
         <label class="label mt-3" for="blog-topic">Tema (opcional)</label>
         <textarea id="blog-topic" class="field" rows="3" maxlength="300" bind:value={topic} placeholder="Vacío: toma el siguiente tema del calendario. Ej.: Cómo cobrar consultas de seguimiento"></textarea>
@@ -120,7 +120,7 @@
     {#if data.posts.length === 0}
       <EmptyState icon="file" title="Todavía no hay artículos" text="El primero se escribe el próximo lunes o jueves, o pídelo ahora." />
     {:else}
-      <ul class="divide-y divide-app-ink/8">
+      <ul class="divide-y divide-app-ink/12">
         {#each data.posts as p (p.id)}
           <li class="flex flex-wrap items-center gap-x-4 gap-y-2 px-5 py-4">
             <div class="min-w-0 flex-1">
