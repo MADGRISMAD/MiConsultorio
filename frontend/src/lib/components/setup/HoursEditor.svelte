@@ -16,11 +16,11 @@
 <fieldset>
   <legend class="label">Días y horario de atención</legend>
   <div class="mb-3 flex flex-wrap gap-2">
-    <button type="button" class="btn-secondary !min-h-8 !px-3.5 text-[13px]" onclick={() => preset(5, '09:00', '18:00')}>Lun–Vie 9:00–18:00</button>
-    <button type="button" class="btn-secondary !min-h-8 !px-3.5 text-[13px]" onclick={() => preset(5, '09:00', '18:00', '14:00')}>Lun–Vie + Sáb medio día</button>
-    <button type="button" class="btn-secondary !min-h-8 !px-3.5 text-[13px]" onclick={() => preset(7, '08:00', '20:00')}>Todos los días</button>
+    <button type="button" class="btn-secondary !px-3.5 text-[13px]" onclick={() => preset(5, '09:00', '18:00')}>Lun–Vie 9:00–18:00</button>
+    <button type="button" class="btn-secondary !px-3.5 text-[13px]" onclick={() => preset(5, '09:00', '18:00', '14:00')}>Lun–Vie + Sáb medio día</button>
+    <button type="button" class="btn-secondary !px-3.5 text-[13px]" onclick={() => preset(7, '08:00', '20:00')}>Todos los días</button>
   </div>
-  <ul class="divide-y divide-app-ink/8 overflow-hidden rounded-xl border border-app-ink/10">
+  <ul class="divide-y divide-app-ink/10 overflow-hidden rounded-2xl border border-app-ink/14">
     {#each WEEKDAYS as [key, label]}
       {@const h = settings.hours[key]}
       <li class="flex flex-wrap items-center gap-x-4 gap-y-2 px-3 py-2.5 sm:px-4 {h.open ? '' : 'bg-app-ink/[0.03]'}">
@@ -43,12 +43,12 @@
   </ul>
 </fieldset>
 
-<fieldset class="mt-6">
+<fieldset class="mt-8">
   <legend class="label">Duración normal de una cita</legend>
   <p class="hint mb-3 !mt-0">Al agendar, la hora de fin se propone sola. Siempre puedes cambiarla.</p>
   <div class="flex flex-wrap items-center gap-2">
     {#each DURATIONS as m}
-      <button type="button" aria-pressed={settings.appointment_minutes === m} class="rounded-full px-4 py-1.5 text-sm font-medium transition {settings.appointment_minutes === m ? 'bg-app-ink text-app-surface' : 'bg-app-ink/6 text-app-muted hover:bg-app-ink/10 hover:text-app-ink'}" onclick={() => (settings.appointment_minutes = m)}>{m} min</button>
+      <button type="button" aria-pressed={settings.appointment_minutes === m} class="min-h-10 rounded-xl px-4 text-sm font-medium ring-inset transition-colors {settings.appointment_minutes === m ? 'bg-app-primary/8 text-app-ink ring-2 ring-app-primary' : 'text-app-muted ring-1 ring-app-ink/20 hover:bg-app-surface hover:text-app-ink'}" onclick={() => (settings.appointment_minutes = m)}>{m} min</button>
     {/each}
     <label class="ml-1 flex items-center gap-2 text-sm text-app-muted">
       Otra
