@@ -33,7 +33,7 @@
 {#if error}
   <Alert>{error}</Alert>
 {:else if !data}
-  <div class="card"><LoadingRows /></div>
+  <div><LoadingRows /></div>
 {:else}
   {@const c = data.counts}
   <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -43,37 +43,37 @@
       { label: 'Requieren pago', value: (c.past_due ?? 0) + (c.trial_expired ?? 0), hint: `${c.trial_expired ?? 0} con prueba vencida`, state: 'past_due' },
       { label: 'Suspendidos', value: c.suspended ?? 0, hint: 'sin acceso', state: 'suspended' }
     ] as k}
-      <a href="/plataforma/negocios?state={k.state}" class="card p-5 transition hover:-translate-y-0.5 hover:ring-1 hover:ring-app-primary/30">
+      <a href="/plataforma/negocios?state={k.state}" class="transition-colors hover:text-app-primary">
         <p class="section-title">{k.label}</p>
-        <p class="display mt-3 text-6xl leading-none tabular-nums">{k.value}</p>
+        <p class="cifra mt-1 text-3xl">{k.value}</p>
         <p class="mt-2 text-sm text-app-muted">{k.hint}</p>
       </a>
     {/each}
   </div>
 
   {#if data.mrr !== undefined}
-    <div class="mt-4 grid gap-4 sm:grid-cols-2">
-      <div class="card p-5">
+    <div class="cifras mb-6">
+      <div>
         <p class="section-title">Ingreso mensual estimado</p>
-        <p class="display mt-3 text-5xl leading-none tabular-nums">{money(data.mrr)}</p>
+        <p class="cifra mt-1 text-3xl">{money(data.mrr)}</p>
         <p class="mt-2 text-sm text-app-muted">Suma de los planes activos de pago, al precio de lista.</p>
       </div>
-      <div class="card p-5">
+      <div>
         <p class="section-title">Cobrado este mes</p>
-        <p class="display mt-3 text-5xl leading-none tabular-nums">{moneyCents(data.paid_this_month_cents ?? 0)}</p>
+        <p class="cifra mt-1 text-3xl">{moneyCents(data.paid_this_month_cents ?? 0)}</p>
         <p class="mt-2 text-sm text-app-muted">Pagos registrados a mano en la plataforma.</p>
       </div>
     </div>
   {/if}
 
   <div class="mt-4 grid gap-4 lg:grid-cols-[1.3fr_1fr]">
-    <section class="card p-5 sm:p-6" aria-labelledby="att">
-      <h2 id="att" class="display text-3xl">Necesita tu atención</h2>
+    <section aria-labelledby="att">
+      <h2 id="att" class="display border-b border-app-ink/14 pb-2.5 text-2xl">Necesita tu atención</h2>
       <p class="mt-1 text-sm text-app-muted">Lo más urgente primero.</p>
       {#if data.attention.length === 0}
-        <p class="mt-5 flex items-center gap-2 rounded-xl bg-app-accent/10 px-4 py-6 text-sm text-app-accent"><Icon name="check" size={18} stroke={2.4} />Todo al corriente. Nada pendiente.</p>
+        <p class="flex items-center gap-2 py-5 text-[15px] text-app-success"><Icon name="check" size={18} stroke={2.4} />Todo al corriente. Nada pendiente.</p>
       {:else}
-        <ul class="mt-4 divide-y divide-app-ink/8">
+        <ul class="mt-4 divide-y divide-app-ink/12">
           {#each data.attention as a}
             <li class="flex flex-wrap items-center gap-3 py-3">
               <Avatar name={a.clinic_name} size={38} />
@@ -89,15 +89,15 @@
       {/if}
     </section>
 
-    <section class="card p-5 sm:p-6" aria-labelledby="rec">
-      <h2 id="rec" class="display text-3xl">Altas recientes</h2>
+    <section aria-labelledby="rec">
+      <h2 id="rec" class="display border-b border-app-ink/14 pb-2.5 text-2xl">Altas recientes</h2>
       {#if data.recent.length === 0}
-        <p class="mt-5 rounded-xl bg-app-ink/5 px-4 py-6 text-center text-sm text-app-muted">Aún no hay negocios.</p>
+        <p class="py-5 text-[15px] text-app-muted">Aún no hay negocios.</p>
       {:else}
-        <ul class="mt-4 divide-y divide-app-ink/8">
+        <ul class="mt-4 divide-y divide-app-ink/12">
           {#each data.recent as r}
             <li>
-              <a href="/plataforma/negocios/{r.id}" class="flex items-center gap-3 rounded-lg py-3 transition hover:bg-app-ink/[0.03]">
+              <a href="/plataforma/negocios/{r.id}" class="flex items-center gap-3 py-3 transition-colors hover:text-app-primary">
                 <Avatar name={r.name} size={38} />
                 <span class="min-w-0 flex-1">
                   <span class="block truncate font-semibold">{r.name}</span>
