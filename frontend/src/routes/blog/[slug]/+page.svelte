@@ -105,7 +105,7 @@
   <Nav home="/" />
 
   <main class="mx-auto max-w-6xl px-5 pb-24 pt-32 sm:px-8 sm:pt-40">
-    <a href="/blog" class="group inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-ink-soft transition-colors hover:text-ink">
+    <a href="/blog" class="group inline-flex items-center gap-2 text-sm font-medium text-ink-soft transition-colors hover:text-ink">
       <svg viewBox="0 0 24 24" class="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-x-0.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6" /></svg>
       Todos los artículos
     </a>
@@ -121,7 +121,7 @@
     {:else if post}
       <article class="mt-10">
         <header class="max-w-4xl">
-          <p class="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] uppercase tracking-[0.16em] text-ink-soft">
+          <p class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-medium text-ink-soft">
             <span class="text-signal">{post.category || 'Blog'}</span>
             <span aria-hidden="true" class="h-1 w-1 rounded-full bg-ink/25"></span>
             <time datetime={post.published_at ?? post.created_at}>{blogDate(post.published_at ?? post.created_at)}</time>
@@ -133,7 +133,7 @@
         </header>
 
         {#if post.image}
-          <img src={post.image.url} alt={post.image.alt} width="1376" height="768" loading="eager" fetchpriority="high" decoding="async" class="mt-10 aspect-video w-full max-w-4xl rounded-[26px] border border-ink/10 bg-ink/5 object-cover" />
+          <img src={post.image.url} alt={post.image.alt} width="1376" height="768" loading="eager" fetchpriority="high" decoding="async" class="mt-10 aspect-video w-full max-w-4xl rounded-xl border border-ink/10 bg-ink/5 object-cover" />
         {/if}
 
         <div class="mt-12 grid gap-12 border-t border-ink/10 pt-12 lg:grid-cols-[minmax(0,1fr)_17rem] lg:gap-16">
@@ -142,7 +142,7 @@
           </div>
 
           <aside class="lg:sticky lg:top-28 lg:self-start">
-            <div class="l-deep rounded-[24px] bg-ink p-6 text-paper">
+            <div class="rounded-xl bg-ink p-6 text-paper">
               <p class="font-display text-[26px] leading-[1.05]">Tu consultorio, <span class="text-signal">en orden.</span></p>
               <p class="mt-3 text-[14px] leading-relaxed text-paper/70">Agenda, expedientes, recordatorios y cobros en un solo lugar. Para dentistas, médicos, nutriólogos, veterinarias y más.</p>
               <a href={registerHref} class="mt-5 inline-flex h-11 w-full items-center justify-center rounded-full bg-signal text-[14px] font-medium text-white transition-colors hover:bg-paper hover:text-ink">Probar gratis</a>

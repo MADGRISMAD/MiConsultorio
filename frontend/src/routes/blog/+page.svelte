@@ -60,7 +60,7 @@
   <Nav home="/" />
 
   <main class="mx-auto max-w-6xl px-5 pb-28 pt-32 sm:px-8 sm:pt-40">
-    <p class="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-ink-soft">
+    <p class="flex items-center gap-2 text-sm font-medium text-ink-soft">
       <span class="h-1.5 w-1.5 rounded-full bg-signal"></span>Blog
     </p>
     <h1 class="mt-6 font-display text-[clamp(3rem,10vw,6.5rem)] font-normal leading-[0.92] tracking-[-0.035em]">
@@ -71,7 +71,7 @@
     <div class="mx-auto mt-14 max-w-[44rem] border-t border-ink/10 pt-12">
       {#if posts === null}
         <div class="grid gap-4 md:grid-cols-2" aria-hidden="true">
-          {#each [0, 1, 2] as i}<div class="h-64 animate-pulse rounded-[26px] bg-ink/5 {i === 0 ? 'md:col-span-2' : ''}"></div>{/each}
+          {#each [0, 1, 2] as i}<div class="h-64 animate-pulse rounded-xl bg-ink/5 {i === 0 ? 'md:col-span-2' : ''}"></div>{/each}
         </div>
       {:else if posts.length}
         <ul class="grid gap-4">

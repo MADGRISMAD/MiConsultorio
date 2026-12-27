@@ -8,11 +8,11 @@
   <!-- Con portada (artículos de Faro): fila con miniatura -->
   <a
     href="/blog/{post.slug}"
-    class="group flex h-full flex-col gap-5 overflow-hidden rounded-[26px] border border-ink/10 bg-panel/70 p-4 transition-[border-color,transform,box-shadow] duration-300 ease-out-strong hover:-translate-y-0.5 hover:border-ink/25 hover:shadow-[0_24px_48px_-28px_rgba(11,37,64,0.35)] sm:flex-row sm:items-center sm:gap-6 sm:p-5"
+    class="group flex h-full flex-col gap-5 overflow-hidden rounded-xl border border-ink/10 bg-panel/70 p-4 transition-[border-color,transform,box-shadow] duration-300 ease-out-strong hover:border-ink/25 sm:flex-row sm:items-center sm:gap-6 sm:p-5"
   >
     <img src={post.image.url} alt={post.image.alt} width="1376" height="768" loading={featured ? 'eager' : 'lazy'} fetchpriority={featured ? 'high' : 'auto'} decoding="async" class="aspect-video w-full flex-none rounded-[18px] bg-ink/5 object-cover sm:w-60" />
     <div class="min-w-0">
-      <p class="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] uppercase tracking-[0.16em] text-ink-soft">
+      <p class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-medium text-ink-soft">
         <span class="text-signal">{post.category || 'Blog'}</span>
         <span aria-hidden="true" class="h-1 w-1 rounded-full bg-ink/25"></span>
         <span>{post.reading_minutes} min de lectura</span>
@@ -25,13 +25,13 @@
 {:else}
 <a
   href="/blog/{post.slug}"
-  class="group relative flex h-full flex-col justify-between overflow-hidden rounded-[26px] border border-ink/10 bg-panel/70 p-6 transition-[border-color,transform,box-shadow] duration-300 ease-out-strong hover:-translate-y-0.5 hover:border-ink/25 hover:shadow-[0_24px_48px_-28px_rgba(11,37,64,0.35)] sm:p-8"
+  class="group relative flex h-full flex-col justify-between overflow-hidden rounded-xl border border-ink/10 bg-panel/70 p-6 transition-[border-color,transform,box-shadow] duration-300 ease-out-strong hover:border-ink/25 sm:p-8"
 >
   {#if featured}
     <span aria-hidden="true" class="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-signal/10 blur-3xl"></span>
   {/if}
   <div class="relative">
-    <p class="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] uppercase tracking-[0.16em] text-ink-soft">
+    <p class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-medium text-ink-soft">
       <span class="text-signal">{post.category || 'Blog'}</span>
       <span aria-hidden="true" class="h-1 w-1 rounded-full bg-ink/25"></span>
       <span>{post.reading_minutes} min de lectura</span>

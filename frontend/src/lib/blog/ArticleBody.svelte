@@ -30,8 +30,8 @@
         {/each}
       </svelte:element>
     {:else if b.type === 'tip'}
-      <aside class="mt-8 rounded-[20px] border border-mint/25 bg-mint-soft/60 px-5 py-4 sm:px-6 sm:py-5">
-        <p class="font-mono text-[11px] uppercase tracking-[0.16em] text-mint">Consejo</p>
+      <aside class="mt-8 rounded-xl border border-mint/25 bg-mint-soft/60 px-5 py-4 sm:px-6 sm:py-5">
+        <p class="text-sm font-medium text-mint">Consejo</p>
         <p class="mt-2 text-ink [text-wrap:pretty]"><Rich text={b.text ?? ''} /></p>
       </aside>
     {/if}
