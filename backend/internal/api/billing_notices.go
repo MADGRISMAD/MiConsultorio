@@ -2,8 +2,6 @@ package api
 
 import (
 	"context"
-	"fmt"
-	"html"
 	"log"
 	netmail "net/mail"
 	"strings"
@@ -97,16 +95,15 @@ func (s *Server) sendTeam(subject string, lines [][2]string, footer, clinicID st
 		return
 	}
 	link := s.appLink("/plataforma/negocios/" + clinicID)
-	text, rows := "", ""
+	text := ""
 	for _, l := range lines {
-		if l[1] == "" {
-			continue
+		if l[1] != "" {
+			text += l[0] + ": " + l[1] + "\n"
 		}
-		text += l[0] + ": " + l[1] + "\n"
-		rows += fmt.Sprintf("<tr><td style=\"padding:4px 12px 4px 0;color:#5d6e7d\">%s</td><td style=\"padding:4px 0\">%s</td></tr>", html.EscapeString(l[0]), html.EscapeString(l[1]))
 	}
 	text += "\n" + footer + "\n" + link + "\n"
-	body := "<table style=\"font:14px system-ui,sans-serif\">" + rows + "</table><p>" + html.EscapeString(footer) + " <a href=\"" + html.EscapeString(link) + "\">Ver el negocio en plataforma</a>.</p>"
+	title, _, _ := strings.Cut(subject, " · ")
+	body := layoutNote(title, mailRows(lines)+"<p style=\"margin:0\">"+esc(footer)+"</p>"+button(link, "Ver el negocio"), teamNote)
 	s.sendMail(mail.Message{To: []string{to}, Cc: cc, Subject: subject, Text: text, HTML: body})
 }
 

@@ -140,7 +140,7 @@ func (a apptInfo) calendarHTML() string {
 		return ""
 	}
 	return `<p style="margin:14px 0 0;font-size:14px">📅 ` + smallLink(a.googleCalendarURL(), "Agregar a Google Calendar") +
-		` <span style="color:#7a8b9b">· o abre el archivo adjunto «cita.ics» (Outlook, Apple Calendar).</span></p>`
+		` <span style="color:#5a6a7a">· o abre el archivo adjunto «cita.ics» (Outlook, Apple Calendar).</span></p>`
 }
 
 func (a apptInfo) calendarText() string {

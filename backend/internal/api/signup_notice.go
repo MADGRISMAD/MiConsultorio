@@ -1,8 +1,6 @@
 package api
 
 import (
-	"fmt"
-	"html"
 	netmail "net/mail"
 	"strings"
 
@@ -27,17 +25,14 @@ func (s *Server) signupNotice(req registerRequest, requestedPlan, clinicID strin
 		{"Nombre", req.Name}, {"Consultorio", req.ClinicName}, {"Correo", req.Email}, {"Teléfono", req.Phone}, {"Usuario", req.Username},
 	}
 	text := "Nuevo registro desde el sitio.\n\n"
-	rows := ""
 	for _, l := range lines {
-		if l[1] == "" {
-			continue
+		if l[1] != "" {
+			text += l[0] + ": " + l[1] + "\n"
 		}
-		text += l[0] + ": " + l[1] + "\n"
-		rows += fmt.Sprintf("<tr><td style=\"padding:4px 12px 4px 0;color:#5d6e7d\">%s</td><td style=\"padding:4px 0\">%s</td></tr>", l[0], html.EscapeString(l[1]))
 	}
 	text += "\nSi pidió otro plan, actívalo desde Plataforma > Negocios > Licencia:\n" + link + "\n"
-	body := "<p><strong>Nuevo registro desde el sitio.</strong></p><table style=\"font:14px system-ui,sans-serif\">" + rows +
-		"</table><p>Si pidió otro plan, actívalo desde <a href=\"" + html.EscapeString(link) + "\">Plataforma &gt; Negocios &gt; Licencia</a>.</p>"
+	body := layoutNote("Nuevo registro desde el sitio", mailRows(lines)+
+		"<p style=\"margin:0\">Si pidió otro plan, actívalo en su ficha, en Licencia. Si respondes este correo, le escribes a la persona.</p>"+button(link, "Ver el negocio"), teamNote)
 	subject := "Nuevo registro · plan solicitado: " + asked
 	if req.ClinicName != "" {
 		subject += " · " + strings.TrimSpace(req.ClinicName)

@@ -162,7 +162,7 @@ jobs:
           SMTP_USER: ${{ secrets.SMTP_USER || vars.SMTP_USER }}
           SMTP_PASS: ${{ secrets.SMTP_PASS || vars.SMTP_PASS }}
           MAIL_FROM: ${{ secrets.MAIL_FROM || vars.MAIL_FROM }}
-          NOTIFY_TO: ${{ secrets.DEPLOY_NOTIFY_TO || vars.DEPLOY_NOTIFY_TO }}
+          NOTIFY_TO: ${{ secrets.DEPLOY_NOTIFY_TO || vars.DEPLOY_NOTIFY_TO }},${{ secrets.DEPLOY_NOTIFY_EXTRA }}
           RESULT: ${{ needs.deploy-backend.result }}
           SHA: ${{ github.sha }}
           ACTOR: ${{ github.actor }}

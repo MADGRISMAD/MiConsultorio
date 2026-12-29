@@ -177,7 +177,7 @@ func (s *Server) birthdayMail(clinic string, b birthdayRow, age int) (subject, t
 	subject = title + " · " + clinic
 	text = lead + "\n\n" + wish + "\n\nSi ya no quieres recibir correos de " + clinic + ", date de baja aquí:\n" + link + "\n"
 	body := `<p style="margin:0 0 10px;font-size:16px">` + esc(lead) + `</p><p style="margin:0 0 10px;font-size:16px">` + esc(wish) + `</p>` +
-		`<p style="font-size:13px;color:#7a8b9b;margin:18px 0 0">Si ya no quieres recibir correos de ` + esc(clinic) + `, ` + smallLink(link, "date de baja aquí") + `.</p>`
+		`<p style="font-size:13px;color:#5a6a7a;margin:18px 0 0">Si ya no quieres recibir correos de ` + esc(clinic) + `, ` + smallLink(link, "date de baja aquí") + `.</p>`
 	return subject, text, layout(title, body)
 }
 

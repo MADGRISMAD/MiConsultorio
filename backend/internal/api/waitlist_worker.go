@@ -420,6 +420,6 @@ func (s *Server) wlOfferMail(c *bookingClinic, e wlEntry, pro bookable, date, st
 		". Acéptalo o recházalo aquí:\n" + link + "\n\nRecibes este aviso porque pediste que te avisáramos si se liberaba un lugar.\n"
 	body := `<p style="margin:0 0 8px">` + esc(hello) + `, se liberó un lugar para ti en <strong>` + esc(c.Name) + `</strong>.</p>` + info.details() +
 		`<p style="margin:12px 0">Lo guardamos para ti hasta las <strong>` + esc(until) + `</strong>.</p>` + button(link, "Ver y aceptar el lugar") +
-		`<p style="font-size:13px;color:#7a8b9b;margin:14px 0 0">Recibes este aviso porque pediste que te avisáramos si se liberaba un lugar.</p>`
+		`<p style="font-size:13px;color:#5a6a7a;margin:14px 0 0">Recibes este aviso porque pediste que te avisáramos si se liberaba un lugar.</p>`
 	s.sendMail(mail.Message{To: []string{e.Email}, Subject: subject, Text: text, HTML: layout("Se liberó un lugar", body)})
 }

@@ -19,7 +19,7 @@ FROM="$(printf '%s' "$FROM" | tr -d '\r\n')"
 
 # Destinatarios: aceptan comas, espacios o saltos de línea. Nunca van en el cuerpo ni en las cabeceras
 # visibles: el mensaje se envía "a" la propia cuenta y los demás reciben copia oculta.
-mapfile -t RCPT < <(printf '%s' "$NOTIFY_TO" | tr ',;\r\n' '\n\n\n\n' | tr -d ' "'"'" | sed '/^$/d' | grep -E '^[^@<>]+@[^@<>]+$' || true)
+mapfile -t RCPT < <(printf '%s' "$NOTIFY_TO" | tr ',;\r\n' '\n\n\n\n' | tr -d ' "'"'" | sed '/^$/d' | { grep -E '^[^@<>]+@[^@<>]+$' || true; } | awk '!v[tolower($0)]++')
 if [ "${#RCPT[@]}" -eq 0 ]; then
   echo "::warning::DEPLOY_NOTIFY_TO no tiene ningún correo válido."
   exit 0
@@ -31,54 +31,46 @@ ts="$(TZ=America/Tijuana date '+%-d|%-m|%Y|%H:%M|')"
 IFS='|' read -r d m y hm _ <<<"$ts"
 WHEN="$d ${MONTHS[$((m-1))]} $y · $hm h · Tijuana"
 
+APP_URL="${APP_URL:-https://caresia.mx}"
+APP="$(printf '%s' "$APP_URL" | html_escape)"
+RUN="$(printf '%s' "${RUN_URL:-}" | html_escape)"
+btn() { printf '<a href="%s" style="display:inline-block;margin:0 8px 8px 0;padding:13px 24px;border-radius:999px;border:1px solid #0b2540;background:%s;color:%s;font-weight:600;text-decoration:none">%s</a>' "$1" "$2" "$3" "$4"; }
+
 if [ "${RESULT:-}" = "success" ]; then
-  SUBJECT="✅ Caresia está en producción"
-  TITLE="Caresia ya está en el aire"
-  PILL="EN PRODUCCIÓN"; PILL_BG="#0F9E8E"
-  INTRO="El servicio quedó publicado y la API respondió. Revisa que la agenda, los expedientes y los cobros funcionen como esperas."
+  SUBJECT="Deploy listo · Caresia"
+  TITLE="Caresia ya está publicada"; TITLE_COLOR="#0b2540"
+  INTRO="El cambio ya está en línea y el servicio responde."
+  BUTTONS="$(btn "$APP" "#0b2540" "#ffffff" "Abrir Caresia")$(btn "$RUN" "#ffffff" "#0b2540" "Ver el registro")"
 else
-  SUBJECT="❌ Caresia: el deploy falló"
-  TITLE="El deploy no terminó bien"
-  PILL="REQUIERE ATENCIÓN"; PILL_BG="#C2410C"
-  INTRO="La publicación no se completó. La versión anterior sigue en producción. Abre el registro para ver en qué paso falló."
+  SUBJECT="Deploy falló · Caresia"
+  TITLE="El deploy falló"; TITLE_COLOR="#b8282c"
+  INTRO="El cambio no se publicó bien. Abre el registro para ver en qué paso falló."
+  BUTTONS="$(btn "$RUN" "#0b2540" "#ffffff" "Ver el registro")"
 fi
 
 SHORT="${SHA:0:7}"
-MSG_HTML="$(printf '%s' "${COMMIT_MSG:-}" | html_escape | sed ':a;N;$!ba;s/\n/<br>/g')"
-row() { printf '<tr><td style="padding:11px 0;border-bottom:1px solid #dfe8ef;font:600 10px/1.2 Menlo,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:#6b7f90;width:34%%">%s</td><td style="padding:11px 0;border-bottom:1px solid #dfe8ef;font:600 15px/1.35 Segoe UI,Helvetica,Arial,sans-serif;color:#0B2540">%s</td></tr>' "$1" "$2"; }
-ROWS="$(row Servicio Caresia)$(row Repositorio "$(printf '%s' "${REPO:-}" | html_escape)")$(row Rama "$(printf '%s' "${BRANCH:-main}" | html_escape)")$(row SHA "$SHORT")$(row Autor "$(printf '%s' "${AUTHOR:-$ACTOR}" | html_escape)")$(row Publicó "$(printf '%s' "${ACTOR:-}" | html_escape)")$(row Fecha "$WHEN")"
-APP_URL="${APP_URL:-https://caresia.mx}"
-APP="$(printf '%s' "${APP_URL:-}" | html_escape)"
-RUN="$(printf '%s' "${RUN_URL:-}" | html_escape)"
+CHANGE="$(printf '%s\n' "${COMMIT_MSG:-}" | sed -n 1p)"
+row() { printf '<tr><td style="padding:9px 14px 9px 0;border-bottom:1px solid #c9d5df;color:#5a6a7a;vertical-align:top;width:34%%">%s</td><td style="padding:9px 0;border-bottom:1px solid #c9d5df;color:#0b2540;font-weight:600;word-break:break-word">%s</td></tr>' "$1" "$(printf '%s' "$2" | html_escape)"; }
+ROWS="$(row Cambio "$CHANGE")$(row Versión "$SHORT")$(row "Lo subió" "${AUTHOR:-${ACTOR:-}}")$(row Fecha "$WHEN")"
 
+# Mismo diseño que los correos de la app (backend/internal/api/emails.go, layout).
 HTML="$(cat <<EOF
-<!doctype html><html lang="es"><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>@media only screen and (max-width:480px){.px{padding-left:18px!important;padding-right:18px!important}.ttl{font-size:19px!important}}</style></head><body style="margin:0;background:#e9f0f6;font-family:Segoe UI,Helvetica,Arial,sans-serif;color:#0B2540">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#e9f0f6;padding:28px 10px"><tr><td align="center">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:620px;border-radius:18px;overflow:hidden;background:#F4F8FB">
-  <tr><td class="px" style="background:#0B2540;padding:26px 28px 22px">
-    <div style="font:600 10px/1 Menlo,Consolas,monospace;letter-spacing:.2em;color:#7fb4ec">SISTEMA INTERNO</div>
-    <table role="presentation" cellpadding="0" cellspacing="0" style="margin-top:14px"><tr>
-      <td style="padding:0 12px 0 0;vertical-align:middle"><img src="cid:caresia-logo" width="44" height="44" alt="" style="display:block;border:0;border-radius:11px"></td>
-      <td style="vertical-align:middle;font:600 28px/1 Georgia,'Times New Roman',serif;color:#F4F8FB;letter-spacing:-.01em">Caresia<span style="color:#56A4F0">.</span></td>
-    </tr></table>
-    <div style="width:42px;height:3px;background:#1673D1;margin:16px 0 14px;border-radius:2px"></div>
-    <div class="ttl" style="font:600 22px/1.25 Georgia,'Times New Roman',serif;color:#ffffff">${TITLE}</div>
-  </td></tr>
-  <tr><td class="px" style="background:${PILL_BG};padding:9px 28px;font:700 11px/1 Menlo,Consolas,monospace;letter-spacing:.16em;color:#ffffff">${PILL}</td></tr>
-  <tr><td class="px" style="padding:24px 28px 8px;font-size:15px;line-height:1.55;color:#33475b">${INTRO}</td></tr>
-  <tr><td class="px" style="padding:8px 28px 6px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#e4edf5;border-radius:12px;padding:4px 18px"><tr><td>
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0">${ROWS}</table>
-  </td></tr></table></td></tr>
-  <tr><td class="px" style="padding:18px 28px 4px">
-    <div style="font:600 10px/1 Menlo,Consolas,monospace;letter-spacing:.16em;color:#6b7f90;margin-bottom:8px">MENSAJE DEL COMMIT</div>
-    <div style="border-left:3px solid #1673D1;background:#ffffff;border-radius:0 10px 10px 0;padding:12px 14px;font-size:14px;line-height:1.5;color:#33475b">${MSG_HTML}</div>
-  </td></tr>
-  <tr><td class="px" style="padding:22px 28px 6px">
-    <a href="${APP}" style="display:inline-block;background:#0B2540;color:#ffffff;text-decoration:none;font:700 14px/1 Segoe UI,Helvetica,Arial,sans-serif;padding:14px 22px;border-radius:12px;margin:0 8px 8px 0">Abrir producción</a>
-    <a href="${RUN}" style="display:inline-block;background:#dbe7f2;color:#0B2540;text-decoration:none;font:700 14px/1 Segoe UI,Helvetica,Arial,sans-serif;padding:14px 22px;border-radius:12px;margin:0 0 8px">Ver el registro</a>
-  </td></tr>
-  <tr><td class="px" style="padding:20px 28px 26px"><div style="border-top:1px solid #dfe8ef;padding-top:14px;font-size:12px;line-height:1.5;color:#6b7f90">Aviso automático del equipo de Caresia. Tus pacientes y clientes no reciben este correo.<div style="margin-top:8px;font:600 15px/1 Georgia,'Times New Roman',serif;color:#0B2540">Caresia<span style="color:#1673D1">.</span></div><div style="font:10px/1.4 Menlo,Consolas,monospace;letter-spacing:.1em;color:#8da0b0;margin-top:3px">operación · ${y}</div></div></td></tr>
-</table></td></tr></table></body></html>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"></head><body style="margin:0;background:#eef3f7;font-family:'Instrument Sans','Segoe UI',Helvetica,Arial,sans-serif;color:#0b2540">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#eef3f7"><tr><td align="center" style="padding:28px 12px 32px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border:1px solid #0b2540;text-align:left">
+<tr><td style="padding:22px 28px 18px"><table role="presentation" cellpadding="0" cellspacing="0"><tr>
+<td style="padding:0 12px 0 0;vertical-align:middle"><img src="https://caresia.mx/apple-touch-icon.png" width="40" height="40" alt="" style="display:block;border:0"></td>
+<td style="vertical-align:middle;font-family:'STIX Two Text',Georgia,'Times New Roman',serif;font-size:26px;line-height:1;color:#0b2540">Caresia</td></tr></table></td></tr>
+<tr><td style="padding:0 28px"><div style="border-top:3px solid #0b2540;border-bottom:1px solid #0b2540;height:3px;font-size:0;line-height:0">&nbsp;</div></td></tr>
+<tr><td style="padding:26px 28px 12px;font-family:'STIX Two Text',Georgia,'Times New Roman',serif;font-size:29px;line-height:1.2;color:${TITLE_COLOR}">${TITLE}</td></tr>
+<tr><td style="padding:0 28px 26px;font-size:16px;line-height:1.6;color:#425468"><p style="margin:0 0 14px">${INTRO}</p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:8px 0 24px;border-collapse:collapse;border-top:1px solid #0b2540;font-size:15px;line-height:1.45">${ROWS}</table>
+${BUTTONS}</td></tr>
+</table>
+<p style="margin:18px 0 0;font-size:12px;line-height:1.5;color:#5a6a7a">Aviso automático para el equipo de Caresia.</p>
+<p style="margin:22px 0 0;font-size:12px;line-height:1.5;color:#5a6a7a">Un producto de</p>
+<p style="margin:4px 0 0"><a href="https://www.hyperionmkt.com" style="color:#5a6a7a;font-size:15px;font-weight:700;text-decoration:none"><img src="https://www.hyperionmkt.com/brand/hyperion-correo.png" width="104" height="27" alt="Hyperion" style="display:inline-block;border:0"></a></p>
+</td></tr></table></body></html>
 EOF
 )"
 
@@ -86,18 +78,13 @@ TEXT="${TITLE}
 
 ${INTRO}
 
-Servicio: Caresia
-Repositorio: ${REPO:-}
-Rama: ${BRANCH:-main}
-SHA: ${SHORT}
-Autor: ${AUTHOR:-$ACTOR}
-Publicó: ${ACTOR:-}
+Cambio: ${CHANGE}
+Versión: ${SHORT}
+Lo subió: ${AUTHOR:-${ACTOR:-}}
 Fecha: ${WHEN}
 
-Commit: $(printf '%s' "${COMMIT_MSG:-}" | head -n1)
-
-Abrir producción: ${APP_URL:-}
-Ver el registro: ${RUN_URL:-}
+Sitio: ${APP_URL}
+Registro: ${RUN_URL:-}
 "
 
 b64() { base64 -w0 | fold -w 76; }
@@ -117,11 +104,7 @@ fi
   printf 'MIME-Version: 1.0\r\n'
   printf 'Content-Type: multipart/alternative; boundary="%s"\r\n\r\n' "$BOUNDARY"
   printf -- '--%s\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n%s\r\n' "$BOUNDARY" "$(printf '%s' "$TEXT" | b64)"
-  REL="caresia-rel-$RANDOM"
-  printf -- '--%s\r\nContent-Type: multipart/related; boundary="%s"\r\n\r\n' "$BOUNDARY" "$REL"
-  printf -- '--%s\r\nContent-Type: text/html; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n%s\r\n' "$REL" "$(printf '%s' "$HTML" | b64)"
-  printf -- '--%s\r\nContent-Type: image/png; name="caresia.png"\r\nContent-Transfer-Encoding: base64\r\nContent-ID: <caresia-logo>\r\nContent-Disposition: inline; filename="caresia.png"\r\n\r\n%s\r\n' "$REL" "$(b64 < "$(dirname "$0")/caresia-logo.png")"
-  printf -- '--%s--\r\n' "$REL"
+  printf -- '--%s\r\nContent-Type: text/html; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n%s\r\n' "$BOUNDARY" "$(printf '%s' "$HTML" | b64)"
   printf -- '--%s--\r\n' "$BOUNDARY"
 } > mail.eml
 

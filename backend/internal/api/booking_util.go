@@ -142,25 +142,10 @@ func (s *Server) manageLink(token string, query string) string {
 }
 
 func (a apptInfo) details() string {
-	var b strings.Builder
-	b.WriteString(`<table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;background:#f4f8fb;border-radius:12px;padding:16px;margin:8px 0">`)
-	row := func(label, value string) {
-		if value == "" {
-			return
-		}
-		b.WriteString(`<tr><td style="padding:3px 12px 3px 0;font-size:13px;color:#7a8b9b;white-space:nowrap;vertical-align:top">` + esc(label) + `</td><td style="padding:3px 0;font-size:15px;color:#0b2540;font-weight:600">` + esc(value) + `</td></tr>`)
-	}
-	row("Mascota", a.PetName)
-	row("Fecha", longDateES(a.Start))
-	row("Hora", clockES(a.Start))
-	row("Consultorio", a.ClinicName)
-	row("Atiende", a.Professional)
-	row("Servicio", a.Service)
-	row("Videollamada", a.VideoURL)
-	row("Dirección", a.ClinicAddress)
-	row("Teléfono", a.ClinicPhone)
-	b.WriteString(`</table>`)
-	return b.String()
+	return mailRows([][2]string{
+		{"Mascota", a.PetName}, {"Fecha", longDateES(a.Start)}, {"Hora", clockES(a.Start)}, {"Consultorio", a.ClinicName}, {"Atiende", a.Professional},
+		{"Servicio", a.Service}, {"Videollamada", a.VideoURL}, {"Dirección", a.ClinicAddress}, {"Teléfono", a.ClinicPhone},
+	})
 }
 
 func (a apptInfo) detailsText() string {
@@ -211,7 +196,7 @@ func (s *Server) attendRow(token string) string {
 	return `<p style="margin:20px 0 6px;font-size:16px;font-weight:600">¿Asistirás a tu cita?</p><p style="margin:0 0 6px">` +
 		btn(s.manageLink(token, "accion=confirmar"), "Sí, asistiré", "#0b2540", "#ffffff") +
 		btn(s.manageLink(token, "accion=cancelar"), "No podré asistir", "#ffffff", "#0b2540") + `</p>` +
-		`<p style="margin:0;font-size:13px;color:#7a8b9b">Si no respondes, tu cita sigue agendada. ¿Prefieres otro día? ` + smallLink(s.manageLink(token, "accion=reagendar"), "Reagendar") + `.</p>`
+		`<p style="margin:0;font-size:13px;color:#5a6a7a">Si no respondes, tu cita sigue agendada. ¿Prefieres otro día? ` + smallLink(s.manageLink(token, "accion=reagendar"), "Reagendar") + `.</p>`
 }
 
 // reminderMail builds the reminder e-mail. note is the clinic's own text from the agenda settings.
@@ -234,7 +219,7 @@ func (s *Server) reminderMail(a apptInfo, note string) (subject, text, html stri
 	}
 	body += s.attendRow(a.Token) +
 		a.calendarHTML() +
-		`<p style="font-size:13px;color:#7a8b9b;margin:14px 0 0">Si ya no quieres recibir recordatorios, ` + smallLink(optout, "date de baja aquí") + `.</p>`
+		`<p style="font-size:13px;color:#5a6a7a;margin:14px 0 0">Si ya no quieres recibir recordatorios, ` + smallLink(optout, "date de baja aquí") + `.</p>`
 	return subject, text, layout("Recordatorio de tu cita", body)
 }
 

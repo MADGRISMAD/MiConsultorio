@@ -51,23 +51,53 @@ func (s *Server) appLink(path string) string {
 
 func esc(s string) string { return html.EscapeString(s) }
 
-// layout wraps content in a simple, mail-client-safe frame (tables and inline styles only).
+// mailHyperion signs every mail: Caresia is a Hyperion product.
+const mailHyperion = `<p style="margin:22px 0 0;font-size:12px;line-height:1.5;color:#5a6a7a">Un producto de</p>
+<p style="margin:4px 0 0"><a href="https://www.hyperionmkt.com" style="color:#5a6a7a;font-size:15px;font-weight:700;text-decoration:none"><img src="https://www.hyperionmkt.com/brand/hyperion-correo.png" width="104" height="27" alt="Hyperion" style="display:inline-block;border:0"></a></p>`
+
+// layout wraps content in the "engraved plate" frame: white sheet, navy ink, a double rule and serif titles
+// (mail-client-safe: tables and inline styles only).
 func layout(title, bodyHTML string) string {
-	return `<!doctype html><html lang="es"><body style="margin:0;background:#f4f8fb;font-family:Segoe UI,Helvetica,Arial,sans-serif;color:#0b2540">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f8fb;padding:24px 12px"><tr><td align="center">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#ffffff;border-radius:16px;padding:32px">
-<tr><td style="font-size:20px;font-weight:700;letter-spacing:-0.01em;color:#184e8c;padding-bottom:18px">Caresia</td></tr>
-<tr><td style="font-size:22px;font-weight:600;padding-bottom:12px">` + esc(title) + `</td></tr>
-<tr><td style="font-size:15px;line-height:1.55;color:#33475b">` + bodyHTML + `</td></tr>
+	return layoutNote(title, bodyHTML, "Recibes este correo porque se usó tu dirección en Caresia. Si no fuiste tú, puedes ignorarlo.")
+}
+
+func layoutNote(title, bodyHTML, note string) string {
+	return `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"></head><body style="margin:0;background:#eef3f7;font-family:'Instrument Sans','Segoe UI',Helvetica,Arial,sans-serif;color:#0b2540">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#eef3f7"><tr><td align="center" style="padding:28px 12px 32px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border:1px solid #0b2540;text-align:left">
+<tr><td style="padding:22px 28px 18px"><table role="presentation" cellpadding="0" cellspacing="0"><tr>
+<td style="padding:0 12px 0 0;vertical-align:middle"><img src="https://caresia.mx/apple-touch-icon.png" width="40" height="40" alt="" style="display:block;border:0"></td>
+<td style="vertical-align:middle;font-family:'STIX Two Text',Georgia,'Times New Roman',serif;font-size:26px;line-height:1;color:#0b2540">Caresia</td></tr></table></td></tr>
+<tr><td style="padding:0 28px"><div style="border-top:3px solid #0b2540;border-bottom:1px solid #0b2540;height:3px;font-size:0;line-height:0">&nbsp;</div></td></tr>
+<tr><td style="padding:26px 28px 12px;font-family:'STIX Two Text',Georgia,'Times New Roman',serif;font-size:29px;line-height:1.2;color:#0b2540">` + esc(title) + `</td></tr>
+<tr><td style="padding:0 28px 30px;font-size:16px;line-height:1.6;color:#425468">` + bodyHTML + `</td></tr>
 </table>
-<p style="font-size:12px;color:#7a8b9b;max-width:520px">Recibes este correo porque se usó tu dirección en Caresia. Si no fuiste tú, puedes ignorarlo.</p>
+<p style="margin:18px 0 0;font-size:12px;line-height:1.5;color:#5a6a7a;max-width:560px">` + esc(note) + `</p>
+` + mailHyperion + `
 </td></tr></table></body></html>`
 }
 
 func button(href, label string) string {
-	return `<p style="margin:22px 0"><a href="` + esc(href) + `" style="background:#0b2540;color:#ffffff;text-decoration:none;padding:12px 22px;border-radius:999px;font-weight:600;display:inline-block">` + esc(label) + `</a></p>` +
-		`<p style="font-size:13px;color:#7a8b9b">Si el botón no abre, copia este enlace en tu navegador:<br><span style="word-break:break-all">` + esc(href) + `</span></p>`
+	return `<p style="margin:22px 0"><a href="` + esc(href) + `" style="background:#0b2540;color:#ffffff;text-decoration:none;padding:13px 24px;border-radius:999px;font-weight:600;display:inline-block">` + esc(label) + `</a></p>` +
+		`<p style="margin:0;font-size:13px;color:#5a6a7a">Si el botón no abre, copia este enlace en tu navegador:<br><span style="word-break:break-all">` + esc(href) + `</span></p>`
 }
+
+// mailRows is a ruled list of label and value; rows without a value are left out.
+func mailRows(rows [][2]string) string {
+	var b strings.Builder
+	b.WriteString(`<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:8px 0 14px;border-collapse:collapse;border-top:1px solid #0b2540;font-size:15px;line-height:1.45">`)
+	for _, r := range rows {
+		if r[1] == "" {
+			continue
+		}
+		b.WriteString(`<tr><td style="padding:9px 14px 9px 0;border-bottom:1px solid #c9d5df;color:#5a6a7a;vertical-align:top;width:34%">` + esc(r[0]) +
+			`</td><td style="padding:9px 0;border-bottom:1px solid #c9d5df;color:#0b2540;font-weight:600;word-break:break-word">` + esc(r[1]) + `</td></tr>`)
+	}
+	b.WriteString(`</table>`)
+	return b.String()
+}
+
+const teamNote = "Aviso automático para el equipo de Caresia."
 
 // ---------------------------------------------------------------------------
 // Password recovery
@@ -336,11 +366,11 @@ func (s *Server) emailSale(w http.ResponseWriter, r *http.Request) {
 	for _, pay := range sale.Payments {
 		name := methodNames[pay.Method]
 		text.WriteString(name + "  $" + cents(pay.AmountCents) + "\n")
-		rows.WriteString(`<tr><td style="padding:3px 0;color:#7a8b9b">` + esc(name) + `</td><td align="right" style="color:#7a8b9b">$` + cents(pay.AmountCents) + `</td></tr>`)
+		rows.WriteString(`<tr><td style="padding:3px 0;color:#5a6a7a">` + esc(name) + `</td><td align="right" style="color:#5a6a7a">$` + cents(pay.AmountCents) + `</td></tr>`)
 	}
 	if sale.BalanceCents > 0 {
 		text.WriteString("Abonado  $" + cents(sale.PaidCents) + "\nSALDO PENDIENTE  $" + cents(sale.BalanceCents) + "\n")
-		rows.WriteString(`<tr><td style="padding:3px 0;color:#7a8b9b">Abonado</td><td align="right" style="color:#7a8b9b">$` + cents(sale.PaidCents) + `</td></tr>` +
+		rows.WriteString(`<tr><td style="padding:3px 0;color:#5a6a7a">Abonado</td><td align="right" style="color:#5a6a7a">$` + cents(sale.PaidCents) + `</td></tr>` +
 			`<tr><td style="padding:3px 0;font-weight:700">Saldo pendiente</td><td align="right" style="font-weight:700">$` + cents(sale.BalanceCents) + `</td></tr>`)
 	}
 	if cfg.TicketFooter != "" {
@@ -348,7 +378,7 @@ func (s *Server) emailSale(w http.ResponseWriter, r *http.Request) {
 	}
 	fiscal := ""
 	if cfg.RFC != "" {
-		fiscal = `<p style="font-size:12px;color:#7a8b9b">` + esc(cfg.LegalName) + ` · RFC ` + esc(cfg.RFC) + `</p>`
+		fiscal = `<p style="font-size:12px;color:#5a6a7a">` + esc(cfg.LegalName) + ` · RFC ` + esc(cfg.RFC) + `</p>`
 	}
 	s.sendMail(mail.Message{
 		To:      []string{req.Email},

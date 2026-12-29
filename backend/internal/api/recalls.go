@@ -242,6 +242,6 @@ func (s *Server) recallMail(clinic, phone, slug string, r recallRow) (subject, t
 		body += `<p style="margin:0 0 10px;font-size:15px">Para agendar llama al <strong>` + esc(phone) + `</strong>.</p>`
 	}
 	text += "Si ya no quieres recibir correos de " + clinic + ", date de baja aquí:\n" + unsub + "\n"
-	body += `<p style="font-size:13px;color:#7a8b9b;margin:18px 0 0">Si ya no quieres recibir correos de ` + esc(clinic) + `, ` + smallLink(unsub, "date de baja aquí") + `.</p>`
+	body += `<p style="font-size:13px;color:#5a6a7a;margin:18px 0 0">Si ya no quieres recibir correos de ` + esc(clinic) + `, ` + smallLink(unsub, "date de baja aquí") + `.</p>`
 	return subject, text, layout(title, body)
 }

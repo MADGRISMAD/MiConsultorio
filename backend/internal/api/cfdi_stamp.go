@@ -302,7 +302,7 @@ func (s *Server) stampInvoice(w http.ResponseWriter, r *http.Request) {
 			Subject: "Tu factura de " + biz + " (" + doc.Folio + ")",
 			Text:    "Adjuntamos tu factura (CFDI) con folio fiscal " + res.UUID + ".\n\n" + cfg.LegalName + " · RFC " + cfg.RFC + "\n",
 			HTML: layout("Tu factura", `<p>Adjuntamos tu factura (CFDI) con folio fiscal <strong>`+esc(res.UUID)+`</strong>.</p>`+
-				`<p style="font-size:12px;color:#7a8b9b">`+esc(cfg.LegalName)+` · RFC `+esc(cfg.RFC)+`</p>`),
+				`<p style="font-size:12px;color:#5a6a7a">`+esc(cfg.LegalName)+` · RFC `+esc(cfg.RFC)+`</p>`),
 			Attachments: att,
 		})
 		emailed = true

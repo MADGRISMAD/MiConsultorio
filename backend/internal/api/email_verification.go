@@ -147,7 +147,7 @@ func signupCodeMessage(to, code string) mail.Message {
 		Text:    "Usa este código para terminar de crear tu cuenta en Caresia:\n\n" + code + "\n\nVence en 10 minutos. Si no fuiste tú, ignora este correo: no se creó ninguna cuenta.\n",
 		HTML: layout("Verifica tu correo", "<p>Usa este código para terminar de crear tu cuenta en Caresia:</p>"+
 			`<p style="margin:18px 0;font-size:34px;font-weight:800;letter-spacing:8px;text-align:center;color:#0b2540">`+esc(code)+`</p>`+
-			`<p style="font-size:13px;color:#7a8b9b">El código vence en 10 minutos. Si no fuiste tú, ignora este correo: no se creó ninguna cuenta.</p>`),
+			`<p style="font-size:13px;color:#5a6a7a">El código vence en 10 minutos. Si no fuiste tú, ignora este correo: no se creó ninguna cuenta.</p>`),
 	}
 }
 

@@ -391,7 +391,7 @@ func (s *Server) issuePaymentComplement(w http.ResponseWriter, r *http.Request) 
 				"\n\n" + cfg.LegalName + " · RFC " + cfg.RFC + "\n",
 			HTML: layout("Complemento de pago", `<p>Adjuntamos el complemento de pago (CFDI) del abono <strong>`+itoa(number)+`</strong> de tu factura <strong>`+esc(inv.FiscalUUID)+`</strong>.</p>`+
 				`<p>Folio fiscal del complemento: <strong>`+esc(res.UUID)+`</strong></p>`+
-				`<p style="font-size:12px;color:#7a8b9b">`+esc(cfg.LegalName)+` · RFC `+esc(cfg.RFC)+`</p>`),
+				`<p style="font-size:12px;color:#5a6a7a">`+esc(cfg.LegalName)+` · RFC `+esc(cfg.RFC)+`</p>`),
 			Attachments: att,
 		})
 		emailed = true

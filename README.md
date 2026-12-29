@@ -129,7 +129,7 @@ Con `SMTP_*` y `MAIL_FROM` en el `.env` (ver `.env.example`; con Gmail usa una c
 - **Bienvenida** al registrarse, **aviso de pago recibido** a los administradores y **ticket por correo** desde el punto de venta.
 - El correo sale en segundo plano: si el servidor SMTP falla, la venta o el registro no se detienen (el error queda en el log).
 
-Sin SMTP todo lo demás funciona, y `/forgot` muestra los pasos manuales. El aviso de *deploy* por correo es aparte: lo manda GitHub Actions (secretos `SMTP_USER`, `SMTP_PASS`, `DEPLOY_NOTIFY_TO`).
+Sin SMTP todo lo demás funciona, y `/forgot` muestra los pasos manuales. El aviso de *deploy* por correo es aparte: lo manda GitHub Actions (secretos `SMTP_USER`, `SMTP_PASS`, `DEPLOY_NOTIFY_TO` y, para sumar a alguien sin tocar esa lista, `DEPLOY_NOTIFY_EXTRA`).
 
 ## API
 
